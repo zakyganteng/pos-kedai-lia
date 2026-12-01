@@ -47,7 +47,7 @@ export function OrderPanel({
               <li className="order-line" key={item.itemId}>
                 <span className="order-line-name">{item.name}</span>
                 <span className="order-line-total money">{rupiah(item.unitPrice * item.quantity)}</span>
-                <span className="meta" style={{ gridColumn: '1 / -1' }}>{rupiah(item.unitPrice)} per item</span>
+                <span className="order-line-unit meta">{rupiah(item.unitPrice)} per item</span>
                 <div className="order-line-controls">
                   <div className="field">
                     <label className="field-label" htmlFor={`qty-${item.itemId}`}>Jumlah</label>

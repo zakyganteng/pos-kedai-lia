@@ -73,7 +73,7 @@ export function StockMovements({
 
   return (
     <section className="section" aria-label="Riwayat pergerakan stok">
-      <div className="toolbar-filters">
+      <div className="toolbar-filters dose-stock-product-filter">
         <div className="field">
           <label className="field-label" htmlFor="pergerakan-produk">
             Produk
@@ -131,7 +131,7 @@ export function StockMovements({
 
       {list.items.length > 0 ? (
         <div className="table-wrap">
-          <table className="data-table" aria-busy={list.loading}>
+          <table className="data-table dose-stock-table dose-stock-ledger" aria-busy={list.loading}>
             <caption className="sr-only">Pergerakan stok {line.name}</caption>
             <thead>
               <tr>
@@ -152,7 +152,7 @@ export function StockMovements({
                 const negative = movement.quantityDelta < 0;
                 return (
                   <tr key={movement.id}>
-                    <td>{dateTime(movement.createdAt)}</td>
+                    <td className="mono dose-stock-time">{dateTime(movement.createdAt)}</td>
                     <th scope="row">
                       {product ? (
                         product.name
@@ -160,14 +160,14 @@ export function StockMovements({
                         <span className="mono">{shortId(movement.productId)}</span>
                       )}
                     </th>
-                    <td>{movementTypeLabel(movement.type)}</td>
+                    <td className="dose-stock-type">{movementTypeLabel(movement.type)}</td>
                     <td
-                      className="num"
+                      className="num dose-stock-delta"
                       style={{ color: negative ? 'var(--error)' : 'var(--success)' }}
                     >
                       {deltaText(movement.quantityDelta)}
                     </td>
-                    <td>{movement.reason}</td>
+                    <td className="dose-stock-reason">{movement.reason}</td>
                     <td className="mono muted">{shortId(movement.actorId)}</td>
                     <td>
                       {movement.saleId ? (

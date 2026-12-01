@@ -107,13 +107,13 @@ test('independent pane scrolling preserves checkout and touch keypad completes a
   const keypad = page.getByRole('group', { name: 'Keypad uang diterima', exact: true });
   await keypad.getByRole('button', { name: 'Masukkan digit 5', exact: true }).tap();
   for (let index = 0; index < 4; index++) await keypad.getByRole('button', { name: 'Masukkan digit 0', exact: true }).tap();
-  await expect(page.getByLabel('Uang diterima', { exact: true })).toHaveValue('50000');
+  await expect(page.getByLabel('Uang diterima', { exact: true })).toHaveValue('50.000');
   await keypad.getByRole('button', { name: 'Hapus digit terakhir', exact: true }).tap();
-  await expect(page.getByLabel('Uang diterima', { exact: true })).toHaveValue('5000');
+  await expect(page.getByLabel('Uang diterima', { exact: true })).toHaveValue('5.000');
   await keypad.getByRole('button', { name: 'Hapus nominal', exact: true }).tap();
   await expect(page.getByLabel('Uang diterima', { exact: true })).toHaveValue('');
   await page.getByRole('button', { name: 'Uang pas', exact: true }).tap();
-  await expect(page.getByLabel('Uang diterima', { exact: true })).toHaveValue('8000');
+  await expect(page.getByLabel('Uang diterima', { exact: true })).toHaveValue('8.000');
   await withinViewport(page, submit);
   await page.screenshot({ path: 'test-results/boutique-lia-tablet-payment.png', fullPage: true });
   const responsePromise = page.waitForResponse(response => response.url().includes('/api/pos/sales?') && response.request().method() === 'POST');

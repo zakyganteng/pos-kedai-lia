@@ -101,79 +101,81 @@ export function QueueLinkSaleDialog({
         </button>
       }
     >
-      {sales.loading && sales.initial ? <LoadingBlock label="Memuat transaksi…" /> : null}
+      <div className="dose-queue dose-queue-form">
+        {sales.loading && sales.initial ? <LoadingBlock label="Memuat transaksi…" /> : null}
 
-      {sales.forbidden ? (
-        <EmptyBlock title="Akun ini tidak memiliki akses ke daftar transaksi." />
-      ) : null}
+        {sales.forbidden ? (
+          <EmptyBlock title="Akun ini tidak memiliki akses ke daftar transaksi." />
+        ) : null}
 
-      {sales.error !== null ? (
-        <ErrorBlock
-          title="Daftar transaksi belum dapat dimuat."
-          message={sales.error}
-          onRetry={sales.reload}
-        />
-      ) : null}
+        {sales.error !== null ? (
+          <ErrorBlock
+            title="Daftar transaksi belum dapat dimuat."
+            message={sales.error}
+            onRetry={sales.reload}
+          />
+        ) : null}
 
-      {showEmpty ? (
-        <EmptyBlock title="Belum ada transaksi lunas pada tanggal ini.">
-          <p className="meta">
-            Selesaikan pembayarannya di halaman Kasir lebih dulu, lalu tautkan dari sini.
-          </p>
-        </EmptyBlock>
-      ) : null}
+        {showEmpty ? (
+          <EmptyBlock title="Belum ada transaksi lunas pada tanggal ini.">
+            <p className="meta">
+              Selesaikan pembayarannya di halaman Kasir lebih dulu, lalu tautkan dari sini.
+            </p>
+          </EmptyBlock>
+        ) : null}
 
-      {entry !== null && sales.items.length > 0 ? (
-        <ul className="record-list">
-          {sales.items.map((sale) => {
-            const reason = refusal(entry, sale);
-            const names = sale.items.map((item) => item.displayName).join(', ');
-            const pending = busy && picked === sale.id;
-            return (
-              <li className="record-row" key={sale.id}>
-                <span className="stack-sm">
-                  <span>
-                    <strong>{timeOfDay(sale.createdAt)}</strong>{' '}
-                    <span className="record-amount money">{rupiah(sale.total)}</span>
+        {entry !== null && sales.items.length > 0 ? (
+          <ul className="record-list">
+            {sales.items.map((sale) => {
+              const reason = refusal(entry, sale);
+              const names = sale.items.map((item) => item.displayName).join(', ');
+              const pending = busy && picked === sale.id;
+              return (
+                <li className="record-row" key={sale.id}>
+                  <span className="stack-sm">
+                    <span>
+                      <strong className="queue-sale-time">{timeOfDay(sale.createdAt)}</strong>{' '}
+                      <span className="record-amount money">{rupiah(sale.total)}</span>
+                    </span>
+                    <span className="meta">{names === '' ? 'Tanpa rincian item' : names}</span>
+                    {reason !== null ? <span className="field-error">{reason}</span> : null}
                   </span>
-                  <span className="meta">{names === '' ? 'Tanpa rincian item' : names}</span>
-                  {reason !== null ? <span className="field-error">{reason}</span> : null}
-                </span>
-                <span className="record-meta">
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    disabled={busy || reason !== null}
-                    onClick={() => void link(entry, sale.id)}
-                  >
-                    {pending ? 'Menautkan…' : 'Tautkan'}
-                    <span className="sr-only"> transaksi pukul {timeOfDay(sale.createdAt)}</span>
-                  </button>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
+                  <span className="record-meta">
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      disabled={busy || reason !== null}
+                      onClick={() => void link(entry, sale.id)}
+                    >
+                      {pending ? 'Menautkan…' : 'Tautkan'}
+                      <span className="sr-only"> transaksi pukul {timeOfDay(sale.createdAt)}</span>
+                    </button>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
 
-      <Pager
-        label="Halaman transaksi lunas"
-        page={page}
-        pagination={sales.pagination}
-        loading={sales.loading}
-        onPage={setPage}
-      />
-
-      {failure !== null && key !== null ? (
-        <WriteError
-          failure={failure}
-          unchangedNote="Antrean ini belum tertaut ke transaksi."
-          onRecheck={() => {
-            mutate.clear(key);
-            onLinked();
-          }}
+        <Pager
+          label="Halaman transaksi lunas"
+          page={page}
+          pagination={sales.pagination}
+          loading={sales.loading}
+          onPage={setPage}
         />
-      ) : null}
+
+        {failure !== null && key !== null ? (
+          <WriteError
+            failure={failure}
+            unchangedNote="Antrean ini belum tertaut ke transaksi."
+            onRecheck={() => {
+              mutate.clear(key);
+              onLinked();
+            }}
+          />
+        ) : null}
+      </div>
     </Dialog>
   );
 }

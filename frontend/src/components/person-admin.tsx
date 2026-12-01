@@ -252,9 +252,9 @@ export function PersonAdmin({
 
   return (
     <>
-      <div className="toolbar">
+      <div className="toolbar person-admin-toolbar">
         <div className="toolbar-filters">
-          <div className="field">
+          <div className="field person-admin-search">
             <label className="field-label" htmlFor={`${idPrefix}-cari`}>
               Cari {noun}
             </label>
@@ -291,7 +291,7 @@ export function PersonAdmin({
         {canCreate ? (
           <button
             type="button"
-            className="btn btn-primary btn-tall"
+            className="btn btn-primary"
             onClick={() => {
               mutate.clear('create');
               setCreateOpen(true);
@@ -334,14 +334,14 @@ export function PersonAdmin({
 
       {list.items.length > 0 ? (
         <div className="table-wrap">
-          <table className="data-table" aria-busy={list.loading}>
+          <table className="data-table person-admin-table" aria-busy={list.loading}>
             <caption className="sr-only">Daftar {noun} unit usaha {line.name}</caption>
             <thead>
               <tr>
-                <th scope="col">Nama</th>
+                <th scope="col" className="person-admin-name">Nama</th>
                 {withPhone ? <th scope="col">Nomor telepon</th> : null}
-                <th scope="col">Status</th>
-                <th scope="col">Diperbarui</th>
+                <th scope="col" className="person-admin-status">Status</th>
+                <th scope="col" className="person-admin-updated">Diperbarui</th>
                 {canEdit ? (
                   <th scope="col" className="actions">
                     Tindakan
@@ -354,17 +354,17 @@ export function PersonAdmin({
                 const restoreKey = `restore:${person.id}`;
                 return (
                   <tr key={person.id}>
-                    <th scope="row">{person.name}</th>
+                    <th scope="row" className="person-admin-name">{person.name}</th>
                     {withPhone ? (
                       <td className={person.phone ? 'mono' : 'muted'}>{person.phone ?? '—'}</td>
                     ) : null}
-                    <td>
+                    <td className="person-admin-status">
                       <StatusBadge
                         label={person.active ? 'Aktif' : 'Diarsipkan'}
                         tone={person.active ? 'success' : 'neutral'}
                       />
                     </td>
-                    <td className="muted">{dateTime(person.updatedAt)}</td>
+                    <td className="muted person-admin-updated">{dateTime(person.updatedAt)}</td>
                     {canEdit ? (
                       <td className="actions">
                         <button
@@ -516,7 +516,7 @@ export function PersonAdmin({
           ) : null}
         </form>
         {createFailure !== null ? (
-          <>
+          <div className="stack-sm">
             <DuplicateHint failure={createFailure} withPhone={withPhone} />
             <FieldErrors failure={createFailure} />
             <WriteError
@@ -528,7 +528,7 @@ export function PersonAdmin({
                 reload();
               }}
             />
-          </>
+          </div>
         ) : null}
       </Dialog>
 
@@ -606,7 +606,7 @@ export function PersonAdmin({
           </form>
         ) : null}
         {editFailure !== null && editing !== null && editKey !== null ? (
-          <>
+          <div className="stack-sm">
             <DuplicateHint failure={editFailure} withPhone={withPhone} />
             <FieldErrors failure={editFailure} />
             <WriteError
@@ -618,7 +618,7 @@ export function PersonAdmin({
                 reload();
               }}
             />
-          </>
+          </div>
         ) : null}
       </Dialog>
 
@@ -656,7 +656,7 @@ export function PersonAdmin({
           Datanya tidak dihapus dan dapat dipulihkan lewat saringan Diarsipkan.
         </p>
         {archiveFailure !== null && archiving !== null && archiveKey !== null ? (
-          <>
+          <div className="stack-sm">
             <FieldErrors failure={archiveFailure} />
             <WriteError
               failure={archiveFailure}
@@ -667,7 +667,7 @@ export function PersonAdmin({
                 reload();
               }}
             />
-          </>
+          </div>
         ) : null}
       </Dialog>
     </>

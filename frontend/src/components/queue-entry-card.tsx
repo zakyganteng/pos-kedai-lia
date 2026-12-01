@@ -55,10 +55,11 @@ export function QueueEntryCard({
 
   return (
     <li className="queue-card">
-      <div className="queue-card-head">
-        <span className="queue-number" aria-hidden="true">
-          #{entry.queueNumber}
-        </span>
+      <span className="queue-number" aria-hidden="true">
+        #{entry.queueNumber}
+      </span>
+
+      <div className="queue-card-body">
         <span className="queue-card-title">
           <span className="queue-card-name">
             <span className="sr-only">Nomor antrean {entry.queueNumber}. </span>
@@ -68,17 +69,17 @@ export function QueueEntryCard({
             <StatusBadge label={queueStatusLabel(entry.status)} tone={queueTone(entry.status)} />
           </span>
         </span>
+
+        <ul className="queue-services" aria-label={`Layanan antrean ${entry.queueNumber}`}>
+          {serviceNames.map((name, index) => (
+            <li className="queue-service" key={`${entry.id}:${index}`}>
+              {name}
+            </li>
+          ))}
+        </ul>
+
+        {entry.note ? <p className="queue-note">{entry.note}</p> : null}
       </div>
-
-      <ul className="queue-services" aria-label={`Layanan antrean ${entry.queueNumber}`}>
-        {serviceNames.map((name, index) => (
-          <li className="queue-service" key={`${entry.id}:${index}`}>
-            {name}
-          </li>
-        ))}
-      </ul>
-
-      {entry.note ? <p className="queue-note">{entry.note}</p> : null}
 
       <dl className="queue-times">
         <div>
@@ -95,7 +96,7 @@ export function QueueEntryCard({
         </div>
       </dl>
 
-      <div className="btn-row">
+      <div className="btn-row queue-actions">
         {entry.status === 'waiting' ? (
           <button
             type="button"

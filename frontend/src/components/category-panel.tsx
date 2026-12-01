@@ -160,7 +160,7 @@ export function CategoryPanel({
   };
 
   return (
-    <section className="katalog-pane" aria-labelledby="kategori-heading">
+    <section className="katalog-pane katalog-pane-categories" aria-labelledby="kategori-heading">
       <h2 className="section-title" id="kategori-heading">
         Kategori
       </h2>
@@ -204,33 +204,35 @@ export function CategoryPanel({
         ) : null}
       </form>
 
-      <div className="chip-row" role="group" aria-label="Saring kategori menurut status">
-        {STATUS_FILTERS.map((entry) => (
-          <button
-            key={entry.value}
-            type="button"
-            className="chip"
-            aria-pressed={status === entry.value}
-            onClick={() => setStatus(entry.value)}
-          >
-            {entry.label}
-          </button>
-        ))}
-      </div>
+      <div className="cat-tools">
+        <div className="chip-row" role="group" aria-label="Saring kategori menurut status">
+          {STATUS_FILTERS.map((entry) => (
+            <button
+              key={entry.value}
+              type="button"
+              className="chip"
+              aria-pressed={status === entry.value}
+              onClick={() => setStatus(entry.value)}
+            >
+              {entry.label}
+            </button>
+          ))}
+        </div>
 
-      <div className="field">
-        <label className="field-label" htmlFor="kategori-cari">
-          Cari kategori
-        </label>
-        <input
-          id="kategori-cari"
-          className="input"
-          type="search"
-          value={search}
-          autoComplete="off"
-          placeholder="Nama kategori"
-          onChange={(event) => setSearch(event.target.value)}
-        />
+        <div className="field">
+          <label className="field-label" htmlFor="kategori-cari">
+            Cari kategori
+          </label>
+          <input
+            id="kategori-cari"
+            className="input"
+            type="search"
+            value={search}
+            autoComplete="off"
+            placeholder="Nama kategori"
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </div>
       </div>
 
       <p className="meta">
@@ -324,9 +326,11 @@ export function CategoryPanel({
                   </form>
                 ) : (
                   <>
-                    <span className="cat-row-name">{category.name}</span>
-                    <span className="meta cat-row-count">{category.productCount} produk</span>
-                    {category.active ? null : <StatusBadge label="Diarsipkan" tone="neutral" />}
+                    <div className="cat-row-info">
+                      <span className="cat-row-name">{category.name}</span>
+                      <span className="meta cat-row-count">{category.productCount} produk</span>
+                      {category.active ? null : <StatusBadge label="Diarsipkan" tone="neutral" />}
+                    </div>
                     <span className="cat-row-actions">
                       <button
                         type="button"

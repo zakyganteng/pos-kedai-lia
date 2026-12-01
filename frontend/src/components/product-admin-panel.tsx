@@ -347,14 +347,14 @@ export function ProductAdminPanel({
   };
 
   return (
-    <section className="stack" aria-labelledby="produk-admin-heading">
+    <section className="stack dose-products" aria-labelledby="produk-admin-heading">
       <h2 className="section-title" id="produk-admin-heading">
         Produk
       </h2>
 
       <div className="toolbar">
         <div className="toolbar-filters">
-          <div className="field">
+          <div className="field dose-products-search">
             <label className="field-label" htmlFor="produk-admin-cari">
               Cari produk
             </label>
@@ -496,9 +496,9 @@ export function ProductAdminPanel({
 
                 return (
                   <tr key={product.id}>
-                    <td className="mono">{product.sku}</td>
-                    <td>
-                      {product.name}
+                    <td className="mono dose-products-sku">{product.sku}</td>
+                    <td className="dose-products-name">
+                      <span className="dose-products-name-text">{product.name}</span>
                       {restoreFailure !== null ? (
                         <WriteError
                           failure={restoreFailure}
@@ -515,8 +515,8 @@ export function ProductAdminPanel({
                           : label.label}
                     </td>
                     <td>{product.unit}</td>
-                    <td className="num money">{rupiah(product.price)}</td>
-                    <td>
+                    <td className="num money dose-products-price">{rupiah(product.price)}</td>
+                    <td className="dose-products-stock">
                       {product.stockTracked ? (
                         <>
                           Dilacak
@@ -611,126 +611,135 @@ export function ProductAdminPanel({
         }
       >
         <form
-          className="form-grid"
+          className="form-grid dose-products dose-products-form"
           onSubmit={(event) => {
             event.preventDefault();
             void create();
           }}
         >
-          <div className="field">
-            <label className="field-label" htmlFor="produk-baru-sku">
-              SKU
-            </label>
-            <input
-              id="produk-baru-sku"
-              className="input"
-              type="text"
-              value={createDraft.sku}
-              maxLength={SKU_MAX}
-              autoComplete="off"
-              placeholder="MENU-KOPI-SUSU"
-              onChange={(event) =>
-                setCreateDraft((draft) => ({ ...draft, sku: event.target.value }))
-              }
-            />
-            <p className="field-hint">Kode unik di unit usaha ini, maksimal {SKU_MAX} karakter.</p>
-          </div>
-
-          <div className="field">
-            <label className="field-label" htmlFor="produk-baru-nama">
-              Nama produk
-            </label>
-            <input
-              id="produk-baru-nama"
-              className="input"
-              type="text"
-              value={createDraft.name}
-              maxLength={NAME_MAX}
-              autoComplete="off"
-              placeholder="Kopi susu"
-              onChange={(event) =>
-                setCreateDraft((draft) => ({ ...draft, name: event.target.value }))
-              }
-            />
-          </div>
-
-          <div className="field">
-            <label className="field-label" htmlFor="produk-baru-satuan">
-              Satuan
-            </label>
-            <input
-              id="produk-baru-satuan"
-              className="input"
-              type="text"
-              value={createDraft.unit}
-              maxLength={UNIT_MAX}
-              autoComplete="off"
-              placeholder="gelas"
-              onChange={(event) =>
-                setCreateDraft((draft) => ({ ...draft, unit: event.target.value }))
-              }
-            />
-          </div>
-
-          <div className="field">
-            <label className="field-label" htmlFor="produk-baru-harga">
-              Harga (Rp)
-            </label>
-            <input
-              id="produk-baru-harga"
-              className="input input-money"
-              type="text"
-              inputMode="numeric"
-              autoComplete="off"
-              value={createDraft.price}
-              onChange={(event) =>
-                setCreateDraft((draft) => ({ ...draft, price: digitsOnly(event.target.value) }))
-              }
-            />
-            <p className="field-hint">
-              Rupiah penuh tanpa titik. {createDraft.price === '' ? 'Belum diisi.' : rupiah(Number(createDraft.price))}
-            </p>
-          </div>
-
-          <div className="field span-2">
-            <label className="field-label" htmlFor="produk-baru-kategori">
-              Kategori
-            </label>
-            <select
-              id="produk-baru-kategori"
-              className="select"
-              value={createDraft.categoryId}
-              disabled={categoriesPending}
-              onChange={(event) =>
-                setCreateDraft((draft) => ({ ...draft, categoryId: event.target.value }))
-              }
-            >
-              {categoryOptions(createDraft.categoryId)}
-            </select>
-            <p className="field-hint">
-              {categoriesPending
-                ? 'Daftar kategori masih dimuat.'
-                : 'Hanya kategori aktif yang dapat dipilih. Produk boleh tanpa kategori.'}
-            </p>
-          </div>
-
-          <div className="field span-2">
-            <label className="check-row">
+          <fieldset className="form-grid span-2 dose-products-group">
+            <legend className="dose-products-group-title">Identitas produk</legend>
+            <div className="field">
+              <label className="field-label" htmlFor="produk-baru-sku">
+                SKU
+              </label>
               <input
-                type="checkbox"
-                checked={createDraft.stockTracked}
+                id="produk-baru-sku"
+                className="input"
+                type="text"
+                value={createDraft.sku}
+                maxLength={SKU_MAX}
+                autoComplete="off"
+                placeholder="MENU-KOPI-SUSU"
                 onChange={(event) =>
-                  setCreateDraft((draft) => ({ ...draft, stockTracked: event.target.checked }))
+                  setCreateDraft((draft) => ({ ...draft, sku: event.target.value }))
                 }
               />
-              Lacak stok produk ini
-            </label>
-            <p className="field-hint">
-              Produk berstok dipesan dari halaman Stok dan ketersediaannya dikurangi tiap
-              penjualan. Setelah produk punya stok atau pesanan, pilihan ini tidak dapat diubah
-              lagi.
-            </p>
-          </div>
+              <p className="field-hint">Kode unik di unit usaha ini, maksimal {SKU_MAX} karakter.</p>
+            </div>
+
+            <div className="field">
+              <label className="field-label" htmlFor="produk-baru-nama">
+                Nama produk
+              </label>
+              <input
+                id="produk-baru-nama"
+                className="input"
+                type="text"
+                value={createDraft.name}
+                maxLength={NAME_MAX}
+                autoComplete="off"
+                placeholder="Kopi susu"
+                onChange={(event) =>
+                  setCreateDraft((draft) => ({ ...draft, name: event.target.value }))
+                }
+              />
+            </div>
+          </fieldset>
+
+          <fieldset className="form-grid span-2 dose-products-group">
+            <legend className="dose-products-group-title">Detail penjualan</legend>
+            <div className="field">
+              <label className="field-label" htmlFor="produk-baru-satuan">
+                Satuan
+              </label>
+              <input
+                id="produk-baru-satuan"
+                className="input"
+                type="text"
+                value={createDraft.unit}
+                maxLength={UNIT_MAX}
+                autoComplete="off"
+                placeholder="gelas"
+                onChange={(event) =>
+                  setCreateDraft((draft) => ({ ...draft, unit: event.target.value }))
+                }
+              />
+            </div>
+
+            <div className="field">
+              <label className="field-label" htmlFor="produk-baru-harga">
+                Harga (Rp)
+              </label>
+              <input
+                id="produk-baru-harga"
+                className="input input-money"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                value={createDraft.price}
+                onChange={(event) =>
+                  setCreateDraft((draft) => ({ ...draft, price: digitsOnly(event.target.value) }))
+                }
+              />
+              <p className="field-hint">
+                Rupiah penuh tanpa titik. {createDraft.price === '' ? 'Belum diisi.' : rupiah(Number(createDraft.price))}
+              </p>
+            </div>
+
+            <div className="field span-2">
+              <label className="field-label" htmlFor="produk-baru-kategori">
+                Kategori
+              </label>
+              <select
+                id="produk-baru-kategori"
+                className="select"
+                value={createDraft.categoryId}
+                disabled={categoriesPending}
+                onChange={(event) =>
+                  setCreateDraft((draft) => ({ ...draft, categoryId: event.target.value }))
+                }
+              >
+                {categoryOptions(createDraft.categoryId)}
+              </select>
+              <p className="field-hint">
+                {categoriesPending
+                  ? 'Daftar kategori masih dimuat.'
+                  : 'Hanya kategori aktif yang dapat dipilih. Produk boleh tanpa kategori.'}
+              </p>
+            </div>
+          </fieldset>
+
+          <fieldset className="form-grid span-2 dose-products-group">
+            <legend className="dose-products-group-title">Stok</legend>
+            <div className="field span-2">
+              <label className="check-row">
+                <input
+                  type="checkbox"
+                  checked={createDraft.stockTracked}
+                  onChange={(event) =>
+                    setCreateDraft((draft) => ({ ...draft, stockTracked: event.target.checked }))
+                  }
+                />
+                Lacak stok produk ini
+              </label>
+              <p className="field-hint">
+                Produk berstok dipesan dari halaman Stok dan ketersediaannya dikurangi tiap
+                penjualan. Setelah produk punya stok atau pesanan, pilihan ini tidak dapat diubah
+                lagi.
+              </p>
+            </div>
+          </fieldset>
         </form>
 
         {createFailure !== null ? (
@@ -778,135 +787,144 @@ export function ProductAdminPanel({
         {editing !== null ? (
           <>
             <form
-              className="form-grid"
+              className="form-grid dose-products dose-products-form"
               onSubmit={(event) => {
                 event.preventDefault();
                 void saveEdit();
               }}
             >
-              <div className="field">
-                <label className="field-label" htmlFor="produk-ubah-sku">
-                  SKU
-                </label>
-                <input
-                  id="produk-ubah-sku"
-                  className="input"
-                  type="text"
-                  value={editDraft.sku}
-                  maxLength={SKU_MAX}
-                  autoComplete="off"
-                  onChange={(event) =>
-                    setEditDraft((draft) => ({ ...draft, sku: event.target.value }))
-                  }
-                />
-              </div>
-
-              <div className="field">
-                <label className="field-label" htmlFor="produk-ubah-nama">
-                  Nama produk
-                </label>
-                <input
-                  id="produk-ubah-nama"
-                  className="input"
-                  type="text"
-                  value={editDraft.name}
-                  maxLength={NAME_MAX}
-                  autoComplete="off"
-                  onChange={(event) =>
-                    setEditDraft((draft) => ({ ...draft, name: event.target.value }))
-                  }
-                />
-              </div>
-
-              <div className="field">
-                <label className="field-label" htmlFor="produk-ubah-satuan">
-                  Satuan
-                </label>
-                <input
-                  id="produk-ubah-satuan"
-                  className="input"
-                  type="text"
-                  value={editDraft.unit}
-                  maxLength={UNIT_MAX}
-                  autoComplete="off"
-                  onChange={(event) =>
-                    setEditDraft((draft) => ({ ...draft, unit: event.target.value }))
-                  }
-                />
-              </div>
-
-              <div className="field">
-                <label className="field-label" htmlFor="produk-ubah-harga">
-                  Harga (Rp)
-                </label>
-                <input
-                  id="produk-ubah-harga"
-                  className="input input-money"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  value={editDraft.price}
-                  onChange={(event) =>
-                    setEditDraft((draft) => ({ ...draft, price: digitsOnly(event.target.value) }))
-                  }
-                />
-                <p className="field-hint">
-                  Harga baru hanya berlaku untuk penjualan berikutnya; struk lama tetap memakai
-                  harga saat itu.
-                </p>
-              </div>
-
-              <div className="field span-2">
-                <label className="field-label" htmlFor="produk-ubah-kategori">
-                  Kategori
-                </label>
-                <select
-                  id="produk-ubah-kategori"
-                  className="select"
-                  value={editDraft.categoryId}
-                  disabled={categoriesPending}
-                  onChange={(event) =>
-                    setEditDraft((draft) => ({ ...draft, categoryId: event.target.value }))
-                  }
-                >
-                  {categoryOptions(editDraft.categoryId)}
-                </select>
-              </div>
-
-              <div className="field span-2">
-                <label className="check-row">
+              <fieldset className="form-grid span-2 dose-products-group">
+                <legend className="dose-products-group-title">Identitas produk</legend>
+                <div className="field">
+                  <label className="field-label" htmlFor="produk-ubah-sku">
+                    SKU
+                  </label>
                   <input
-                    type="checkbox"
-                    checked={editDraft.stockTracked}
+                    id="produk-ubah-sku"
+                    className="input"
+                    type="text"
+                    value={editDraft.sku}
+                    maxLength={SKU_MAX}
+                    autoComplete="off"
                     onChange={(event) =>
-                      setEditDraft((draft) => ({ ...draft, stockTracked: event.target.checked }))
+                      setEditDraft((draft) => ({ ...draft, sku: event.target.value }))
                     }
                   />
-                  Lacak stok produk ini
-                </label>
-                <p className="field-hint">
-                  Pelacakan stok hanya dapat diubah selama stok di tangan dan jumlah dipesan
-                  keduanya nol. Saat ini tercatat {count(editing.stockOnHand ?? 0)} di tangan dan{' '}
-                  {count(editing.reservedQuantity ?? 0)} dipesan; jika bukan nol, server menolak
-                  perubahan ini.
-                </p>
-              </div>
+                </div>
 
-              <div className="field span-2">
-                <label className="check-row">
+                <div className="field">
+                  <label className="field-label" htmlFor="produk-ubah-nama">
+                    Nama produk
+                  </label>
                   <input
-                    type="checkbox"
-                    checked={editDraft.active}
+                    id="produk-ubah-nama"
+                    className="input"
+                    type="text"
+                    value={editDraft.name}
+                    maxLength={NAME_MAX}
+                    autoComplete="off"
                     onChange={(event) =>
-                      setEditDraft((draft) => ({ ...draft, active: event.target.checked }))
+                      setEditDraft((draft) => ({ ...draft, name: event.target.value }))
                     }
                   />
-                  Produk aktif
-                </label>
-                <p className="field-hint">
-                  Produk nonaktif hilang dari halaman Kasir tetapi tetap tercatat pada struk lama.
-                </p>
-              </div>
+                </div>
+              </fieldset>
+
+              <fieldset className="form-grid span-2 dose-products-group">
+                <legend className="dose-products-group-title">Detail penjualan</legend>
+                <div className="field">
+                  <label className="field-label" htmlFor="produk-ubah-satuan">
+                    Satuan
+                  </label>
+                  <input
+                    id="produk-ubah-satuan"
+                    className="input"
+                    type="text"
+                    value={editDraft.unit}
+                    maxLength={UNIT_MAX}
+                    autoComplete="off"
+                    onChange={(event) =>
+                      setEditDraft((draft) => ({ ...draft, unit: event.target.value }))
+                    }
+                  />
+                </div>
+
+                <div className="field">
+                  <label className="field-label" htmlFor="produk-ubah-harga">
+                    Harga (Rp)
+                  </label>
+                  <input
+                    id="produk-ubah-harga"
+                    className="input input-money"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    value={editDraft.price}
+                    onChange={(event) =>
+                      setEditDraft((draft) => ({ ...draft, price: digitsOnly(event.target.value) }))
+                    }
+                  />
+                  <p className="field-hint">
+                    Harga baru hanya berlaku untuk penjualan berikutnya; struk lama tetap memakai
+                    harga saat itu.
+                  </p>
+                </div>
+
+                <div className="field span-2">
+                  <label className="field-label" htmlFor="produk-ubah-kategori">
+                    Kategori
+                  </label>
+                  <select
+                    id="produk-ubah-kategori"
+                    className="select"
+                    value={editDraft.categoryId}
+                    disabled={categoriesPending}
+                    onChange={(event) =>
+                      setEditDraft((draft) => ({ ...draft, categoryId: event.target.value }))
+                    }
+                  >
+                    {categoryOptions(editDraft.categoryId)}
+                  </select>
+                </div>
+              </fieldset>
+
+              <fieldset className="form-grid span-2 dose-products-group">
+                <legend className="dose-products-group-title">Stok dan status</legend>
+                <div className="field span-2">
+                  <label className="check-row">
+                    <input
+                      type="checkbox"
+                      checked={editDraft.stockTracked}
+                      onChange={(event) =>
+                        setEditDraft((draft) => ({ ...draft, stockTracked: event.target.checked }))
+                      }
+                    />
+                    Lacak stok produk ini
+                  </label>
+                  <p className="field-hint">
+                    Pelacakan stok hanya dapat diubah selama stok di tangan dan jumlah dipesan
+                    keduanya nol. Saat ini tercatat {count(editing.stockOnHand ?? 0)} di tangan dan{' '}
+                    {count(editing.reservedQuantity ?? 0)} dipesan; jika bukan nol, server menolak
+                    perubahan ini.
+                  </p>
+                </div>
+
+                <div className="field span-2">
+                  <label className="check-row">
+                    <input
+                      type="checkbox"
+                      checked={editDraft.active}
+                      onChange={(event) =>
+                        setEditDraft((draft) => ({ ...draft, active: event.target.checked }))
+                      }
+                    />
+                    Produk aktif
+                  </label>
+                  <p className="field-hint">
+                    Produk nonaktif hilang dari halaman Kasir tetapi tetap tercatat pada struk lama.
+                  </p>
+                </div>
+              </fieldset>
             </form>
 
             {!editChanged ? <p className="meta">Belum ada perubahan untuk disimpan.</p> : null}

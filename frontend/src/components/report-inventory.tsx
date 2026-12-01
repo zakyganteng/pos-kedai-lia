@@ -36,20 +36,22 @@ export function ReportInventory({ line, onSessionExpired }: ReportInventoryProps
   const lowCount = items.filter(isLow).length;
 
   return (
-    <section className="section" aria-labelledby="laporan-stok-judul">
-      <h2 className="section-title" id="laporan-stok-judul">
-        Laporan stok
-      </h2>
+    <section className="section dose-reports-stock" aria-labelledby="laporan-stok-judul">
+      <div className="dose-reports-stock-head">
+        <h2 className="section-title" id="laporan-stok-judul">
+          Laporan stok
+        </h2>
 
-      <div className="chip-row" role="group" aria-label="Saring laporan stok">
-        <button
-          type="button"
-          className="chip"
-          aria-pressed={lowStock}
-          onClick={() => setLowStock((value) => !value)}
-        >
-          Hanya stok menipis
-        </button>
+        <div className="chip-row" role="group" aria-label="Saring laporan stok">
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={lowStock}
+            onClick={() => setLowStock((value) => !value)}
+          >
+            Hanya stok menipis
+          </button>
+        </div>
       </div>
 
       {report.loading ? <LoadingBlock label="Memuat laporan stok…" /> : null}

@@ -155,233 +155,235 @@ export function StockMovementDialog({
         </>
       }
     >
-      {noProducts ? (
-        <EmptyBlock title="Belum ada produk yang stoknya dipantau.">
-          <p className="meta">
-            Pemantauan stok diaktifkan per produk di halaman Katalog. Aktifkan dulu di sana, lalu
-            catat penerimaan pertamanya di sini.
-          </p>
-        </EmptyBlock>
-      ) : null}
-
-      <div className="form-grid">
-        {owner ? (
-          <div className="field span-2" role="radiogroup" aria-labelledby="stok-jenis-label">
-            <span className="field-label" id="stok-jenis-label">
-              Jenis pergerakan
-            </span>
-            <div className="check-list">
-              <label className="check-row" htmlFor="stok-jenis-receive">
-                <input
-                  id="stok-jenis-receive"
-                  type="radio"
-                  name="stok-jenis"
-                  value="receive"
-                  checked={type === 'receive'}
-                  onChange={() => setType('receive')}
-                />
-                Penerimaan — barang masuk, selalu menambah stok
-              </label>
-              <label className="check-row" htmlFor="stok-jenis-adjustment">
-                <input
-                  id="stok-jenis-adjustment"
-                  type="radio"
-                  name="stok-jenis"
-                  value="adjustment"
-                  checked={type === 'adjustment'}
-                  onChange={() => setType('adjustment')}
-                />
-                Penyesuaian — koreksi hitungan, dapat menambah atau mengurangi
-              </label>
-            </div>
-          </div>
-        ) : (
-          <p className="meta span-2">
-            Jenis pergerakan: Penerimaan. Penyesuaian stok hanya dapat dicatat oleh pemilik.
-          </p>
-        )}
-
-        <div className="field span-2">
-          <label className="field-label" htmlFor="stok-produk">
-            Produk
-          </label>
-          <select
-            id="stok-produk"
-            className="select"
-            value={productId}
-            required
-            aria-invalid={fieldError('productId') !== null ? true : undefined}
-            onChange={(event) => setProductId(event.target.value)}
-          >
-            <option value="">
-              {productsLoading ? 'Memuat produk…' : 'Pilih produk yang stoknya dipantau'}
-            </option>
-            {sorted.map((product) => (
-              <option key={product.id} value={product.id}>
-                {product.name} · {product.sku}
-                {product.active ? '' : ' (diarsipkan)'}
-              </option>
-            ))}
-          </select>
-          {fieldError('productId') !== null ? (
-            <p className="field-error">{fieldError('productId')?.message}</p>
-          ) : null}
-        </div>
-
-        {type === 'adjustment' ? (
-          <div className="field" role="radiogroup" aria-labelledby="stok-arah-label">
-            <span className="field-label" id="stok-arah-label">
-              Arah penyesuaian
-            </span>
-            <div className="check-list">
-              <label className="check-row" htmlFor="stok-arah-tambah">
-                <input
-                  id="stok-arah-tambah"
-                  type="radio"
-                  name="stok-arah"
-                  value="increase"
-                  checked={direction === 'increase'}
-                  onChange={() => setDirection('increase')}
-                />
-                Tambah
-              </label>
-              <label className="check-row" htmlFor="stok-arah-kurangi">
-                <input
-                  id="stok-arah-kurangi"
-                  type="radio"
-                  name="stok-arah"
-                  value="decrease"
-                  checked={direction === 'decrease'}
-                  onChange={() => setDirection('decrease')}
-                />
-                Kurangi
-              </label>
-            </div>
-          </div>
+      <div className="dose-stock dose-stock-form">
+        {noProducts ? (
+          <EmptyBlock title="Belum ada produk yang stoknya dipantau.">
+            <p className="meta">
+              Pemantauan stok diaktifkan per produk di halaman Katalog. Aktifkan dulu di sana, lalu
+              catat penerimaan pertamanya di sini.
+            </p>
+          </EmptyBlock>
         ) : null}
 
-        <div className="field">
-          <label className="field-label" htmlFor="stok-jumlah">
-            Jumlah{selected === null ? '' : ` (${selected.unit})`}
-          </label>
-          <input
-            id="stok-jumlah"
-            className="input"
-            type="number"
-            inputMode="numeric"
-            min={1}
-            max={AMOUNT_MAX}
-            step={1}
-            value={amount}
-            required
-            aria-invalid={
-              (amount !== '' && parsedAmount === null) || fieldError('quantityDelta') !== null
-                ? true
-                : undefined
-            }
-            aria-describedby="stok-jumlah-petunjuk"
-            onChange={(event) => setAmount(event.target.value)}
-          />
-          <p className="field-hint" id="stok-jumlah-petunjuk">
-            Isi angka positif. {type === 'adjustment'
-              ? 'Arah di sebelah kiri menentukan menambah atau mengurangi.'
-              : 'Penerimaan selalu menambah stok.'}
-          </p>
-          {amount !== '' && parsedAmount === null ? (
-            <p className="field-error">Jumlah harus bilangan bulat 1 sampai {count(AMOUNT_MAX)}.</p>
+        <div className="form-grid">
+          <div className="field span-2">
+            <label className="field-label" htmlFor="stok-produk">
+              Produk
+            </label>
+            <select
+              id="stok-produk"
+              className="select"
+              value={productId}
+              required
+              aria-invalid={fieldError('productId') !== null ? true : undefined}
+              onChange={(event) => setProductId(event.target.value)}
+            >
+              <option value="">
+                {productsLoading ? 'Memuat produk…' : 'Pilih produk yang stoknya dipantau'}
+              </option>
+              {sorted.map((product) => (
+                <option key={product.id} value={product.id}>
+                  {product.name} · {product.sku}
+                  {product.active ? '' : ' (diarsipkan)'}
+                </option>
+              ))}
+            </select>
+            {fieldError('productId') !== null ? (
+              <p className="field-error">{fieldError('productId')?.message}</p>
+            ) : null}
+          </div>
+
+          {owner ? (
+            <div className="field span-2" role="radiogroup" aria-labelledby="stok-jenis-label">
+              <span className="field-label" id="stok-jenis-label">
+                Jenis pergerakan
+              </span>
+              <div className="check-list">
+                <label className="check-row" htmlFor="stok-jenis-receive">
+                  <input
+                    id="stok-jenis-receive"
+                    type="radio"
+                    name="stok-jenis"
+                    value="receive"
+                    checked={type === 'receive'}
+                    onChange={() => setType('receive')}
+                  />
+                  Penerimaan — barang masuk, selalu menambah stok
+                </label>
+                <label className="check-row" htmlFor="stok-jenis-adjustment">
+                  <input
+                    id="stok-jenis-adjustment"
+                    type="radio"
+                    name="stok-jenis"
+                    value="adjustment"
+                    checked={type === 'adjustment'}
+                    onChange={() => setType('adjustment')}
+                  />
+                  Penyesuaian — koreksi hitungan, dapat menambah atau mengurangi
+                </label>
+              </div>
+            </div>
+          ) : (
+            <p className="meta span-2">
+              Jenis pergerakan: Penerimaan. Penyesuaian stok hanya dapat dicatat oleh pemilik.
+            </p>
+          )}
+
+          {type === 'adjustment' ? (
+            <div className="field" role="radiogroup" aria-labelledby="stok-arah-label">
+              <span className="field-label" id="stok-arah-label">
+                Arah penyesuaian
+              </span>
+              <div className="check-list">
+                <label className="check-row" htmlFor="stok-arah-tambah">
+                  <input
+                    id="stok-arah-tambah"
+                    type="radio"
+                    name="stok-arah"
+                    value="increase"
+                    checked={direction === 'increase'}
+                    onChange={() => setDirection('increase')}
+                  />
+                  Tambah
+                </label>
+                <label className="check-row" htmlFor="stok-arah-kurangi">
+                  <input
+                    id="stok-arah-kurangi"
+                    type="radio"
+                    name="stok-arah"
+                    value="decrease"
+                    checked={direction === 'decrease'}
+                    onChange={() => setDirection('decrease')}
+                  />
+                  Kurangi
+                </label>
+              </div>
+            </div>
           ) : null}
-          {fieldError('quantityDelta') !== null ? (
-            <p className="field-error">{fieldError('quantityDelta')?.message}</p>
-          ) : null}
+
+          <div className="field">
+            <label className="field-label" htmlFor="stok-jumlah">
+              Jumlah{selected === null ? '' : ` (${selected.unit})`}
+            </label>
+            <input
+              id="stok-jumlah"
+              className="input"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={AMOUNT_MAX}
+              step={1}
+              value={amount}
+              required
+              aria-invalid={
+                (amount !== '' && parsedAmount === null) || fieldError('quantityDelta') !== null
+                  ? true
+                  : undefined
+              }
+              aria-describedby="stok-jumlah-petunjuk"
+              onChange={(event) => setAmount(event.target.value)}
+            />
+            <p className="field-hint" id="stok-jumlah-petunjuk">
+              Isi angka positif. {type === 'adjustment'
+                ? 'Arah di sebelah kiri menentukan menambah atau mengurangi.'
+                : 'Penerimaan selalu menambah stok.'}
+            </p>
+            {amount !== '' && parsedAmount === null ? (
+              <p className="field-error">Jumlah harus bilangan bulat 1 sampai {count(AMOUNT_MAX)}.</p>
+            ) : null}
+            {fieldError('quantityDelta') !== null ? (
+              <p className="field-error">{fieldError('quantityDelta')?.message}</p>
+            ) : null}
+          </div>
+
+          <div className="field span-2">
+            <label className="field-label" htmlFor="stok-alasan">
+              Alasan
+            </label>
+            <textarea
+              id="stok-alasan"
+              className="textarea"
+              value={reason}
+              maxLength={REASON_MAX}
+              required
+              aria-invalid={fieldError('reason') !== null ? true : undefined}
+              aria-describedby="stok-alasan-petunjuk"
+              onChange={(event) => setReason(event.target.value)}
+            />
+            <p className="field-hint" id="stok-alasan-petunjuk">
+              Wajib diisi, 1 sampai {REASON_MAX} karakter. Contoh: kiriman supplier 9 Nov, atau
+              koreksi setelah stock opname.
+            </p>
+            {fieldError('reason') !== null ? (
+              <p className="field-error">{fieldError('reason')?.message}</p>
+            ) : null}
+          </div>
+
+          <div className="field span-2">
+            <label className="field-label" htmlFor="stok-ambang">
+              Ambang stok menipis (opsional)
+            </label>
+            <input
+              id="stok-ambang"
+              className="input"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={AMOUNT_MAX}
+              step={1}
+              value={threshold}
+              aria-invalid={thresholdInvalid || fieldError('lowStockThreshold') !== null ? true : undefined}
+              aria-describedby="stok-ambang-petunjuk"
+              onChange={(event) => setThreshold(event.target.value)}
+            />
+            <p className="field-hint" id="stok-ambang-petunjuk">
+              Kosongkan untuk membiarkan ambang yang berlaku sekarang
+              {selected === null ? '' : ' pada produk ini'}. Produk ditandai menipis saat jumlah
+              tersedia tidak lebih dari ambang ini.
+            </p>
+            {thresholdInvalid ? (
+              <p className="field-error">Ambang harus bilangan bulat 0 sampai {count(AMOUNT_MAX)}.</p>
+            ) : null}
+            {fieldError('lowStockThreshold') !== null ? (
+              <p className="field-error">{fieldError('lowStockThreshold')?.message}</p>
+            ) : null}
+          </div>
         </div>
 
-        <div className="field span-2">
-          <label className="field-label" htmlFor="stok-alasan">
-            Alasan
-          </label>
-          <textarea
-            id="stok-alasan"
-            className="textarea"
-            value={reason}
-            maxLength={REASON_MAX}
-            required
-            aria-invalid={fieldError('reason') !== null ? true : undefined}
-            aria-describedby="stok-alasan-petunjuk"
-            onChange={(event) => setReason(event.target.value)}
-          />
-          <p className="field-hint" id="stok-alasan-petunjuk">
-            Wajib diisi, 1 sampai {REASON_MAX} karakter. Contoh: kiriman supplier 9 Nov, atau
-            koreksi setelah stock opname.
+        {selected !== null && onHand !== undefined ? (
+          <p className="meta dose-stock-preview" role="status">
+            Stok fisik tercatat sekarang: {count(onHand)} {selected.unit}
+            {reserved > 0 ? `, ${count(reserved)} di antaranya sedang ditahan pembayaran` : ''}.
+            {expected !== null
+              ? ` Perkiraan setelah disimpan: ${count(expected)} ${selected.unit}.`
+              : ''}
           </p>
-          {fieldError('reason') !== null ? (
-            <p className="field-error">{fieldError('reason')?.message}</p>
-          ) : null}
-        </div>
+        ) : null}
 
-        <div className="field span-2">
-          <label className="field-label" htmlFor="stok-ambang">
-            Ambang stok menipis (opsional)
-          </label>
-          <input
-            id="stok-ambang"
-            className="input"
-            type="number"
-            inputMode="numeric"
-            min={0}
-            max={AMOUNT_MAX}
-            step={1}
-            value={threshold}
-            aria-invalid={thresholdInvalid || fieldError('lowStockThreshold') !== null ? true : undefined}
-            aria-describedby="stok-ambang-petunjuk"
-            onChange={(event) => setThreshold(event.target.value)}
-          />
-          <p className="field-hint" id="stok-ambang-petunjuk">
-            Kosongkan untuk membiarkan ambang yang berlaku sekarang
-            {selected === null ? '' : ' pada produk ini'}. Produk ditandai menipis saat jumlah
-            tersedia tidak lebih dari ambang ini.
+        {belowZero ? (
+          <p className="field-error">
+            Pengurangan ini membuat stok menjadi negatif, dan akan ditolak server.
           </p>
-          {thresholdInvalid ? (
-            <p className="field-error">Ambang harus bilangan bulat 0 sampai {count(AMOUNT_MAX)}.</p>
-          ) : null}
-          {fieldError('lowStockThreshold') !== null ? (
-            <p className="field-error">{fieldError('lowStockThreshold')?.message}</p>
-          ) : null}
-        </div>
+        ) : null}
+
+        {belowReserved ? (
+          <p className="field-error">
+            Hasilnya lebih kecil dari {count(reserved)} yang sedang ditahan pembayaran berjalan, dan
+            akan ditolak server.
+          </p>
+        ) : null}
+
+        {failure !== null ? (
+          <WriteError
+            failure={failure}
+            unchangedNote="Stok produk ini belum berubah."
+            onRecheck={() => {
+              mutate.clear(key);
+              onRecorded();
+            }}
+          />
+        ) : null}
       </div>
-
-      {selected !== null && onHand !== undefined ? (
-        <p className="meta" role="status">
-          Stok fisik tercatat sekarang: {count(onHand)} {selected.unit}
-          {reserved > 0 ? `, ${count(reserved)} di antaranya sedang ditahan pembayaran` : ''}.
-          {expected !== null
-            ? ` Perkiraan setelah disimpan: ${count(expected)} ${selected.unit}.`
-            : ''}
-        </p>
-      ) : null}
-
-      {belowZero ? (
-        <p className="field-error">
-          Pengurangan ini membuat stok menjadi negatif, dan akan ditolak server.
-        </p>
-      ) : null}
-
-      {belowReserved ? (
-        <p className="field-error">
-          Hasilnya lebih kecil dari {count(reserved)} yang sedang ditahan pembayaran berjalan, dan
-          akan ditolak server.
-        </p>
-      ) : null}
-
-      {failure !== null ? (
-        <WriteError
-          failure={failure}
-          unchangedNote="Stok produk ini belum berubah."
-          onRecheck={() => {
-            mutate.clear(key);
-            onRecorded();
-          }}
-        />
-      ) : null}
     </Dialog>
   );
 }

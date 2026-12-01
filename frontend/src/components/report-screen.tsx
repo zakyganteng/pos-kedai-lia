@@ -108,118 +108,120 @@ export function ReportScreen() {
   };
 
   return (
-    <main className="pos-main" id="konten">
-      <div className="page-head">
-        <h1 className="page-title">Laporan</h1>
-        <p className="meta">{line.name}</p>
-      </div>
-
-      <section className="section" aria-label="Rentang tanggal">
-        <div className="toolbar">
-          <div className="toolbar-filters">
-            <div className="field">
-              <label className="field-label" htmlFor="laporan-dari">
-                Dari tanggal
-              </label>
-              <input
-                id="laporan-dari"
-                className="input"
-                type="date"
-                value={from}
-                max={to}
-                aria-invalid={rangeError !== null ? true : undefined}
-                onChange={(event) => {
-                  setFrom(event.target.value);
-                  download.clear('csv');
-                }}
-              />
-            </div>
-            <div className="field">
-              <label className="field-label" htmlFor="laporan-sampai">
-                Sampai tanggal
-              </label>
-              <input
-                id="laporan-sampai"
-                className="input"
-                type="date"
-                value={to}
-                min={from}
-                aria-invalid={rangeError !== null ? true : undefined}
-                onChange={(event) => {
-                  setTo(event.target.value);
-                  download.clear('csv');
-                }}
-              />
-            </div>
-          </div>
-
-          {manages ? (
-            <div className="btn-row">
-              <button
-                type="button"
-                className="btn btn-secondary btn-tall"
-                disabled={csvBusy || rangeError !== null}
-                onClick={() => void exportCsv()}
-              >
-                {csvBusy ? 'Menyiapkan CSV…' : 'Unduh CSV'}
-              </button>
-            </div>
-          ) : null}
+    <main className="pos-main dose-reports" id="konten">
+      <div className="dose-reports-head">
+        <div className="page-head">
+          <h1 className="page-title">Laporan</h1>
+          <p className="meta">{line.name}</p>
         </div>
 
-        <div className="chip-row" role="group" aria-label="Rentang cepat">
-          {presets().map((preset) => (
+        <section className="section dose-reports-range" aria-label="Rentang tanggal">
+          <div className="toolbar">
+            <div className="toolbar-filters">
+              <div className="field">
+                <label className="field-label" htmlFor="laporan-dari">
+                  Dari tanggal
+                </label>
+                <input
+                  id="laporan-dari"
+                  className="input"
+                  type="date"
+                  value={from}
+                  max={to}
+                  aria-invalid={rangeError !== null ? true : undefined}
+                  onChange={(event) => {
+                    setFrom(event.target.value);
+                    download.clear('csv');
+                  }}
+                />
+              </div>
+              <div className="field">
+                <label className="field-label" htmlFor="laporan-sampai">
+                  Sampai tanggal
+                </label>
+                <input
+                  id="laporan-sampai"
+                  className="input"
+                  type="date"
+                  value={to}
+                  min={from}
+                  aria-invalid={rangeError !== null ? true : undefined}
+                  onChange={(event) => {
+                    setTo(event.target.value);
+                    download.clear('csv');
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="chip-row" role="group" aria-label="Rentang cepat">
+              {presets().map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  className="chip"
+                  aria-pressed={from === preset.from && to === preset.to}
+                  onClick={() => applyPreset(preset)}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+
+            {manages ? (
+              <div className="btn-row dose-reports-export">
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  disabled={csvBusy || rangeError !== null}
+                  onClick={() => void exportCsv()}
+                >
+                  {csvBusy ? 'Menyiapkan CSV…' : 'Unduh CSV'}
+                </button>
+              </div>
+            ) : null}
+          </div>
+
+          {rangeError !== null ? (
+            <p className="field-error" role="alert">
+              {rangeError}
+            </p>
+          ) : (
+            <p className="meta">
+              Rentang {businessDate(from)} sampai {businessDate(to)} · {count(days ?? 0)} hari.
+            </p>
+          )}
+
+          {csvFailure !== null ? (
+            <div className="notice notice-error" role="alert">
+              <p className="notice-title">Berkas CSV belum dapat diunduh.</p>
+              <p className="meta">{csvFailure.message}</p>
+              {csvFailure.status === 413 ? (
+                <p className="meta">
+                  Rentang ini berisi lebih dari 10.000 transaksi dan tidak diekspor sebagian.
+                  Persempit rentang tanggalnya, misalnya per bulan, lalu unduh lagi.
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+        </section>
+
+        <div className="tabs" role="tablist" aria-label="Pengelompokan laporan">
+          {visibleGroups.map((group) => (
             <button
-              key={preset.label}
+              key={group.value}
               type="button"
-              className="chip"
-              aria-pressed={from === preset.from && to === preset.to}
-              onClick={() => applyPreset(preset)}
+              role="tab"
+              id={`laporan-tab-${group.value}`}
+              aria-selected={groupBy === group.value}
+              aria-controls="laporan-panel"
+              className="tab"
+              onClick={() => setGroupBy(group.value)}
             >
-              {preset.label}
+              {group.label}
             </button>
           ))}
         </div>
-
-        {rangeError !== null ? (
-          <p className="field-error" role="alert">
-            {rangeError}
-          </p>
-        ) : (
-          <p className="meta">
-            Rentang {businessDate(from)} sampai {businessDate(to)} · {count(days ?? 0)} hari.
-          </p>
-        )}
-
-        {csvFailure !== null ? (
-          <div className="notice notice-error" role="alert">
-            <p className="notice-title">Berkas CSV belum dapat diunduh.</p>
-            <p className="meta">{csvFailure.message}</p>
-            {csvFailure.status === 413 ? (
-              <p className="meta">
-                Rentang ini berisi lebih dari 10.000 transaksi dan tidak diekspor sebagian.
-                Persempit rentang tanggalnya, misalnya per bulan, lalu unduh lagi.
-              </p>
-            ) : null}
-          </div>
-        ) : null}
-      </section>
-
-      <div className="tabs" role="tablist" aria-label="Pengelompokan laporan">
-        {visibleGroups.map((group) => (
-          <button
-            key={group.value}
-            type="button"
-            role="tab"
-            id={`laporan-tab-${group.value}`}
-            aria-selected={groupBy === group.value}
-            aria-controls="laporan-panel"
-            className="tab"
-            onClick={() => setGroupBy(group.value)}
-          >
-            {group.label}
-          </button>
-        ))}
       </div>
 
       <div
@@ -248,30 +250,31 @@ export function ReportScreen() {
 
         {value !== null ? (
           <>
-            <div className="stat-grid">
-              <div className="stat-card">
-                <p className="stat-label">Pendapatan terkonfirmasi — bukan laba</p>
-                <p className="stat-value money">{rupiah(value.totalSales)}</p>
+            <dl className="dose-reports-summary">
+              <div className="dose-reports-figure dose-reports-lead">
+                <dt className="stat-label">Pendapatan terkonfirmasi — bukan laba</dt>
+                <dd className="dose-reports-total money">{rupiah(value.totalSales)}</dd>
               </div>
-              <div className="stat-card">
-                <p className="stat-label">Jumlah transaksi</p>
-                <p className="stat-value">{count(value.transactionCount)}</p>
+              <div className="dose-reports-figure">
+                <dt className="stat-label">Jumlah transaksi</dt>
+                <dd className="stat-value">{count(value.transactionCount)}</dd>
               </div>
-              <div className="stat-card">
-                <p className="stat-label">Rata-rata per transaksi</p>
-                <p className="stat-value money">{rupiah(average)}</p>
+              <div className="dose-reports-figure">
+                <dt className="stat-label">Rata-rata per transaksi</dt>
+                <dd className="stat-value money">{rupiah(average)}</dd>
               </div>
-              <div className="stat-card">
-                <p className="stat-label">Zona waktu perhitungan</p>
-                <p className="stat-value">{value.timezone}</p>
-              </div>
-            </div>
+            </dl>
 
-            <p className="meta">
-              Hanya transaksi lunas dengan pembayaran terkonfirmasi yang dihitung. Pembayaran yang
-              masih menunggu, gagal, atau dibatalkan setelah lunas tidak termasuk. Angka ini
-              pendapatan, bukan laba: biaya bahan dan operasional tidak diketahui sistem ini.
-            </p>
+            <div className="dose-reports-notes">
+              <p className="meta">
+                Hanya transaksi lunas dengan pembayaran terkonfirmasi yang dihitung. Pembayaran yang
+                masih menunggu, gagal, atau dibatalkan setelah lunas tidak termasuk. Angka ini
+                pendapatan, bukan laba: biaya bahan dan operasional tidak diketahui sistem ini.
+              </p>
+              <p className="meta">
+                Zona waktu perhitungan: <span className="mono">{value.timezone}</span>
+              </p>
+            </div>
 
             <ReportGroups
               line={line}

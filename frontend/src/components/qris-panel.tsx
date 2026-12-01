@@ -64,13 +64,15 @@ export function QrisPanel({ payment, polling, statusCheckFailed, onCheckNow, sal
 
   return (
     <section className="stack" aria-labelledby="qris-heading">
-      <h2 className="section-title" id="qris-heading">
-        Pembayaran QRIS
-      </h2>
+      <div className="qris-head">
+        <h2 className="section-title" id="qris-heading">
+          Pembayaran QRIS
+        </h2>
 
-      <p>
-        <StatusBadge label={paymentLabel(payment.status)} tone={paymentTone(payment.status)} />
-      </p>
+        <p>
+          <StatusBadge label={paymentLabel(payment.status)} tone={paymentTone(payment.status)} />
+        </p>
+      </div>
 
       {content === null ? (
         <Notice tone="warning" title="Kode QR belum tersedia dari server" live="polite">
@@ -127,7 +129,7 @@ export function QrisPanel({ payment, polling, statusCheckFailed, onCheckNow, sal
               Periksa status sekarang
             </button>
             {}
-            <button type="button" className="btn btn-info" onClick={() => openPaymentScreen(saleId)}>
+            <button type="button" className="btn btn-secondary" onClick={() => openPaymentScreen(saleId)}>
               [Dev] Buka Payment Screen
             </button>
           </div>

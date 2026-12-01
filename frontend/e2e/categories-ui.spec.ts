@@ -9,10 +9,26 @@ test('Kasir categories combine with search and leave salon services unchanged', 
   await filters.getByRole('button', { name: 'Makanan', exact: true }).click();
   await expect(page.locator('.catalog-item')).toHaveCount(2);
   const food = filters.getByRole('button', { name: 'Makanan', exact: true });
+  await expect(food).toHaveAttribute('aria-pressed', 'true');
   await food.hover();
-  const selectedStyle = await food.evaluate(element => ({ color: getComputedStyle(element).color, background: getComputedStyle(element).backgroundColor }));
-  expect(selectedStyle.color).toBe('rgb(255, 255, 255)');
-  expect(selectedStyle.background).toBe('rgb(113, 48, 64)');
+  // Dose selected-hover: ink on accent-soft. Both sides go through the same canvas, so oklch/rgb serialisation cannot differ.
+  const selectedStyle = () => food.evaluate(element => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext('2d', { colorSpace: 'srgb', willReadFrequently: true })!;
+    const srgb = (value: string) => { context.clearRect(0, 0, 1, 1); context.fillStyle = value; context.fillRect(0, 0, 1, 1); return Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3)); };
+    const probe = document.body.appendChild(document.createElement('span'));
+    const token = (name: string) => { probe.style.color = `var(${name})`; return srgb(getComputedStyle(probe).color); };
+    const resolved = { color: srgb(getComputedStyle(element).color), background: srgb(getComputedStyle(element).backgroundColor), ink: token('--color-ink'), soft: token('--color-accent-soft') };
+    probe.remove();
+    return resolved;
+  });
+  const { ink, soft } = await selectedStyle();
+  // The chip eases background/border over 120ms, so poll for the settled colours.
+  await expect.poll(async () => { const { color, background } = await selectedStyle(); return { color, background }; }).toEqual({ color: ink, background: soft });
+  const luminance = (rgb: number[]) => rgb.map(value => value / 255).map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+  const [light, dark] = [luminance(soft), luminance(ink)].sort((a, b) => b - a);
+  expect((light + 0.05) / (dark + 0.05)).toBeGreaterThanOrEqual(4.5);
   await page.getByLabel('Cari produk', { exact: true }).fill('Produk kasir');
   await expect(page.locator('.catalog-item')).toHaveCount(1);
   await expect(page.getByRole('button', { name: /Tambah.*Produk kasir ke pesanan/ })).toBeVisible();

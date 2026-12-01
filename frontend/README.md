@@ -1,6 +1,6 @@
 # Lia POS frontend
 
-Next.js App Router + TypeScript, connected to the existing Go API. Visual direction: [Boutique Lia](../design.md), with locally bundled Lato and Lora fonts. The user-facing interface is Indonesian.
+Next.js App Router + TypeScript, connected to the existing Go API. Visual direction: [Dose](../design.md), with locally bundled Schibsted Grotesk, Instrument Sans and DM Mono fonts (see [Font licenses](#font-licenses)). The user-facing interface is Indonesian.
 
 ## Start
 
@@ -104,8 +104,16 @@ Requirements: the Docker `db` and `backend` containers must be running, Go must 
 
 Tests use the existing backend container's connection configuration internally to connect to the disposable database; database/provider credentials are not printed. Do not run these tests against an unrelated Docker project. Screenshots and traces under `test-results/` may contain test session details and are gitignored.
 
-Runtime verification evidence is recorded in [docs/FRONTEND-VERIFICATION.md](../docs/FRONTEND-VERIFICATION.md) when the implemented UI has been exercised. A passing build alone does not prove keyboard, mobile, or payment behavior.
+Runtime verification evidence is recorded in [docs/FRONTEND-VERIFICATION.md](../docs/FRONTEND-VERIFICATION.md) when the implemented UI has been exercised. A passing build alone does not prove keyboard, mobile, or payment behavior. The Dose redesign's evidence is in [docs/DOSE-REDESIGN-VERIFICATION.md](../docs/DOSE-REDESIGN-VERIFICATION.md); FRONTEND-VERIFICATION.md records the earlier Boutique Lia appearance as history.
 
 ## Font licenses
 
-Lato is distributed under the SIL Open Font License 1.1, and Lora under the SIL Open Font License 1.1. The bundled `@fontsource/lato` and `@fontsource/lora` packages include their license files; copies are distributed under `public/licenses/` in the standalone image. These fonts are served as local WOFF2 assets by Next.js; no runtime Google Fonts requests are required.
+The app loads three typefaces, all distributed under the SIL Open Font License 1.1:
+
+- Schibsted Grotesk 700, for headings;
+- Instrument Sans 400 and 500, for body text and controls;
+- DM Mono 400 and 500, for reference and time metadata.
+
+They come from the exact-pinned `@fontsource/schibsted-grotesk`, `@fontsource/instrument-sans` and `@fontsource/dm-mono` 5.3.0 packages. `src/app/layout.tsx` loads their latin WOFF2 files with `next/font/local` (`display: "swap"`, system fallbacks). The packages include their license files; copies are in `public/licenses/` (`SchibstedGrotesk.txt`, `InstrumentSans.txt`, `DMMono.txt`) and are distributed in the standalone image. These fonts are served as local WOFF2 assets by Next.js; no runtime Google Fonts requests are required.
+
+The earlier Lato and Lora fonts (`@fontsource/lato` and `@fontsource/lora` 5.3.0, also SIL Open Font License 1.1) remain installed, and their license copies `Lato.txt` and `Lora.txt` remain in `public/licenses/`. The app no longer loads them.

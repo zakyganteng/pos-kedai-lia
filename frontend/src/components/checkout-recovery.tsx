@@ -42,7 +42,7 @@ export function CheckoutRecovery({
   const manualReview = phase.failure.code === 'CHECKOUT_FORMAT_CHANGED';
 
   return (
-    <div className="stack">
+    <div className="stack dose-recovery">
       <Notice
         tone="error"
         title={
