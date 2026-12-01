@@ -139,124 +139,126 @@ export function QueueAddDialog({
           </>
         }
       >
-        {viewingDate !== todayDate ? (
-          <p className="field-hint">
-            Daftar sedang menampilkan tanggal lain. Antrean baru tetap masuk ke tanggal hari ini,
-            dan tampilan akan berpindah ke hari ini setelah tersimpan.
-          </p>
-        ) : null}
-
-        <form
-          id="antrean-form-tambah"
-          className="stack"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void submit();
-          }}
-        >
-          <fieldset className="field">
-            <legend className="field-label">Layanan</legend>
-            {servicesLoading ? <LoadingBlock label="Memuat layanan…" /> : null}
-            {!servicesLoading && activeServices.length === 0 ? (
-              <EmptyBlock title="Belum ada layanan aktif pada unit usaha ini.">
-                <p className="meta">
-                  Tambahkan layanan lebih dulu sebelum membuka antrean.
-                </p>
-              </EmptyBlock>
-            ) : null}
-            {activeServices.length > 0 ? (
-              <div className="check-list">
-                {activeServices.map((service) => (
-                  <label className="check-row" key={service.id}>
-                    <input
-                      type="checkbox"
-                      checked={serviceIds.includes(service.id)}
-                      onChange={() => toggle(service.id)}
-                    />
-                    <span>{service.name}</span>
-                    <span className="meta money queue-service-price">{rupiah(service.price)}</span>
-                  </label>
-                ))}
-              </div>
-            ) : null}
-            <p className="field-hint" role="status">
-              {serviceIds.length === 0
-                ? 'Pilih sedikitnya satu layanan.'
-                : `${serviceIds.length} layanan dipilih · perkiraan ${rupiah(estimate)}`}
+        <div className="dose-queue dose-queue-form">
+          {viewingDate !== todayDate ? (
+            <p className="field-hint">
+              Daftar sedang menampilkan tanggal lain. Antrean baru tetap masuk ke tanggal hari ini,
+              dan tampilan akan berpindah ke hari ini setelah tersimpan.
             </p>
-            {tooMany ? (
-              <p className="field-error">Maksimal {SERVICES_MAX} layanan untuk satu antrean.</p>
-            ) : null}
-          </fieldset>
+          ) : null}
 
-          <div className="field">
-            <span className="field-label" id="antrean-tambah-pelanggan-label">
-              Pelanggan (opsional)
-            </span>
-            <div className="btn-row">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                aria-describedby="antrean-tambah-pelanggan-label"
-                onClick={() => setPickerOpen(true)}
-              >
-                {customer === null ? 'Pilih pelanggan' : `Ganti: ${customer.name}`}
-              </button>
-              {customer !== null ? (
+          <form
+            id="antrean-form-tambah"
+            className="stack"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void submit();
+            }}
+          >
+            <fieldset className="field queue-service-field">
+              <legend className="field-label">Layanan</legend>
+              {servicesLoading ? <LoadingBlock label="Memuat layanan…" /> : null}
+              {!servicesLoading && activeServices.length === 0 ? (
+                <EmptyBlock title="Belum ada layanan aktif pada unit usaha ini.">
+                  <p className="meta">
+                    Tambahkan layanan lebih dulu sebelum membuka antrean.
+                  </p>
+                </EmptyBlock>
+              ) : null}
+              {activeServices.length > 0 ? (
+                <div className="check-list">
+                  {activeServices.map((service) => (
+                    <label className="check-row" key={service.id}>
+                      <input
+                        type="checkbox"
+                        checked={serviceIds.includes(service.id)}
+                        onChange={() => toggle(service.id)}
+                      />
+                      <span>{service.name}</span>
+                      <span className="meta money queue-service-price">{rupiah(service.price)}</span>
+                    </label>
+                  ))}
+                </div>
+              ) : null}
+              <p className="field-hint" role="status">
+                {serviceIds.length === 0
+                  ? 'Pilih sedikitnya satu layanan.'
+                  : `${serviceIds.length} layanan dipilih · perkiraan ${rupiah(estimate)}`}
+              </p>
+              {tooMany ? (
+                <p className="field-error">Maksimal {SERVICES_MAX} layanan untuk satu antrean.</p>
+              ) : null}
+            </fieldset>
+
+            <div className="field">
+              <span className="field-label" id="antrean-tambah-pelanggan-label">
+                Pelanggan (opsional)
+              </span>
+              <div className="btn-row">
                 <button
                   type="button"
-                  className="btn btn-quiet"
-                  onClick={() => update({ customer: null })}
+                  className="btn btn-secondary"
+                  aria-describedby="antrean-tambah-pelanggan-label"
+                  onClick={() => setPickerOpen(true)}
                 >
-                  Hapus pilihan
+                  {customer === null ? 'Pilih pelanggan' : `Ganti: ${customer.name}`}
                 </button>
-              ) : null}
+                {customer !== null ? (
+                  <button
+                    type="button"
+                    className="btn btn-quiet"
+                    onClick={() => update({ customer: null })}
+                  >
+                    Hapus pilihan
+                  </button>
+                ) : null}
+              </div>
+              <p className="field-hint">
+                {customer === null ? 'Tanpa pelanggan' : `Terpilih: ${customer.name}`}
+              </p>
             </div>
-            <p className="field-hint">
-              {customer === null ? 'Tanpa pelanggan' : `Terpilih: ${customer.name}`}
-            </p>
-          </div>
 
-          <div className="field">
-            <label className="field-label" htmlFor="antrean-tambah-catatan">
-              Catatan (opsional)
-            </label>
-            <textarea
-              id="antrean-tambah-catatan"
-              className="textarea"
-              maxLength={NOTE_MAX}
-              value={note}
-              onChange={(event) => update({ note: event.target.value })}
-            />
-            <p className="field-hint">
-              {note.length} dari {NOTE_MAX} karakter.
-            </p>
-          </div>
-        </form>
+            <div className="field">
+              <label className="field-label" htmlFor="antrean-tambah-catatan">
+                Catatan (opsional)
+              </label>
+              <textarea
+                id="antrean-tambah-catatan"
+                className="textarea"
+                maxLength={NOTE_MAX}
+                value={note}
+                onChange={(event) => update({ note: event.target.value })}
+              />
+              <p className="field-hint">
+                {note.length} dari {NOTE_MAX} karakter.
+              </p>
+            </div>
+          </form>
 
-        {failure !== null ? (
-          <>
-            {failure.fieldErrors.length > 0 ? (
-              <ul className="field-error">
-                {failure.fieldErrors.map((entry) => (
-                  <li key={`${entry.field}:${entry.message}`}>
-                    {entry.field}: {entry.message}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            <WriteError
-              failure={failure}
-              unchangedNote="Antrean baru belum dibuat."
-              onRecheck={() => {
-                // The same key is kept, so pressing Tambah again replays the
-                // original request instead of creating a second entry.
-                mutate.clear('create');
-                onClose();
-              }}
-            />
-          </>
-        ) : null}
+          {failure !== null ? (
+            <>
+              {failure.fieldErrors.length > 0 ? (
+                <ul className="field-error">
+                  {failure.fieldErrors.map((entry) => (
+                    <li key={`${entry.field}:${entry.message}`}>
+                      {entry.field}: {entry.message}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <WriteError
+                failure={failure}
+                unchangedNote="Antrean baru belum dibuat."
+                onRecheck={() => {
+                  // The same key is kept, so pressing Tambah again replays the
+                  // original request instead of creating a second entry.
+                  mutate.clear('create');
+                  onClose();
+                }}
+              />
+            </>
+          ) : null}
+        </div>
       </Dialog>
 
       <CustomerPicker

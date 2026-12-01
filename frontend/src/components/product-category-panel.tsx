@@ -105,7 +105,7 @@ export function ProductCategoryPanel({
   };
 
   return (
-    <section className="katalog-pane" aria-labelledby="produk-heading">
+    <section className="katalog-pane katalog-pane-assign" aria-labelledby="produk-heading">
       <h2 className="section-title" id="produk-heading">
         Kategori produk
       </h2>
@@ -210,16 +210,25 @@ export function ProductCategoryPanel({
                         : `${assigned.name} (diarsipkan)`,
                   }
                 : null;
+            // The saved category, worded as its option is, so it stays in view
+            // while the select shows an unsaved draft.
+            const savedLabel =
+              serverValue === UNASSIGNED
+                ? 'Tanpa kategori'
+                : extra !== null
+                  ? extra.label
+                  : (assigned?.name ?? '');
 
             return (
               <li className="assign-row" key={product.id}>
                 <div className="assign-head">
                   <span className="assign-name">{product.name}</span>
                   {product.active ? null : <StatusBadge label="Nonaktif" tone="neutral" />}
-                  <span className="meta">
+                  <span className="meta money assign-price">{rupiah(product.price)}</span>
+                  <span className="meta assign-ref">
                     {product.sku} · per {product.unit}
                   </span>
-                  <span className="meta money assign-price">{rupiah(product.price)}</span>
+                  <span className="assign-current">{`Kategori tersimpan: ${savedLabel}`}</span>
                 </div>
 
                 <div className="assign-controls">

@@ -67,6 +67,7 @@ export function CustomerPicker({
         </>
       }
     >
+      <div className="dose-customer-picker">
       <div className="field">
         <label className="field-label" htmlFor="customer-search">
           Cari nama atau nomor telepon
@@ -158,6 +159,7 @@ export function CustomerPicker({
           </button>
         </nav>
       ) : null}
+      </div>
     </Dialog>
   );
 }

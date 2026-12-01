@@ -152,146 +152,155 @@ export function UserFormDialog({
       }
     >
       <form
-        className="form-grid"
+        className="form-grid dose-users dose-users-form"
         onSubmit={(event) => {
           event.preventDefault();
           void submit();
         }}
       >
-        <div className="field">
-          <label className="field-label" htmlFor="pengguna-nama">
-            Nama
-          </label>
-          <input
-            id="pengguna-nama"
-            className="input"
-            type="text"
-            value={name}
-            maxLength={NAME_MAX}
-            autoComplete="off"
-            required
-            aria-invalid={fieldError('name') !== null ? true : undefined}
-            onChange={(event) => setName(event.target.value)}
-          />
-          {fieldError('name') !== null ? (
-            <p className="field-error">{fieldError('name')}</p>
-          ) : null}
-        </div>
-
-        <div className="field">
-          <label className="field-label" htmlFor="pengguna-email">
-            Email
-          </label>
-          <input
-            id="pengguna-email"
-            className="input"
-            type="email"
-            value={email}
-            maxLength={EMAIL_MAX}
-            autoComplete="off"
-            required
-            aria-invalid={fieldError('email') !== null ? true : undefined}
-            onChange={(event) => setEmail(event.target.value)}
-          />
-          {fieldError('email') !== null ? (
-            <p className="field-error">{fieldError('email')}</p>
-          ) : null}
-        </div>
-
-        <div className="field">
-          <label className="field-label" htmlFor="pengguna-sandi">
-            {creating ? 'Kata sandi' : 'Kata sandi baru'}
-          </label>
-          <input
-            id="pengguna-sandi"
-            className="input"
-            type="password"
-            value={password}
-            maxLength={PASSWORD_MAX}
-            autoComplete="new-password"
-            required={creating}
-            aria-describedby="pengguna-sandi-petunjuk"
-            aria-invalid={fieldError('password') !== null ? true : undefined}
-            onChange={(event) => setPassword(event.target.value)}
-          />
-          <p className="field-hint" id="pengguna-sandi-petunjuk">
-            {PASSWORD_MIN} sampai {PASSWORD_MAX} karakter.
-            {creating ? '' : ' Kosongkan untuk menjaga kata sandi yang sekarang.'}
-          </p>
-          {password !== '' && password.length < PASSWORD_MIN ? (
-            <p className="field-error">Kata sandi minimal {PASSWORD_MIN} karakter.</p>
-          ) : null}
-          {fieldError('password') !== null ? (
-            <p className="field-error">{fieldError('password')}</p>
-          ) : null}
-        </div>
-
-        <div className="field">
-          <label className="field-label" htmlFor="pengguna-peran">
-            Peran
-          </label>
-          <select
-            id="pengguna-peran"
-            className="select"
-            value={role}
-            aria-invalid={fieldError('role') !== null ? true : undefined}
-            onChange={(event) => setRole(event.target.value as Role)}
-          >
-            {ROLES.map((entry) => (
-              <option key={entry} value={entry}>
-                {roleLabel(entry)}
-              </option>
-            ))}
-          </select>
-          {fieldError('role') !== null ? (
-            <p className="field-error">{fieldError('role')}</p>
-          ) : null}
-        </div>
-
-        <fieldset className="field span-2" style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="field-label">Unit usaha</legend>
-          <div className="check-list">
-            {lines.map((entry) => {
-              const checked = lineIds.includes(entry.id);
-              return (
-                <label className="check-row" key={entry.id}>
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    disabled={!checked && lineIds.length >= LINES_MAX}
-                    onChange={() => toggleLine(entry.id)}
-                  />
-                  {entry.name}
-                </label>
-              );
-            })}
+        <fieldset className="form-grid span-2 dose-users-group">
+          <legend className="dose-users-group-title">Identitas akun</legend>
+          <div className="field">
+            <label className="field-label" htmlFor="pengguna-nama">
+              Nama
+            </label>
+            <input
+              id="pengguna-nama"
+              className="input"
+              type="text"
+              value={name}
+              maxLength={NAME_MAX}
+              autoComplete="off"
+              required
+              aria-invalid={fieldError('name') !== null ? true : undefined}
+              onChange={(event) => setName(event.target.value)}
+            />
+            {fieldError('name') !== null ? (
+              <p className="field-error">{fieldError('name')}</p>
+            ) : null}
           </div>
-          <p className="field-hint">Pilih satu atau dua unit usaha.</p>
-          {lineIds.length === 0 ? (
-            <p className="field-error">Pilih minimal satu unit usaha.</p>
-          ) : null}
-          {fieldError('businessLineIds') !== null ? (
-            <p className="field-error">{fieldError('businessLineIds')}</p>
-          ) : null}
+
+          <div className="field">
+            <label className="field-label" htmlFor="pengguna-email">
+              Email
+            </label>
+            <input
+              id="pengguna-email"
+              className="input"
+              type="email"
+              value={email}
+              maxLength={EMAIL_MAX}
+              autoComplete="off"
+              required
+              aria-invalid={fieldError('email') !== null ? true : undefined}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+            {fieldError('email') !== null ? (
+              <p className="field-error">{fieldError('email')}</p>
+            ) : null}
+          </div>
         </fieldset>
 
-        <div className="field span-2">
-          <label className="check-row">
+        <fieldset className="form-grid span-2 dose-users-group">
+          <legend className="dose-users-group-title">Kredensial masuk</legend>
+          <div className="field">
+            <label className="field-label" htmlFor="pengguna-sandi">
+              {creating ? 'Kata sandi' : 'Kata sandi baru'}
+            </label>
             <input
-              type="checkbox"
-              checked={active}
-              onChange={(event) => setActive(event.target.checked)}
+              id="pengguna-sandi"
+              className="input"
+              type="password"
+              value={password}
+              maxLength={PASSWORD_MAX}
+              autoComplete="new-password"
+              required={creating}
+              aria-describedby="pengguna-sandi-petunjuk"
+              aria-invalid={fieldError('password') !== null ? true : undefined}
+              onChange={(event) => setPassword(event.target.value)}
             />
-            Akun aktif dan dapat masuk
-          </label>
-          {fieldError('active') !== null ? (
-            <p className="field-error">{fieldError('active')}</p>
-          ) : null}
-        </div>
+            <p className="field-hint" id="pengguna-sandi-petunjuk">
+              {PASSWORD_MIN} sampai {PASSWORD_MAX} karakter.
+              {creating ? '' : ' Kosongkan untuk menjaga kata sandi yang sekarang.'}
+            </p>
+            {password !== '' && password.length < PASSWORD_MIN ? (
+              <p className="field-error">Kata sandi minimal {PASSWORD_MIN} karakter.</p>
+            ) : null}
+            {fieldError('password') !== null ? (
+              <p className="field-error">{fieldError('password')}</p>
+            ) : null}
+          </div>
+        </fieldset>
+
+        <fieldset className="form-grid span-2 dose-users-group">
+          <legend className="dose-users-group-title">Hak akses</legend>
+          <div className="field">
+            <label className="field-label" htmlFor="pengguna-peran">
+              Peran
+            </label>
+            <select
+              id="pengguna-peran"
+              className="select"
+              value={role}
+              aria-invalid={fieldError('role') !== null ? true : undefined}
+              onChange={(event) => setRole(event.target.value as Role)}
+            >
+              {ROLES.map((entry) => (
+                <option key={entry} value={entry}>
+                  {roleLabel(entry)}
+                </option>
+              ))}
+            </select>
+            {fieldError('role') !== null ? (
+              <p className="field-error">{fieldError('role')}</p>
+            ) : null}
+          </div>
+
+          <fieldset className="field span-2" style={{ border: 0, padding: 0, margin: 0 }}>
+            <legend className="field-label">Unit usaha</legend>
+            <div className="check-list">
+              {lines.map((entry) => {
+                const checked = lineIds.includes(entry.id);
+                return (
+                  <label className="check-row" key={entry.id}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      disabled={!checked && lineIds.length >= LINES_MAX}
+                      onChange={() => toggleLine(entry.id)}
+                    />
+                    {entry.name}
+                  </label>
+                );
+              })}
+            </div>
+            <p className="field-hint">Pilih satu atau dua unit usaha.</p>
+            {lineIds.length === 0 ? (
+              <p className="field-error">Pilih minimal satu unit usaha.</p>
+            ) : null}
+            {fieldError('businessLineIds') !== null ? (
+              <p className="field-error">{fieldError('businessLineIds')}</p>
+            ) : null}
+          </fieldset>
+
+          <div className="field span-2">
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={active}
+                onChange={(event) => setActive(event.target.checked)}
+              />
+              Akun aktif dan dapat masuk
+            </label>
+            {fieldError('active') !== null ? (
+              <p className="field-error">{fieldError('active')}</p>
+            ) : null}
+          </div>
+        </fieldset>
       </form>
 
       {creating ? null : (
-        <p className="meta">
+        <p className="meta notice notice-warning">
           Menyimpan perubahan mengakhiri semua sesi akun ini: pengguna tersebut akan keluar di
           semua perangkat dan harus masuk kembali.
         </p>

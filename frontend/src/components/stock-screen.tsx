@@ -82,7 +82,7 @@ export function StockScreen() {
   }, []);
 
   return (
-    <main className="pos-main" id="konten">
+    <main className="pos-main dose-stock" id="konten">
       <div className="page-head">
         <h1 className="page-title">Stok</h1>
         <p className="meta">{line.name}</p>
@@ -106,7 +106,7 @@ export function StockScreen() {
       ) : (
         <>
           {manages ? (
-            <div className="toolbar">
+            <div className="toolbar dose-stock-toolbar">
               <p className="meta">
                 {owner
                   ? 'Penerimaan menambah stok; penyesuaian dapat menambah atau mengurangi.'

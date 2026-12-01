@@ -78,7 +78,7 @@ export function ReconciliationScreen() {
   const filtered = outcome !== '' || trimmedSearch !== '';
 
   return (
-    <main className="pos-main" id="konten">
+    <main className="pos-main dose-reconciliation" id="konten">
       <div className="page-head">
         <h1 className="page-title">Rekonsiliasi</h1>
         <p className="meta">{line.name}</p>
@@ -91,7 +91,7 @@ export function ReconciliationScreen() {
         </PermissionBlock>
       ) : (
         <>
-          <div style={{ marginBottom: 'var(--s4)' }}>
+          <div className="dose-reconciliation-intro">
             <Notice tone="neutral" title="Catatan peristiwa dari penyedia pembayaran">
               <p className="meta">
                 Setiap baris adalah satu peristiwa yang sudah diverifikasi server, beserta
@@ -105,7 +105,7 @@ export function ReconciliationScreen() {
 
           <div className="toolbar">
             <div className="toolbar-filters">
-              <div className="field">
+              <div className="field dose-reconciliation-search">
                 <label className="field-label" htmlFor="rekon-cari">
                   Cari peristiwa
                 </label>
@@ -208,10 +208,16 @@ export function ReconciliationScreen() {
                 <tbody>
                   {list.items.map((event) => (
                     <tr key={event.id}>
-                      <td>{dateTime(event.occurredAt)}</td>
-                      <td className="muted">{dateTime(event.createdAt)}</td>
-                      <td className="mono">{event.eventId}</td>
-                      <td>
+                      <td className="mono dose-reconciliation-occurred">
+                        {dateTime(event.occurredAt)}
+                      </td>
+                      <td className="muted mono dose-reconciliation-recorded">
+                        {dateTime(event.createdAt)}
+                      </td>
+                      <td className="mono dose-reconciliation-ref dose-reconciliation-event">
+                        {event.eventId}
+                      </td>
+                      <td className="dose-reconciliation-ref">
                         {event.outcome === 'unmatched' ? (
                           <span className="mono muted">{event.saleId || '—'}</span>
                         ) : (
@@ -221,9 +227,13 @@ export function ReconciliationScreen() {
                           </Link>
                         )}
                       </td>
-                      <td className="mono">{event.providerPaymentId}</td>
-                      <td>{providerStatusLabel(event.providerStatus)}</td>
-                      <td className="num">
+                      <td className="mono dose-reconciliation-ref dose-reconciliation-provider">
+                        {event.providerPaymentId}
+                      </td>
+                      <td className="dose-reconciliation-provider-status">
+                        {providerStatusLabel(event.providerStatus)}
+                      </td>
+                      <td className="num dose-reconciliation-amount">
                         <span className="money">{rupiah(event.amount)}</span>
                         <div className="meta">{event.currency}</div>
                       </td>

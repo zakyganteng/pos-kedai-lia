@@ -68,21 +68,23 @@ export function StockLevels({
 
   return (
     <section className="section" aria-label="Stok saat ini">
-      <div className="chip-row" role="group" aria-label="Saring daftar stok">
-        <button
-          type="button"
-          className="chip"
-          aria-pressed={lowStock}
-          onClick={() => setLowStock((value) => !value)}
-        >
-          Hanya stok menipis
-        </button>
-      </div>
+      <div className="dose-stock-filterbar">
+        <div className="chip-row" role="group" aria-label="Saring daftar stok">
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={lowStock}
+            onClick={() => setLowStock((value) => !value)}
+          >
+            Hanya stok menipis
+          </button>
+        </div>
 
-      <p className="meta">
-        Tersedia adalah stok fisik dikurangi jumlah yang sedang ditahan oleh pembayaran QRIS yang
-        belum selesai.
-      </p>
+        <p className="meta">
+          Tersedia adalah stok fisik dikurangi jumlah yang sedang ditahan oleh pembayaran QRIS yang
+          belum selesai.
+        </p>
+      </div>
 
       {list.loading ? (
         <LoadingBlock label={list.initial ? 'Memuat stok…' : 'Memperbarui daftar stok…'} />
@@ -130,7 +132,7 @@ export function StockLevels({
 
       {list.items.length > 0 ? (
         <div className="table-wrap">
-          <table className="data-table" aria-busy={list.loading}>
+          <table className="data-table dose-stock-table dose-stock-levels" aria-busy={list.loading}>
             <caption className="sr-only">Stok produk {line.name}</caption>
             <thead>
               <tr>
@@ -141,7 +143,7 @@ export function StockLevels({
                 <th scope="col" className="num">
                   Ditahan
                 </th>
-                <th scope="col" className="num">
+                <th scope="col" className="num dose-stock-available">
                   Tersedia
                 </th>
                 <th scope="col" className="num">
@@ -161,7 +163,7 @@ export function StockLevels({
                   <th scope="row">{item.productName}</th>
                   <td className="num">{count(item.quantity)}</td>
                   <td className="num">{count(item.reservedQuantity)}</td>
-                  <td className="num">{count(item.availableQuantity)}</td>
+                  <td className="num dose-stock-available">{count(item.availableQuantity)}</td>
                   <td className="num">{count(item.lowStockThreshold)}</td>
                   <td>
                     {isLow(item) ? (

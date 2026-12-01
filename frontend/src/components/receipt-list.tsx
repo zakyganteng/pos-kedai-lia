@@ -56,14 +56,14 @@ export function ReceiptList() {
   const totalPages = sales.pagination?.totalPages ?? 1;
 
   return (
-    <main className="pos-main" id="konten">
+    <main className="pos-main dose-receipts" id="konten">
       <div className="page-head">
         <h1 className="page-title">Struk</h1>
         <p className="meta">{line.name}</p>
       </div>
 
       {watchList.length > 0 ? (
-        <div style={{ marginBottom: 'var(--s4)' }}>
+        <div className="receipt-watch">
           <Notice tone="warning" title="Pembayaran yang masih dipantau" live="polite">
             <ul className="record-list">
               {watchList.map((note) => (
@@ -168,27 +168,42 @@ export function ReceiptList() {
       ) : null}
 
       {sales.items.length > 0 ? (
-        <ul className="record-list">
-          {sales.items.map((sale) => (
-            <li className="record-row" key={sale.id}>
-              <Link className="record-link" href={`/struk/${sale.id}`}>
-                <span className="sr-only">Buka struk </span>
-                {dateTime(sale.createdAt)}
-              </Link>
-              <span className="record-amount money">{rupiah(sale.total)}</span>
-              <span className="record-meta">
-                <StatusBadge label={saleLabel(sale.status)} tone={saleTone(sale.status)} />
-                {sale.payment ? (
-                  <StatusBadge
-                    label={paymentLabel(sale.payment.status)}
-                    tone={paymentTone(sale.payment.status)}
-                  />
-                ) : null}
-                <span className="meta">{sale.items.length} jenis item</span>
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="receipt-ledger">
+          {/* Visual column labels for the wide ledger; each row's own content
+              already names its values, so assistive tech skips this line. */}
+          <div className="receipt-ledger-head" aria-hidden="true">
+            <span>Waktu</span>
+            <span className="receipt-ledger-num">Total</span>
+            <span>Status transaksi</span>
+            <span>Status pembayaran</span>
+            <span>Item</span>
+          </div>
+          <ul className="record-list">
+            {sales.items.map((sale) => (
+              <li className="record-row" key={sale.id}>
+                <Link className="record-link" href={`/struk/${sale.id}`}>
+                  <span className="sr-only">Buka struk </span>
+                  {dateTime(sale.createdAt)}
+                </Link>
+                <span className="record-amount money">{rupiah(sale.total)}</span>
+                <span className="record-meta">
+                  <span className="record-cell">
+                    <StatusBadge label={saleLabel(sale.status)} tone={saleTone(sale.status)} />
+                  </span>
+                  <span className="record-cell">
+                    {sale.payment ? (
+                      <StatusBadge
+                        label={paymentLabel(sale.payment.status)}
+                        tone={paymentTone(sale.payment.status)}
+                      />
+                    ) : null}
+                  </span>
+                  <span className="record-cell meta">{sale.items.length} jenis item</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : null}
 
       {totalPages > 1 ? (

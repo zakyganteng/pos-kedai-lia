@@ -27,10 +27,12 @@ export function Receipt({ sale, line }: { sale: Sale; line: BusinessLine | null 
           {line?.name ?? 'Lia POS'}
         </h2>
         <p className="meta">{dateTime(sale.createdAt)}</p>
-        <p className="meta">Nomor transaksi {sale.id}</p>
+        <p className="meta">
+          Nomor transaksi <span className="receipt-ref">{sale.id}</span>
+        </p>
       </header>
 
-      <div className="btn-row no-print" style={{ marginBottom: 'var(--s3)' }}>
+      <div className="btn-row receipt-badges no-print">
         <StatusBadge label={saleLabel(sale.status)} tone={saleTone(sale.status)} />
         {payment ? (
           <StatusBadge label={paymentLabel(payment.status)} tone={paymentTone(payment.status)} />
@@ -69,7 +71,7 @@ export function Receipt({ sale, line }: { sale: Sale; line: BusinessLine | null 
       </table>
       </div>
 
-      <div style={{ marginTop: 'var(--s3)' }}>
+      <div className="receipt-sums">
         <div className="receipt-sum">
           <span>Subtotal</span>
           <span>{rupiah(sale.subtotal)}</span>
@@ -116,7 +118,7 @@ export function Receipt({ sale, line }: { sale: Sale; line: BusinessLine | null 
         {payment?.gatewayReference ? (
           <div className="receipt-sum">
             <dt>Referensi penyedia</dt>
-            <dd>{payment.gatewayReference}</dd>
+            <dd className="receipt-ref">{payment.gatewayReference}</dd>
           </div>
         ) : null}
       </dl>

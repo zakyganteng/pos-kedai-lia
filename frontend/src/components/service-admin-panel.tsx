@@ -263,7 +263,7 @@ export function ServiceAdminPanel({ line, onSessionExpired }: ServiceAdminPanelP
   };
 
   return (
-    <section className="stack" aria-labelledby="layanan-admin-heading">
+    <section className="stack dose-services" aria-labelledby="layanan-admin-heading">
       <h2 className="section-title" id="layanan-admin-heading">
         Layanan salon
       </h2>
@@ -275,7 +275,7 @@ export function ServiceAdminPanel({ line, onSessionExpired }: ServiceAdminPanelP
 
       <div className="toolbar">
         <div className="toolbar-filters">
-          <div className="field">
+          <div className="field dose-services-search">
             <label className="field-label" htmlFor="layanan-cari">
               Cari layanan
             </label>
@@ -374,8 +374,8 @@ export function ServiceAdminPanel({ line, onSessionExpired }: ServiceAdminPanelP
 
                 return (
                   <tr key={service.id}>
-                    <td>
-                      {service.name}
+                    <td className="dose-services-name">
+                      <span className="dose-services-name-text">{service.name}</span>
                       {restoreFailure !== null ? (
                         <WriteError
                           failure={restoreFailure}
@@ -385,12 +385,14 @@ export function ServiceAdminPanel({ line, onSessionExpired }: ServiceAdminPanelP
                       ) : null}
                     </td>
                     <td className={description === '' ? 'muted' : undefined}>
-                      {description === '' ? 'Tanpa keterangan' : description}
+                      <span className="dose-services-description">
+                        {description === '' ? 'Tanpa keterangan' : description}
+                      </span>
                     </td>
                     <td className={duration === null ? 'num muted' : 'num'}>
                       {duration === null ? '—' : `${duration} menit`}
                     </td>
-                    <td className="num money">{rupiah(service.price)}</td>
+                    <td className="num money dose-services-price">{rupiah(service.price)}</td>
                     <td>
                       <StatusBadge
                         label={service.active ? 'Aktif' : 'Diarsipkan'}
@@ -472,108 +474,117 @@ export function ServiceAdminPanel({ line, onSessionExpired }: ServiceAdminPanelP
         }
       >
         <form
-          className="form-grid"
+          className="form-grid dose-services dose-services-form"
           onSubmit={(event) => {
             event.preventDefault();
             void create();
           }}
         >
-          <div className="field span-2">
-            <label className="field-label" htmlFor="layanan-baru-nama">
-              Nama layanan
-            </label>
-            <input
-              id="layanan-baru-nama"
-              className="input"
-              type="text"
-              value={createDraft.name}
-              maxLength={NAME_MAX}
-              autoComplete="off"
-              placeholder="Potong rambut"
-              onChange={(event) =>
-                setCreateDraft((draft) => ({ ...draft, name: event.target.value }))
-              }
-            />
-          </div>
-
-          <div className="field">
-            <label className="field-label" htmlFor="layanan-baru-durasi">
-              Durasi (menit)
-            </label>
-            <input
-              id="layanan-baru-durasi"
-              className="input"
-              type="text"
-              inputMode="numeric"
-              autoComplete="off"
-              value={createDraft.duration}
-              aria-invalid={durationValid(createDraft) ? undefined : true}
-              onChange={(event) =>
-                setCreateDraft((draft) => ({ ...draft, duration: digitsOnly(event.target.value, 4) }))
-              }
-            />
-            <p className={durationValid(createDraft) ? 'field-hint' : 'field-error'}>
-              Boleh dikosongkan. Jika diisi, antara {DURATION_MIN} dan {DURATION_MAX} menit.
-            </p>
-          </div>
-
-          <div className="field">
-            <label className="field-label" htmlFor="layanan-baru-harga">
-              Harga (Rp)
-            </label>
-            <input
-              id="layanan-baru-harga"
-              className="input input-money"
-              type="text"
-              inputMode="numeric"
-              autoComplete="off"
-              value={createDraft.price}
-              onChange={(event) =>
-                setCreateDraft((draft) => ({
-                  ...draft,
-                  price: digitsOnly(event.target.value, PRICE_DIGITS),
-                }))
-              }
-            />
-            <p className="field-hint">
-              Rupiah penuh tanpa titik.{' '}
-              {createDraft.price === '' ? 'Belum diisi.' : rupiah(Number(createDraft.price))}
-            </p>
-          </div>
-
-          <div className="field span-2">
-            <label className="field-label" htmlFor="layanan-baru-keterangan">
-              Keterangan
-            </label>
-            <textarea
-              id="layanan-baru-keterangan"
-              className="textarea"
-              value={createDraft.description}
-              maxLength={DESCRIPTION_MAX}
-              onChange={(event) =>
-                setCreateDraft((draft) => ({ ...draft, description: event.target.value }))
-              }
-            />
-            <p className="field-hint">
-              Opsional, maksimal {DESCRIPTION_MAX} karakter. Dibaca kasir saat memilih layanan.
-            </p>
-          </div>
-
-          <div className="field span-2">
-            <label className="check-row">
+          <fieldset className="form-grid span-2 dose-services-group">
+            <legend className="dose-services-group-title">Identitas layanan</legend>
+            <div className="field span-2">
+              <label className="field-label" htmlFor="layanan-baru-nama">
+                Nama layanan
+              </label>
               <input
-                type="checkbox"
-                checked={createDraft.active}
+                id="layanan-baru-nama"
+                className="input"
+                type="text"
+                value={createDraft.name}
+                maxLength={NAME_MAX}
+                autoComplete="off"
+                placeholder="Potong rambut"
                 onChange={(event) =>
-                  setCreateDraft((draft) => ({ ...draft, active: event.target.checked }))
+                  setCreateDraft((draft) => ({ ...draft, name: event.target.value }))
                 }
               />
-              Layanan aktif
-            </label>
-            <p className="field-hint">
-              Layanan nonaktif tidak muncul di halaman Kasir maupun saat menambah antrean.
-            </p>
-          </div>
+            </div>
+          </fieldset>
+
+          <fieldset className="form-grid span-2 dose-services-group">
+            <legend className="dose-services-group-title">Durasi dan harga</legend>
+            <div className="field">
+              <label className="field-label" htmlFor="layanan-baru-durasi">
+                Durasi (menit)
+              </label>
+              <input
+                id="layanan-baru-durasi"
+                className="input"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                value={createDraft.duration}
+                aria-invalid={durationValid(createDraft) ? undefined : true}
+                onChange={(event) =>
+                  setCreateDraft((draft) => ({ ...draft, duration: digitsOnly(event.target.value, 4) }))
+                }
+              />
+              <p className={durationValid(createDraft) ? 'field-hint' : 'field-error'}>
+                Boleh dikosongkan. Jika diisi, antara {DURATION_MIN} dan {DURATION_MAX} menit.
+              </p>
+            </div>
+
+            <div className="field">
+              <label className="field-label" htmlFor="layanan-baru-harga">
+                Harga (Rp)
+              </label>
+              <input
+                id="layanan-baru-harga"
+                className="input input-money"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                value={createDraft.price}
+                onChange={(event) =>
+                  setCreateDraft((draft) => ({
+                    ...draft,
+                    price: digitsOnly(event.target.value, PRICE_DIGITS),
+                  }))
+                }
+              />
+              <p className="field-hint">
+                Rupiah penuh tanpa titik.{' '}
+                {createDraft.price === '' ? 'Belum diisi.' : rupiah(Number(createDraft.price))}
+              </p>
+            </div>
+          </fieldset>
+
+          <fieldset className="form-grid span-2 dose-services-group">
+            <legend className="dose-services-group-title">Keterangan dan status</legend>
+            <div className="field span-2">
+              <label className="field-label" htmlFor="layanan-baru-keterangan">
+                Keterangan
+              </label>
+              <textarea
+                id="layanan-baru-keterangan"
+                className="textarea"
+                value={createDraft.description}
+                maxLength={DESCRIPTION_MAX}
+                onChange={(event) =>
+                  setCreateDraft((draft) => ({ ...draft, description: event.target.value }))
+                }
+              />
+              <p className="field-hint">
+                Opsional, maksimal {DESCRIPTION_MAX} karakter. Dibaca kasir saat memilih layanan.
+              </p>
+            </div>
+
+            <div className="field span-2">
+              <label className="check-row">
+                <input
+                  type="checkbox"
+                  checked={createDraft.active}
+                  onChange={(event) =>
+                    setCreateDraft((draft) => ({ ...draft, active: event.target.checked }))
+                  }
+                />
+                Layanan aktif
+              </label>
+              <p className="field-hint">
+                Layanan nonaktif tidak muncul di halaman Kasir maupun saat menambah antrean.
+              </p>
+            </div>
+          </fieldset>
         </form>
 
         {createFailure !== null ? (
@@ -621,112 +632,121 @@ export function ServiceAdminPanel({ line, onSessionExpired }: ServiceAdminPanelP
         {editing !== null ? (
           <>
             <form
-              className="form-grid"
+              className="form-grid dose-services dose-services-form"
               onSubmit={(event) => {
                 event.preventDefault();
                 void saveEdit();
               }}
             >
-              <div className="field span-2">
-                <label className="field-label" htmlFor="layanan-ubah-nama">
-                  Nama layanan
-                </label>
-                <input
-                  id="layanan-ubah-nama"
-                  className="input"
-                  type="text"
-                  value={editDraft.name}
-                  maxLength={NAME_MAX}
-                  autoComplete="off"
-                  onChange={(event) =>
-                    setEditDraft((draft) => ({ ...draft, name: event.target.value }))
-                  }
-                />
-              </div>
-
-              <div className="field">
-                <label className="field-label" htmlFor="layanan-ubah-durasi">
-                  Durasi (menit)
-                </label>
-                <input
-                  id="layanan-ubah-durasi"
-                  className="input"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  value={editDraft.duration}
-                  aria-invalid={durationValid(editDraft) ? undefined : true}
-                  onChange={(event) =>
-                    setEditDraft((draft) => ({
-                      ...draft,
-                      duration: digitsOnly(event.target.value, 4),
-                    }))
-                  }
-                />
-                <p className={durationValid(editDraft) ? 'field-hint' : 'field-error'}>
-                  Kosongkan untuk menghapus durasi. Jika diisi, antara {DURATION_MIN} dan{' '}
-                  {DURATION_MAX} menit.
-                </p>
-              </div>
-
-              <div className="field">
-                <label className="field-label" htmlFor="layanan-ubah-harga">
-                  Harga (Rp)
-                </label>
-                <input
-                  id="layanan-ubah-harga"
-                  className="input input-money"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  value={editDraft.price}
-                  onChange={(event) =>
-                    setEditDraft((draft) => ({
-                      ...draft,
-                      price: digitsOnly(event.target.value, PRICE_DIGITS),
-                    }))
-                  }
-                />
-                <p className="field-hint">
-                  Harga baru hanya berlaku untuk penjualan berikutnya; struk lama tetap memakai
-                  harga saat itu.
-                </p>
-              </div>
-
-              <div className="field span-2">
-                <label className="field-label" htmlFor="layanan-ubah-keterangan">
-                  Keterangan
-                </label>
-                <textarea
-                  id="layanan-ubah-keterangan"
-                  className="textarea"
-                  value={editDraft.description}
-                  maxLength={DESCRIPTION_MAX}
-                  onChange={(event) =>
-                    setEditDraft((draft) => ({ ...draft, description: event.target.value }))
-                  }
-                />
-                <p className="field-hint">
-                  Kosongkan untuk menghapus keterangan. Maksimal {DESCRIPTION_MAX} karakter.
-                </p>
-              </div>
-
-              <div className="field span-2">
-                <label className="check-row">
+              <fieldset className="form-grid span-2 dose-services-group">
+                <legend className="dose-services-group-title">Identitas layanan</legend>
+                <div className="field span-2">
+                  <label className="field-label" htmlFor="layanan-ubah-nama">
+                    Nama layanan
+                  </label>
                   <input
-                    type="checkbox"
-                    checked={editDraft.active}
+                    id="layanan-ubah-nama"
+                    className="input"
+                    type="text"
+                    value={editDraft.name}
+                    maxLength={NAME_MAX}
+                    autoComplete="off"
                     onChange={(event) =>
-                      setEditDraft((draft) => ({ ...draft, active: event.target.checked }))
+                      setEditDraft((draft) => ({ ...draft, name: event.target.value }))
                     }
                   />
-                  Layanan aktif
-                </label>
-                <p className="field-hint">
-                  Layanan nonaktif hilang dari Kasir dan Antrean, tetapi tetap tercatat pada struk
-                  lama.
-                </p>
-              </div>
+                </div>
+              </fieldset>
+
+              <fieldset className="form-grid span-2 dose-services-group">
+                <legend className="dose-services-group-title">Durasi dan harga</legend>
+                <div className="field">
+                  <label className="field-label" htmlFor="layanan-ubah-durasi">
+                    Durasi (menit)
+                  </label>
+                  <input
+                    id="layanan-ubah-durasi"
+                    className="input"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    value={editDraft.duration}
+                    aria-invalid={durationValid(editDraft) ? undefined : true}
+                    onChange={(event) =>
+                      setEditDraft((draft) => ({
+                        ...draft,
+                        duration: digitsOnly(event.target.value, 4),
+                      }))
+                    }
+                  />
+                  <p className={durationValid(editDraft) ? 'field-hint' : 'field-error'}>
+                    Kosongkan untuk menghapus durasi. Jika diisi, antara {DURATION_MIN} dan{' '}
+                    {DURATION_MAX} menit.
+                  </p>
+                </div>
+
+                <div className="field">
+                  <label className="field-label" htmlFor="layanan-ubah-harga">
+                    Harga (Rp)
+                  </label>
+                  <input
+                    id="layanan-ubah-harga"
+                    className="input input-money"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    value={editDraft.price}
+                    onChange={(event) =>
+                      setEditDraft((draft) => ({
+                        ...draft,
+                        price: digitsOnly(event.target.value, PRICE_DIGITS),
+                      }))
+                    }
+                  />
+                  <p className="field-hint">
+                    Harga baru hanya berlaku untuk penjualan berikutnya; struk lama tetap memakai
+                    harga saat itu.
+                  </p>
+                </div>
+              </fieldset>
+
+              <fieldset className="form-grid span-2 dose-services-group">
+                <legend className="dose-services-group-title">Keterangan dan status</legend>
+                <div className="field span-2">
+                  <label className="field-label" htmlFor="layanan-ubah-keterangan">
+                    Keterangan
+                  </label>
+                  <textarea
+                    id="layanan-ubah-keterangan"
+                    className="textarea"
+                    value={editDraft.description}
+                    maxLength={DESCRIPTION_MAX}
+                    onChange={(event) =>
+                      setEditDraft((draft) => ({ ...draft, description: event.target.value }))
+                    }
+                  />
+                  <p className="field-hint">
+                    Kosongkan untuk menghapus keterangan. Maksimal {DESCRIPTION_MAX} karakter.
+                  </p>
+                </div>
+
+                <div className="field span-2">
+                  <label className="check-row">
+                    <input
+                      type="checkbox"
+                      checked={editDraft.active}
+                      onChange={(event) =>
+                        setEditDraft((draft) => ({ ...draft, active: event.target.checked }))
+                      }
+                    />
+                    Layanan aktif
+                  </label>
+                  <p className="field-hint">
+                    Layanan nonaktif hilang dari Kasir dan Antrean, tetapi tetap tercatat pada struk
+                    lama.
+                  </p>
+                </div>
+              </fieldset>
             </form>
 
             {!editChanged ? <p className="meta">Belum ada perubahan untuk disimpan.</p> : null}

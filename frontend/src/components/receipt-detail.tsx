@@ -115,14 +115,18 @@ export function ReceiptDetail({ saleId }: { saleId: string }) {
     canManage(user.role) && sale.status === 'paid' && payment?.status === 'confirmed';
 
   return (
-    <main className="pos-main" id="konten">
+    <main className="pos-main dose-receipt-detail" id="konten">
       <div className="page-head">
         <h1 className="page-title">Struk</h1>
         <p className="meta">{line.name}</p>
       </div>
 
+      {/* Status region first: above the receipt on narrow screens, beside it
+          on wide ones. It renders nothing when no branch applies. */}
+      <div className="receipt-detail-layout" data-sale-status={sale.status}>
+      <div className="receipt-detail-status">
       {pendingQris && payment ? (
-        <div style={{ marginBottom: 'var(--s4)' }}>
+        <div>
           <QrisPanel
             payment={payment}
             polling={result.polling}
@@ -134,7 +138,7 @@ export function ReceiptDetail({ saleId }: { saleId: string }) {
       ) : null}
 
       {pendingCash ? (
-        <div style={{ marginBottom: 'var(--s4)' }}>
+        <div>
           <Notice tone="warning" title="Menunggu konfirmasi pembayaran." live="polite">
             <p className="meta">
               Server belum mencatat pembayaran tunai ini sebagai berhasil. Struk lunas hanya muncul
@@ -150,7 +154,7 @@ export function ReceiptDetail({ saleId }: { saleId: string }) {
       ) : null}
 
       {!pendingQris && result.statusCheckFailed ? (
-        <div style={{ marginBottom: 'var(--s4)' }}>
+        <div>
           <Notice tone="warning" title="Status pembayaran belum dapat diperiksa." live="polite">
             <p className="meta">
               Keadaan yang ditampilkan adalah jawaban server yang terakhir diterima. Kegagalan
@@ -161,7 +165,7 @@ export function ReceiptDetail({ saleId }: { saleId: string }) {
       ) : null}
 
       {printable ? (
-        <div style={{ marginBottom: 'var(--s4)' }}>
+        <div>
           <Notice tone="success" title="Pembayaran berhasil." live="polite">
             <p className="meta">
               Server mengonfirmasi pembayaran sebesar {rupiah(sale.total)}.
@@ -171,7 +175,7 @@ export function ReceiptDetail({ saleId }: { saleId: string }) {
       ) : null}
 
       {voided ? (
-        <div style={{ marginBottom: 'var(--s4)' }}>
+        <div>
           <Notice tone="error" title="Transaksi ini dibatalkan setelah pembayaran." live="polite">
             <p className="meta">
               {voidConfirmed
@@ -183,10 +187,12 @@ export function ReceiptDetail({ saleId }: { saleId: string }) {
           </Notice>
         </div>
       ) : null}
+      </div>
 
+      <div className="receipt-detail-paper">
       <Receipt sale={sale} line={line} />
 
-      <div className="btn-row no-print" style={{ marginTop: 'var(--s4)' }}>
+      <div className="btn-row receipt-actions no-print">
         <button
           type="button"
           className="btn btn-primary"
@@ -207,19 +213,25 @@ export function ReceiptDetail({ saleId }: { saleId: string }) {
         <Link className="btn btn-secondary" href="/struk">
           Daftar struk
         </Link>
-        {canVoid ? (
-          <button type="button" className="btn btn-danger" onClick={() => setVoidOpen(true)}>
-            Batalkan transaksi
-          </button>
-        ) : null}
       </div>
 
       {printable ? null : (
-        <p className="meta no-print" style={{ marginTop: 'var(--s2)' }}>
+        <p className="meta receipt-print-note no-print">
           Struk hanya dapat dicetak setelah server mengonfirmasi pembayaran dan transaksi berstatus
           lunas.
         </p>
       )}
+
+      {/* Voiding sits apart from the routine print/return actions. */}
+      {canVoid ? (
+        <div className="receipt-void no-print">
+          <button type="button" className="btn btn-danger" onClick={() => setVoidOpen(true)}>
+            Batalkan transaksi
+          </button>
+        </div>
+      ) : null}
+      </div>
+      </div>
 
       {canVoid ? (
         <VoidSaleDialog

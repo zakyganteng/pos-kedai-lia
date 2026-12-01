@@ -109,7 +109,7 @@ export function UserScreen() {
 
   if (!owner) {
     return (
-      <main className="pos-main" id="konten">
+      <main className="pos-main dose-users" id="konten">
         <div className="page-head">
           <h1 className="page-title">Pengguna</h1>
           <p className="meta">{line.name}</p>
@@ -123,13 +123,13 @@ export function UserScreen() {
   }
 
   return (
-    <main className="pos-main" id="konten">
+    <main className="pos-main dose-users" id="konten">
       <div className="page-head">
         <h1 className="page-title">Pengguna</h1>
         <p className="meta">{line.name}</p>
       </div>
 
-      <div style={{ marginBottom: 'var(--s4)' }}>
+      <div className="dose-users-scope">
         <Notice tone="neutral" title="Akun berlaku untuk seluruh unit usaha">
           <p className="meta">
             Daftar ini tidak mengikuti unit usaha yang sedang dipilih. Satu akun dapat ditugaskan
@@ -139,7 +139,7 @@ export function UserScreen() {
       </div>
 
       {signedOut ? (
-        <div style={{ marginBottom: 'var(--s4)' }}>
+        <div className="dose-users-feedback">
           <Notice tone="warning" title="Akun tersebut keluar dari semua perangkat." live="polite">
             <p className="meta">
               Server mengakhiri sesi aktif akun itu setelah perubahan tersimpan. Pengguna harus
@@ -150,7 +150,7 @@ export function UserScreen() {
       ) : null}
 
       {catalogue.error !== null ? (
-        <div style={{ marginBottom: 'var(--s4)' }}>
+        <div className="dose-users-feedback">
           <Notice tone="warning" title="Daftar unit usaha belum dapat dimuat.">
             <p className="meta">
               {catalogue.error} Pilihan unit usaha pada formulir memakai unit usaha yang
@@ -167,7 +167,7 @@ export function UserScreen() {
 
       <div className="toolbar">
         <div className="toolbar-filters">
-          <div className="field">
+          <div className="field dose-users-search">
             <label className="field-label" htmlFor="pengguna-cari">
               Cari pengguna
             </label>
@@ -249,18 +249,18 @@ export function UserScreen() {
 
                 return (
                   <tr key={entry.id}>
-                    <td>
-                      {entry.name}
+                    <td className="dose-users-name">
+                      <span className="dose-users-name-text">{entry.name}</span>
                       {isSelf ? <div className="meta">Akun Anda</div> : null}
                     </td>
-                    <td>{entry.email}</td>
-                    <td>{roleLabel(entry.role)}</td>
-                    <td className="muted">
+                    <td className="dose-users-email">{entry.email}</td>
+                    <td className="dose-users-role">{roleLabel(entry.role)}</td>
+                    <td className="muted dose-users-lines">
                       {entry.businessLines.length === 0
                         ? '—'
                         : entry.businessLines.map((assigned) => assigned.name).join(', ')}
                     </td>
-                    <td>
+                    <td className="dose-users-status">
                       <StatusBadge
                         label={entry.active ? 'Aktif' : 'Nonaktif'}
                         tone={entry.active ? 'success' : 'neutral'}

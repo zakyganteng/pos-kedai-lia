@@ -1,6 +1,6 @@
 # Lia POS
 
-A shared counter POS for Kedai Lia 287 and Lia Salon, built with a Next.js + TypeScript frontend, Go API, and PostgreSQL. `openapi.yaml` is the versioned API contract; implementation and verification notes are in `docs/`. The frontend uses the Boutique Lia theme from [design.md](design.md) and covers every browser-facing API operation: checkout, receipts and voids, salon queue, reports with CSV export, stock, catalog (products, categories, services), customers, notifications, payment reconciliation, user administration and system status. Navigation is filtered by role and business-line type, matching the backend's own checks.
+A shared counter POS for Kedai Lia 287 and Lia Salon, built with a Next.js + TypeScript frontend, Go API, and PostgreSQL. `openapi.yaml` is the versioned API contract; implementation and verification notes are in `docs/`. The frontend uses the Dose theme from [design.md](design.md) (redesign evidence: [docs/DOSE-REDESIGN-VERIFICATION.md](docs/DOSE-REDESIGN-VERIFICATION.md)) and covers every browser-facing API operation: checkout, receipts and voids, salon queue, reports with CSV export, stock, catalog (products, categories, services), customers, notifications, payment reconciliation, user administration and system status. Navigation is filtered by role and business-line type, matching the backend's own checks.
 
 ## Layout
 

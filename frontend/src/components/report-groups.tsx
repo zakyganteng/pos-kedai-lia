@@ -104,7 +104,9 @@ export function ReportGroups({
               <th scope="col" className="num">
                 Transaksi
               </th>
-              <th scope="col">Porsi</th>
+              <th scope="col" className="num">
+                Porsi
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -115,7 +117,7 @@ export function ReportGroups({
                   <th scope="row">{label(group.key)}</th>
                   <td className="num money">{rupiah(group.amount)}</td>
                   <td className="num">{count(group.count)}</td>
-                  <td>
+                  <td className="num dose-reports-share">
                     <span className="meta">{percentText(share)}</span>
                     <div className="bar-track" aria-hidden="true">
                       <div className="bar-fill" style={{ width: `${Math.min(100, share * 100)}%` }} />

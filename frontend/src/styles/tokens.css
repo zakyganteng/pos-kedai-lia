@@ -1,0 +1,131 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (by request) · redesign: restyle
+ * nav: top bar (existing app header) · signature: pale mint order tray, paper ledger, prominent total, green payment action · states: loading, empty, error, permission-denied, pending, confirmed · dose: warm-paper ground, ENERGY 2 / RHYTHM 1 / MOTION 1
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass (measured, docs/hallmark-plan/runs/01.md) · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S4 R4 V3 · weakest: V, the kept app shell limits structural variety by contract; these tokens are final and every screen consumes them, and the signature (mint order tray, paper ledger, display total, green pay action) is drawn from them in globals.css */
+/* Hallmark · waive 7b · surface: absolute only where the contract fixes it, --color-qr-frame, --color-print-paper and --color-print-ink, read by .qr-frame and the @media print token map in globals.css; 40 and 41 pass on screen · the QRIS code must scan as pure black on its white frame and the printed receipt is black ink on white paper, as the contract fixes */
+
+/* Single token source for Lia POS (design.md, docs/hallmark-plan/CONTRACT.md).
+   Every colour literal and font stack lives here; component CSS consumes
+   tokens only. Values marked "adjusted" were changed from the Dose starting
+   value after measuring contrast (runs/01.md). */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- palette: paper, ink, rule ---------- */
+  --color-paper: oklch(97.6% 0.011 88);
+  --color-paper-2: oklch(96.5% 0.02 160);
+  --color-paper-3: oklch(93% 0.036 160);
+  --color-surface: oklch(99.2% 0.008 88); /* grained white: cards, fields, receipt; Dose --light at paper hue, chroma cut to avoid a yellow cast */
+  --color-glint: oklch(99.5% 0.005 88); /* top-edge highlight only, never text; the paper hue at minimal chroma, in gamut and lighter than the surface */
+  --color-ink: oklch(21% 0.025 170);
+  --color-ink-2: oklch(31% 0.02 170);
+  --color-muted: oklch(48% 0.024 165); /* adjusted from 49%: muted text on accent-soft needed 4.5:1 */
+  --color-rule: oklch(86.5% 0.022 140); /* passive separators only; never a control boundary */
+
+  /* ---------- palette: the one green ---------- */
+  --color-accent: oklch(50% 0.13 160);
+  --color-accent-deep: oklch(42% 0.11 162);
+  --color-accent-press: oklch(36% 0.1 163); /* pressed green; derived to keep the legacy active state darker than hover */
+  --color-accent-soft: oklch(88% 0.08 160); /* mint "checked" fill: ink or deep text only, never accent text */
+  --color-accent-ink: oklch(99% 0.006 160); /* on accent / deep / press */
+  --color-focus: oklch(45% 0.14 160);
+
+  /* ---------- controls ---------- */
+  --color-control-border: var(--color-muted); /* input and secondary-button boundary, >= 3:1 on every ground */
+  --color-control-border-hover: var(--color-ink-2);
+  --color-hover: oklch(42% 0.11 162 / 0.08); /* hover wash over paper or surface */
+  --color-press: oklch(42% 0.11 162 / 0.14); /* pressed wash */
+  --color-tap-highlight: oklch(42% 0.11 162 / 0.16); /* -webkit-tap-highlight-color */
+  --color-focus-gap: var(--color-surface); /* inside the ring so it never touches a green control */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --press-depth: 3px;
+
+  /* ---------- semantic states ---------- */
+  /* Success is the only green signal and only for a genuinely confirmed
+     payment or completed operation. Warning and error are neutral ink and are
+     told apart by wording and boundary (dashed vs heavy solid), not hue. */
+  --color-success: var(--color-accent-deep);
+  --color-success-bg: var(--color-accent-soft);
+  --color-success-border: var(--color-accent-deep);
+  --color-warning: var(--color-ink-2);
+  --color-warning-bg: var(--color-surface);
+  --color-warning-border: var(--color-ink-2);
+  --warning-border-style: dashed;
+  --warning-border-width: 1px;
+  --color-error: var(--color-ink);
+  --color-error-bg: var(--color-surface);
+  --color-error-wash: var(--color-paper-2);
+  --color-error-border: var(--color-ink);
+  --error-border-style: solid;
+  --error-border-width: 2px;
+
+  /* ---------- surfaces and overlays ---------- */
+  --color-backdrop: oklch(21% 0.025 170 / 0.45);
+  --color-image-ground: var(--color-paper-2); /* behind the local catalogue placeholder */
+  --color-qr-frame: #ffffff; /* QR stays pure black on white; library config is unchanged */
+  --color-print-paper: #ffffff;
+  --color-print-ink: #000000;
+  --shadow-card: 0 1px 2px oklch(30% 0.03 165 / 0.08), 0 24px 48px -24px oklch(40% 0.08 165 / 0.35);
+  --shadow-lift: 0 1px 1px oklch(30% 0.03 165 / 0.1), 8px 18px 28px -14px oklch(36% 0.06 165 / 0.32), 18px 40px 60px -30px oklch(40% 0.08 165 / 0.3);
+  --shadow-key: 0 6px 14px -6px oklch(36% 0.06 165 / 0.35); /* the moulded key's soft cast shadow, below its ledge; Dose "Controls" */
+
+  /* ---------- type ---------- */
+  /* --font-schibsted-grotesk, --font-instrument-sans and --font-dm-mono are
+     set by next/font/local in app/layout.tsx. */
+  --font-display: var(--font-schibsted-grotesk), "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-instrument-sans), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-dm-mono), "DM Mono", ui-monospace, monospace; /* reference and time metadata only */
+  --display-weight: 700;
+  --tracking-display: -0.03em;
+  --lh-display: 1.05;
+  --lh-body: 1.5;
+  --text-sm: 0.875rem; /* supporting text */
+  --text-md: 1rem; /* body and inputs */
+  --text-section: 1.25rem; /* section titles */
+  --text-page: 1.75rem; /* page titles */
+  --text-total: 2rem; /* checkout total, queue number */
+
+  /* ---------- spacing, shape, sizing ---------- */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --radius-input: 10px; /* controls */
+  --radius-card: 14px; /* major surfaces */
+  --radius-pill: 999px; /* tags only */
+  --rule-hair: 1px;
+  --tap: 3.5rem; /* 56px minimum target */
+  --tap-primary: 4rem; /* 64px checkout primary */
+  --workspace-max: 100rem;
+
+  /* ---------- motion ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+
+  /* ---------- legacy aliases (every pre-redesign token name) ---------- */
+  --bg: var(--color-paper);
+  --surface: var(--color-surface);
+  --text: var(--color-ink);
+  --text-2: var(--color-ink-2);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-deep);
+  --accent-active: var(--color-accent-press);
+  --on-accent: var(--color-accent-ink);
+  --selected: var(--color-paper-3); /* accent text on this keeps >= 4.5:1; mint soft is for ink text */
+  --divider: var(--color-rule);
+  --control-border: var(--color-control-border);
+  --success: var(--color-success);
+  --warning: var(--color-warning);
+  --error: var(--color-error);
+  --r-sm: var(--radius-input);
+  --r-md: var(--radius-input);
+  --r-lg: var(--radius-card);
+  --shadow-float: var(--shadow-lift);
+  --body-font: var(--font-body);
+  --title-font: var(--font-display);
+}

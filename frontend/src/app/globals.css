@@ -1,171 +1,37 @@
-/* Lia POS: Boutique Lia theme (light, counter-readable).
-   Tokens and rules follow design.md sections 2-7. */
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (by request) · redesign: restyle
+ * nav: top bar (existing app header) · signature: pale mint order tray, paper ledger, prominent total, green payment action · states: loading, empty, error, permission-denied, pending, confirmed · dose: warm-paper ground, ENERGY 2 / RHYTHM 1 / MOTION 1
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass (measured, docs/hallmark-plan/runs/01.md) · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S4 R4 V3 · weakest: V, a restyle that keeps the existing top-bar shell, routes and screen order by contract, so the structure stays the app's own; the signature is drawn: the pale mint order tray, the paper ledger on Struk and the receipt sheet, the display-face total and the green 64px pay action on Kasir */
+/* Waivers on record: 7b (QR frame and the print map) in the tokens.css stamp, 26b in the base.css stamp; both sheets are imported below. */
 
-/* ---------- tokens ---------- */
-
-:root {
-  --bg: #faf6f1;
-  --surface: #ffffff;
-  --text: #352a28;
-  --text-2: #6c5d59;
-  --accent: #843a4b;
-  --accent-hover: #713040;
-  --accent-active: #602837;
-  --on-accent: #ffffff;
-  --selected: #f2e5e7;
-  --divider: #e5dcd6;
-  --control-border: #9a8781;
-  --success: #275c43;
-  --warning: #805600;
-  --error: #a12e2e;
-
-  --s1: 0.25rem;
-  --s2: 0.5rem;
-  --s3: 0.75rem;
-  --s4: 1rem;
-  --s5: 1.5rem;
-  --s6: 2rem;
-
-  --r-sm: 6px;
-  --r-md: 8px;
-  --r-lg: 12px;
-
-  --tap: 3.5rem;
-  --shadow-float: 0 6px 24px rgba(53, 42, 40, 0.18);
-
-  --body-font: var(--font-lato), system-ui, sans-serif;
-  --title-font: var(--font-lora), Georgia, serif;
-}
-
-/* ---------- reset ---------- */
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--body-font);
-  font-size: 1rem;
-  line-height: 1.5;
-  overflow-wrap: break-word;
-}
-
-h1,
-h2,
-h3,
-p,
-figure,
-ul,
-ol {
-  margin: 0;
-}
-
-ul,
-ol {
-  padding: 0;
-  list-style: none;
-}
-
-img,
-svg,
-canvas {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-}
-
-a {
-  color: var(--accent);
-}
-
-button,
-a[href],
-select,
-summary {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(132, 58, 75, 0.14);
-}
-
-input,
-select {
-  scroll-margin-block: 5rem;
-}
-
-/* Enabled interactive affordances get the pointer, native or custom. */
-a[href],
-button:not(:disabled),
-select:not(:disabled),
-summary,
-label:has(input[type='checkbox']:not(:disabled)),
-label:has(input[type='radio']:not(:disabled)),
-input[type='checkbox']:not(:disabled),
-input[type='radio']:not(:disabled),
-input[type='file']:not(:disabled),
-input[type='color']:not(:disabled),
-input[type='range']:not(:disabled),
-[role='button']:not([aria-disabled='true']) {
-  cursor: pointer;
-}
-
-button:disabled,
-select:disabled,
-[aria-disabled='true'] {
-  cursor: not-allowed;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--surface);
-  border-radius: var(--r-sm);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* Lia POS component rules. Tokens live in ../styles/tokens.css and the reset,
+   focus and reduced-motion foundations in ../styles/base.css (design.md). */
+@import url("../styles/tokens.css");
+@import url("../styles/base.css");
 
 /* ---------- typography helpers ---------- */
 
+/* Page and section titles take the display face. Labels, table heads and
+   supporting text take the body face in sentence case, untracked. */
 .page-title {
-  font-family: var(--title-font);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-page);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-display);
 }
 
 .section-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-section);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.2;
 }
 
 .meta {
-  font-size: 0.875rem;
-  color: var(--text-2);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
 }
 
 .money {
@@ -191,10 +57,10 @@ select:disabled,
   left: var(--s4);
   top: calc(var(--s2) * -10);
   z-index: 50;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--control-border);
-  border-radius: var(--r-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-input);
   padding: var(--s2) var(--s4);
 }
 
@@ -204,7 +70,28 @@ select:disabled,
 
 /* ---------- buttons ---------- */
 
+/* One moulded key (Dose "Controls"), driven by custom properties so every
+   variant is a palette swap and states never re-declare geometry. Outside the
+   box: a 1px ring, a 3px ledge below it and a soft cast shadow; on top a
+   glint bevel. The CSS border stays 1px and transparent on live keys, so the
+   box measures exactly what it did and the ring and ledge never move layout.
+   A press sinks the key onto its ledge (transform only) and drops the ledge
+   and the cast shadow. The base .btn is the clear (secondary) key. Focus is
+   the global ring from base.css plus its surface gap; it is instant, nothing
+   here transitions box-shadow or outline. */
 .btn {
+  --btn-bg: var(--color-surface);
+  --btn-bg-hover: var(--color-paper-2);
+  --btn-bg-press: var(--color-paper-3);
+  --btn-fg: var(--color-ink);
+  --btn-line: transparent;
+  --btn-ring: var(--color-rule);
+  --btn-ledge: var(--color-rule);
+  --btn-glint: var(--color-glint);
+  --btn-cast: var(--shadow-key);
+  --btn-sink: var(--press-depth);
+  --btn-key-up: inset 0 1px 0 var(--btn-glint), 0 0 0 1px var(--btn-ring), 0 var(--press-depth) 0 var(--btn-ledge), var(--btn-cast);
+  --btn-key-down: 0 0 0 1px var(--btn-ring);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -212,84 +99,156 @@ select:disabled,
   min-height: var(--tap);
   min-width: var(--tap);
   padding: var(--s2) var(--s4);
-  border-radius: var(--r-md);
-  border: 1px solid transparent;
-  background: transparent;
-  font-weight: 600;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--btn-line);
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: var(--btn-key-up);
+  font-weight: 500;
+  line-height: 1.25;
   text-align: center;
   text-decoration: none;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--btn-bg-hover);
+  }
+}
+
+.btn:active:not(:disabled):not([aria-disabled='true']):not([aria-busy='true']) {
+  background-color: var(--btn-bg-press);
+  box-shadow: var(--btn-key-down);
+  transform: translateY(var(--btn-sink));
+}
+
+/* Keyboard focus keeps the surface gap between the key's ring and the focus
+   ring, at rest and pressed. The gap sits under the ring and the ledge, so
+   both stay drawn. */
+.btn:focus-visible {
+  box-shadow: inset 0 1px 0 var(--btn-glint), 0 0 0 1px var(--btn-ring), 0 var(--press-depth) 0 var(--btn-ledge), 0 0 0 var(--focus-ring-offset) var(--color-focus-gap), var(--btn-cast);
+}
+
+.btn:focus-visible:active:not(:disabled):not([aria-disabled='true']):not([aria-busy='true']) {
+  box-shadow: var(--btn-key-down), 0 0 0 var(--focus-ring-offset) var(--color-focus-gap);
 }
 
 /* Disabled controls are exempt from the contrast minimum, so the dimmed
-   treatment is confined to them and never applied to live supporting text. */
+   treatment is confined to them and never applied to live supporting text.
+   Opacity is never the only cue: an unavailable control drops to a neutral
+   paper-3 plate (darker than the paper ground, where a live clear key sits
+   lighter on its surface fill) with an ink-2 label and the control
+   boundary, flat (no ring, ledge, cast shadow or sink) and the not-allowed
+   cursor. The primary's own rule below sets the same plate. */
 .btn:disabled,
 .btn[aria-disabled='true'] {
+  --btn-bg: var(--color-paper-3);
+  --btn-fg: var(--color-ink-2);
+  --btn-line: var(--color-control-border);
   opacity: 0.55;
+  background-image: none;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
 }
 
+/* Request in flight, where a caller sets aria-busy. Flat (ring only) and not
+   pressable. */
+.btn[aria-busy='true'] {
+  --btn-key-up: var(--btn-key-down);
+  --btn-sink: 0px;
+  cursor: progress;
+}
+
+/* Green key: the fill shades from accent to deep (the theme's one shade,
+   painted as a foot over the fill colour so hover and press still step the
+   fill), ring and ledge in deep, a softened glint. */
 .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  --btn-bg: var(--color-accent);
+  --btn-bg-hover: var(--color-accent-deep);
+  --btn-bg-press: var(--color-accent-press);
+  --btn-fg: var(--color-accent-ink);
+  --btn-foot: var(--color-accent-deep);
+  --btn-ring: var(--color-accent-deep);
+  --btn-ledge: var(--color-accent-deep);
+  --btn-glint: color-mix(in oklab, var(--color-glint) 25%, transparent);
+  background-image: linear-gradient(transparent, var(--btn-foot));
+  background-origin: border-box;
 }
 
-.btn-primary:hover:not(:disabled) {
-  background: var(--accent-hover);
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled):not([aria-disabled='true']) {
+    --btn-foot: var(--color-accent-press);
+  }
 }
 
-.btn-primary:active:not(:disabled) {
-  background: var(--accent-active);
+.btn-primary:active:not(:disabled):not([aria-disabled='true']) {
+  --btn-foot: var(--color-accent-press);
 }
 
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--control-border);
+/* Unavailable, the primary drops its green: a neutral paper-3 plate, ink-2
+   label and the control boundary, flat (the shared disabled rule keeps the
+   opacity, the flat edge, no shade and the not-allowed cursor). It no longer
+   reads as a faded green action, and the plate tells it apart from a live
+   clear key. */
+.btn-primary:disabled,
+.btn-primary[aria-disabled='true'] {
+  --btn-bg: var(--color-paper-3);
+  --btn-fg: var(--color-ink-2);
+  --btn-line: var(--color-control-border);
 }
 
-.btn-secondary:hover:not(:disabled) {
-  background: var(--selected);
-  border-color: var(--accent);
-}
-
-.btn-secondary:active:not(:disabled),
+/* The grouped stepper press stays with the order panel's own rules. */
 .stepper button:active:not(:disabled) {
   background: var(--selected);
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
+/* A text-weight action: underline, no ring, ledge, cast shadow or sink. */
 .btn-quiet {
-  color: var(--text);
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--color-hover);
+  --btn-bg-press: var(--color-press);
+  --btn-ring: transparent;
+  --btn-ledge: transparent;
+  --btn-glint: transparent;
+  --btn-cast: 0 0 0 transparent;
+  --btn-sink: 0px;
   padding-inline: var(--s2);
-  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.btn-quiet:hover:not(:disabled) {
-  color: var(--accent);
+@media (hover: hover) {
+  .btn-quiet:hover:not(:disabled) {
+    color: var(--color-accent-deep);
+  }
 }
 
+/* Destructive: a clear key outlined in the heavy ink error boundary (ring
+   and ledge), ink label, never green and never filled. The ink edge sets it
+   apart from the pale-ringed clear key; the label says what it does. */
 .btn-danger {
-  background: var(--surface);
-  color: var(--error);
-  border-color: var(--error);
+  --btn-bg: var(--color-surface);
+  --btn-bg-hover: var(--color-error-wash);
+  --btn-bg-press: var(--color-paper-3);
+  --btn-fg: var(--color-error);
+  --btn-ring: var(--color-error-border);
+  --btn-ledge: var(--color-error-border);
 }
 
-.btn-danger:hover:not(:disabled) {
-  background: #fbeeee;
-}
-
+/* 64px: the checkout payment action and any action that is the point of its
+   own block. */
 .btn-pay {
-  min-height: 4rem;
+  min-height: var(--tap-primary);
   width: 100%;
-  font-size: 1.0625rem;
+  font-size: var(--text-md);
 }
 
-/* A taller target for an action that is the point of its own block. */
 .btn-tall {
-  min-height: 4rem;
-  font-size: 1.0625rem;
+  min-height: var(--tap-primary);
+  font-size: var(--text-md);
 }
 
 .btn-row {
@@ -307,52 +266,106 @@ select:disabled,
 }
 
 .field-label {
-  font-weight: 600;
-  font-size: 0.9375rem;
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
 }
 
 .field-hint,
 .field-error {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .field-hint {
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 
+/* Error is wording plus a heavy solid boundary, not a hue. */
 .field-error {
-  color: var(--error);
-  font-weight: 600;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--s1) var(--s2);
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border: var(--error-border-width) var(--error-border-style) var(--color-error-border);
+  border-radius: var(--radius-input);
+  font-weight: 500;
 }
 
+/* The border never changes width: hover and error move the colour, and an
+   invalid field adds an inset line so the heavier boundary costs no layout. */
 .input,
 .select {
   min-height: var(--tap);
   width: 100%;
   padding: var(--s2) var(--s3);
-  background: var(--surface);
-  border: 1px solid var(--control-border);
-  border-radius: var(--r-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-input);
 }
 
-.input[aria-invalid='true'] {
-  border-color: var(--error);
-  border-width: 2px;
+/* The native arrow gives way to a drawn chevron: two gradient strokes in
+   ink-2 forming a V, with room reserved on the right so a long value never
+   runs under it. States only move the stroke colour or the fill colour. */
+.select {
+  --select-chevron: var(--color-ink-2);
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image:
+    linear-gradient(45deg, transparent 42%, var(--select-chevron) 42%, var(--select-chevron) 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, var(--select-chevron) 42%, var(--select-chevron) 58%, transparent 58%);
+  background-size: 0.5rem 0.5rem;
+  background-position: calc(100% - 1.6rem) 50%, calc(100% - 1.15rem) 50%;
+  background-repeat: no-repeat;
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+}
+
+@media (hover: hover) {
+  .input:hover:not(:disabled):not([readonly]),
+  .select:hover:not(:disabled) {
+    background-color: var(--color-paper-2);
+    border-color: var(--color-control-border-hover);
+  }
+}
+
+.input:disabled,
+.select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.select:disabled {
+  --select-chevron: var(--color-muted);
+}
+
+.input[aria-invalid='true'],
+.select[aria-invalid='true'] {
+  border-color: var(--color-error-border);
+  box-shadow: inset 0 0 0 1px var(--color-error-border);
+}
+
+.input[aria-invalid='true']:focus-visible,
+.select[aria-invalid='true']:focus-visible {
+  box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-gap), inset 0 0 0 1px var(--color-error-border);
 }
 
 .input-money {
   font-variant-numeric: tabular-nums;
   text-align: right;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: var(--text-section);
+  font-weight: 500;
 }
 
 /* ---------- surfaces ---------- */
 
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
 }
 
 .panel-pad {
@@ -373,48 +386,66 @@ select:disabled,
 
 .divider-line {
   border: 0;
-  border-top: 1px solid var(--divider);
+  border-top: 1px solid var(--color-rule);
   margin: var(--s3) 0;
 }
 
 /* ---------- status pills ---------- */
 
+/* Tone is carried by wording plus boundary: success is a solid deep-green
+   outline on mint, warning a dashed 1px boundary, error a solid 2px ink
+   boundary, neutral a plain muted outline. A fixed min-height keeps the
+   three boundary widths the same size. */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: var(--s1);
-  padding: 2px var(--s2);
-  border-radius: var(--r-sm);
-  border: 1px solid currentColor;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  min-height: 1.75rem;
+  padding: 0 var(--s2);
+  border-radius: var(--radius-input);
+  border: 1px solid var(--color-control-border);
+  background: var(--color-surface);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
   white-space: normal;
   min-width: 0;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  /* Wrap between words only: a one-word label never splits, even when a
+     table squeezes its column. */
+  overflow-wrap: break-word;
 }
 
 .badge-success {
-  color: var(--success);
+  color: var(--color-success);
+  background: var(--color-success-bg);
+  border-color: var(--color-success-border);
 }
 
 .badge-warning {
-  color: var(--warning);
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+  border: var(--warning-border-width) var(--warning-border-style) var(--color-warning-border);
 }
 
 .badge-error {
-  color: var(--error);
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border: var(--error-border-width) var(--error-border-style) var(--color-error-border);
 }
 
 .badge-neutral {
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 
+/* Neutral: a plain rule-bounded surface. Warning: dashed. Error: heavy solid.
+   Success: mint with a deep-green outline, only for a true confirmation. No
+   side stripes. */
 .notice {
-  border: 1px solid var(--divider);
-  border-left: 4px solid var(--text-2);
-  border-radius: var(--r-md);
-  background: var(--surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
+  color: var(--color-ink);
   padding: var(--s3) var(--s4);
   display: flex;
   flex-direction: column;
@@ -422,23 +453,30 @@ select:disabled,
 }
 
 .notice-error {
-  border-left-color: var(--error);
+  background: var(--color-error-bg);
+  border: var(--error-border-width) var(--error-border-style) var(--color-error-border);
 }
 
 .notice-warning {
-  border-left-color: var(--warning);
+  background: var(--color-warning-bg);
+  border: var(--warning-border-width) var(--warning-border-style) var(--color-warning-border);
 }
 
 .notice-success {
-  border-left-color: var(--success);
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
 }
 
 .notice-title {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
 }
 
 /* ---------- login and standalone pages ---------- */
 
+/* The standalone canvas is the paper ground; the panel is one flat paper
+   tray (the shared surface recipe: surface fill, passive rule boundary,
+   major-surface radius). Actions inside are frozen .btn controls. */
 .login-page {
   min-height: 100dvh;
   display: flex;
@@ -453,49 +491,31 @@ select:disabled,
   display: flex;
   flex-direction: column;
   gap: var(--s4);
-  background: var(--surface);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
   padding: var(--s5);
 }
 
 .login-panel h1 {
-  font-family: var(--title-font);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-page);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-display);
 }
 
-.login-panel p {
-  color: var(--text-2);
-}
-
-.login-panel a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  font-weight: 600;
-}
-
-.login-panel button:not([class]) {
-  min-height: var(--tap);
-  padding: var(--s2) var(--s4);
-  border-radius: var(--r-md);
-  border: 1px solid transparent;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-}
-
-.login-panel button:not([class]):hover {
-  background: var(--accent-hover);
+.login-panel > p {
+  color: var(--color-ink-2);
 }
 
 /* ---------- header ---------- */
 
+/* Top bar on the paper ground: surface fill, one passive rule under the
+   bar and one between the bar and the nav row. */
 .app-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--divider);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .app-header-inner {
@@ -504,7 +524,7 @@ select:disabled,
   align-items: center;
   gap: var(--s2) var(--s3);
   padding: var(--s2) var(--s4);
-  max-width: 100rem;
+  max-width: var(--workspace-max);
   margin: 0 auto;
 }
 
@@ -518,10 +538,11 @@ select:disabled,
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  font-family: var(--title-font);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -529,14 +550,14 @@ select:disabled,
 /* Navigation sits on its own row and scrolls sideways rather than wrapping,
    so adding destinations never pushes the workspace down on a tablet. */
 .app-nav {
-  border-top: 1px solid var(--divider);
+  border-top: 1px solid var(--color-rule);
 }
 
 .app-nav-inner {
   display: flex;
   flex-wrap: nowrap;
   gap: var(--s1);
-  max-width: 100rem;
+  max-width: var(--workspace-max);
   margin: 0 auto;
   padding: var(--s1) var(--s4);
   overflow-x: auto;
@@ -549,54 +570,165 @@ select:disabled,
   white-space: nowrap;
 }
 
+/* The current destination is green with a 3px underline, so the cue never
+   relies on colour alone (aria-current backs it for assistive tech). */
 .nav-link {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
   padding: 0 var(--s3);
-  border-radius: var(--r-md);
   border: 1px solid transparent;
-  color: var(--text);
-  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  border-radius: var(--radius-input);
+  color: var(--color-ink);
+  font-weight: 500;
   text-decoration: none;
 }
 
-.nav-link:hover {
-  background: var(--selected);
+@media (hover: hover) {
+  .nav-link:hover {
+    background: var(--color-hover);
+  }
+}
+
+.nav-link:active {
+  background: var(--color-press);
 }
 
 .nav-link[aria-current='page'] {
-  background: var(--selected);
-  border-color: var(--accent);
-  color: var(--accent);
+  color: var(--color-accent-deep);
+  border-bottom-color: var(--color-accent);
+  border-radius: var(--radius-input) var(--radius-input) 0 0;
+}
+
+/* Below 40rem the destinations collapse behind the Menu toggle; at and
+   above 40rem the toggle never renders and the links always show, whatever
+   the toggle state, so resizing can never strand navigation. */
+@media (min-width: 40rem) {
+  .app-menu-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 39.999rem) {
+  .app-nav[data-menu-open='false'] {
+    display: none;
+  }
+
+  /* Open, the destinations become full-width rows under the bar. */
+  .app-nav-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-block: var(--s2);
+    overflow-x: visible;
+  }
+
+  .app-nav-inner .nav-link {
+    border-radius: 0;
+  }
 }
 
 .header-right {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   flex-wrap: wrap;
   gap: var(--s2) var(--s3);
   margin-left: auto;
 }
 
+/* Below 40rem the controls never share the wordmark's row: they take their
+   own full row and start on the page gutter instead of being pushed right. */
+@media (max-width: 39.999rem) {
+  .header-right {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+/* Unit usaha is one 56px plate with its visible label inside at the top
+   left and the value below it, so the key, the name and Keluar share one
+   centred row. Below 40rem the plate takes the row's free width beside
+   Keluar and Menu. */
 .line-pick {
-  /* Label above the control keeps the select and Keluar on one row, which
-     is what stops the header from stacking four deep at 360px. */
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s1);
+  position: relative;
+  flex: 1 1 10rem;
+  border-radius: var(--radius-input);
+}
+
+/* Narrower than the key plus Keluar and Menu: the key takes the whole row
+   and the two buttons share the next one. */
+@media (max-width: 23.999rem) {
+  .line-pick {
+    flex-basis: 100%;
+  }
 }
 
 .line-pick .field-label {
-  font-size: 0.8125rem;
-  color: var(--text-2);
+  position: absolute;
+  top: var(--s2);
+  left: 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+/* Several lines: a Dose clear key (the .btn recipe: surface fill, 1px rule
+   ring, 3px ledge, glint and cast shadow). The select fills the key,
+   transparent and borderless, with its value pushed below the label; the
+   key draws the chevron. Hover steps the key's fill. */
+.line-pick:has(select) {
+  background-color: var(--color-surface);
+  box-shadow: inset 0 1px 0 var(--color-glint), 0 0 0 1px var(--color-rule), 0 var(--press-depth) 0 var(--color-rule), var(--shadow-key);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .line-pick:has(select:hover) {
+    background-color: var(--color-paper-2);
+  }
+}
+
+/* Focus: the select's ring and offset frame the whole key; the surface gap
+   moves onto the key, under its ring and ledge, as on .btn. */
+.line-pick:has(select:focus-visible) {
+  box-shadow: inset 0 1px 0 var(--color-glint), 0 0 0 1px var(--color-rule), 0 var(--press-depth) 0 var(--color-rule), 0 0 0 var(--focus-ring-offset) var(--color-focus-gap), var(--shadow-key);
+}
+
+.line-pick:has(select)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.1rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid var(--color-ink-2);
+  border-bottom: 2px solid var(--color-ink-2);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
 }
 
 .line-pick .select {
-  width: auto;
-  min-width: 9rem;
-  max-width: 100%;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 1.125rem 2.75rem 0.375rem 0.875rem;
+  border: 0;
+  background: transparent;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .line-pick .select:hover:not(:disabled) {
+    background-color: transparent;
+  }
+}
+
+.line-pick .select:focus-visible {
+  box-shadow: none;
 }
 
 /* The signed in name is already stated on the kasir page head. */
@@ -609,19 +741,36 @@ select:disabled,
     display: inline;
   }
 
-  .line-pick .select {
-    min-width: 11rem;
+  .line-pick {
+    flex: none;
+  }
+
+  .line-pick .select,
+  .line-static {
+    min-width: 13.5rem;
   }
 }
 
+/* One line only: the same plate, flat (paper-2, no ring, ledge, shadow or
+   chevron), so the name reads as a fact rather than a control. */
+.line-pick:has(.line-static) {
+  background-color: var(--color-paper-2);
+}
+
 .line-static {
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 1.125rem 0.875rem 0.375rem;
+  font-weight: 500;
 }
 
 /* ---------- page shell ---------- */
 
+/* The shared workspace is capped and centred: past the cap the gutters
+   grow, the measure does not. */
 .pos-main {
-  max-width: 100rem;
+  max-width: var(--workspace-max);
   margin: 0 auto;
   padding: var(--s4);
 }
@@ -671,8 +820,8 @@ select:disabled,
     z-index: 10;
     margin: var(--s4) calc(var(--s4) * -1) 0;
     padding: var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));
-    background: var(--surface);
-    border-top: 1px solid var(--divider);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-rule);
     display: flex;
     align-items: center;
     gap: var(--s3);
@@ -777,25 +926,43 @@ select:disabled,
   height: 100%;
   min-height: var(--tap);
   padding: var(--s3);
-  background: var(--surface);
-  border: 1px solid var(--control-border);
-  border-radius: var(--r-md);
-  transition: background-color 120ms ease, border-color 120ms ease;
+  background: var(--color-surface);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-input);
+  color: var(--color-ink);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
 }
 
-.catalog-item:hover:not(:disabled) {
-  background: var(--selected);
-  border-color: var(--accent);
+@media (hover: hover) {
+  .catalog-item:hover:not(:disabled) {
+    background: var(--color-paper-2);
+    border-color: var(--color-control-border-hover);
+  }
 }
 
 .catalog-item:active:not(:disabled) {
-  background: var(--selected);
-  border-color: var(--accent-active);
+  background: var(--color-paper-3);
 }
 
+/* A tile holding items is "checked": the same recipe as the selected chip —
+   a mint fill, an ink boundary and a doubled (inset) line, so the tile is
+   visibly heavier than its neighbours without growing or moving (the border
+   stays 1px in every state). */
 .catalog-item[data-selected='true'] {
-  border: 2px solid var(--accent);
-  padding: calc(var(--s3) - 1px);
+  background: var(--color-accent-soft);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+  color: var(--color-ink);
+}
+
+.catalog-item[data-selected='true']:hover:not(:disabled),
+.catalog-item[data-selected='true']:active:not(:disabled) {
+  background: var(--color-accent-soft);
+  border-color: var(--color-ink);
+}
+
+.catalog-item[data-selected='true']:focus-visible {
+  box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-gap), inset 0 0 0 1px var(--color-ink);
 }
 
 .catalog-image {
@@ -804,8 +971,8 @@ select:disabled,
   width: 100%;
   aspect-ratio: 16 / 9;
   margin-bottom: var(--s2);
-  background: #f1eae4;
-  border-radius: var(--r-sm);
+  background: var(--color-image-ground);
+  border-radius: var(--radius-input);
 }
 
 .catalog-image img {
@@ -820,29 +987,34 @@ select:disabled,
   inset-inline: var(--s2);
   bottom: var(--s2);
   text-align: center;
-  font-size: 0.75rem;
-  color: var(--text-2);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
 }
 
-/* SKU remains searchable; the touch card prioritizes photo, name and price. */
+/* SKU remains searchable through the toolbar; the touch card prioritizes
+   photo, name and price, so the metadata line stays hidden (baseline card
+   decision; the string itself is unchanged). */
 .catalog-item-meta {
   display: none;
 }
 
+/* Disabled also covers stale rows while a refreshed list is on its way:
+   they stay visible but cannot accept a tap (the button is disabled in the
+   DOM, so no stale row is ever tappable). */
 .catalog-item:disabled {
-  background: var(--bg);
+  background: var(--color-paper);
   border-style: dashed;
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 
 .catalog-item-name {
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .catalog-item-price {
-  font-size: 1.125rem;
+  font-size: var(--text-section);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .catalog-item-foot {
@@ -851,31 +1023,51 @@ select:disabled,
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--s2);
-  align-items: baseline;
+  align-items: center;
 }
 
+/* The in-order count is a neutral outlined tag: it only ever appears on a
+   checked (mint) tile, so the surface fill keeps it readable there. */
 .catalog-item-in-order {
-  color: var(--accent);
-  font-size: 0.875rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0 var(--s2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
+/* Previous | status | next on one row at any width: the status text takes
+   the middle track and wraps there, centred, so the buttons never drop. */
 .pager {
   flex: none;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: var(--s2);
   margin-top: var(--s4);
 }
 
+.pager .meta {
+  min-width: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- order panel ---------- */
 
+/* The signature tray: a pale mint ground beside the catalogue. The .panel
+   class still supplies the boundary and radius; the mint ground is the tray. */
 .checkout-order {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  background: var(--color-paper-2);
 }
 
 .order-head,
@@ -890,7 +1082,7 @@ select:disabled,
   align-items: center;
   justify-content: space-between;
   gap: var(--s2);
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .order-content {
@@ -899,12 +1091,16 @@ select:disabled,
   padding: var(--s4);
 }
 
+/* The paper total/action area: a sheet closing the mint tray at the foot. */
 .order-summary {
-  border-top: 1px solid var(--divider);
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-surface);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
 }
 
 .remove-item {
-  margin-top: auto;
+  margin-inline-start: auto;
+  align-self: flex-end;
 }
 
 .order-lines {
@@ -917,7 +1113,7 @@ select:disabled,
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--s1) var(--s3);
   padding: var(--s3) 0;
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .order-line:first-child {
@@ -925,7 +1121,12 @@ select:disabled,
 }
 
 .order-line-name {
-  font-weight: 600;
+  font-weight: 500;
+}
+
+.order-line-unit {
+  grid-column: 1 / -1;
+  font-variant-numeric: tabular-nums;
 }
 
 .order-line-total {
@@ -947,9 +1148,9 @@ select:disabled,
 .stepper {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--control-border);
-  border-radius: var(--r-sm);
-  background: var(--surface);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
 }
 
 .stepper button {
@@ -962,26 +1163,26 @@ select:disabled,
 }
 
 .stepper button:first-child {
-  border-radius: var(--r-sm) 0 0 var(--r-sm);
+  border-radius: var(--radius-input) 0 0 var(--radius-input);
 }
 
 .stepper button:last-child {
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
 }
 
 .stepper button:hover:not(:disabled) {
-  background: var(--selected);
+  background: var(--color-paper-3);
 }
 
 .stepper button:disabled {
-  color: var(--text-2);
+  color: var(--color-ink-2);
 }
 
 .stepper input {
   width: 3.5rem;
   min-height: var(--tap);
   border: 0;
-  border-inline: 1px solid var(--divider);
+  border-inline: 1px solid var(--color-rule);
   text-align: center;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -996,27 +1197,64 @@ select:disabled,
 }
 
 .order-total-label {
-  font-weight: 700;
+  font-weight: 500;
 }
 
+/* The one display-face figure on the screen: the running total. */
 .order-total-value {
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
-  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2rem);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-display);
+  font-size: var(--text-total);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-display);
+  /* Proportional: the display face's tabular set widens the separator. */
+  font-variant-numeric: proportional-nums;
+}
+
+/* ---------- customer picker (scoped) ---------- */
+
+/* Rules for the customer picker only, scoped under .dose-customer-picker so
+   the shared dialog, record-list and catalogue primitives stay untouched.
+   The wrapper vanishes from layout, so the dialog body's own rhythm holds. */
+.dose-customer-picker {
+  display: contents;
+}
+
+/* The chosen customer combines the native aria-pressed state with a mint
+   fill, ink text and two non-colour cues: the existing check prefix in the
+   name and a doubled (inset) ink boundary — the selected-chip recipe. */
+.dose-customer-picker .catalog-item[aria-pressed='true'] {
+  background: var(--color-accent-soft);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+  color: var(--color-ink);
+}
+
+.dose-customer-picker .catalog-item[aria-pressed='true']:hover:not(:disabled),
+.dose-customer-picker .catalog-item[aria-pressed='true']:active:not(:disabled) {
+  background: var(--color-accent-soft);
+  border-color: var(--color-ink);
+}
+
+.dose-customer-picker .catalog-item[aria-pressed='true']:focus-visible {
+  box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-gap), inset 0 0 0 1px var(--color-ink);
 }
 
 /* ---------- dialog ---------- */
 
+/* A bounded paper surface. The header and footer are stationary; only the
+   body scrolls. The backdrop scrolls only if a viewport is shorter than the
+   header and footer together, and the surface uses auto margins (not
+   align-items: center) so its top is never cut off. */
 .dialog-backdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(53, 42, 40, 0.45);
+  background: var(--color-backdrop);
   display: flex;
-  align-items: flex-end;
   justify-content: center;
   padding: 0;
   overflow-y: auto;
@@ -1024,41 +1262,31 @@ select:disabled,
 
 @media (min-width: 40rem) {
   .dialog-backdrop {
-    align-items: center;
     padding: var(--s5) var(--s4);
   }
 }
 
 .dialog {
-  background: var(--surface);
-  border-radius: var(--r-lg) var(--r-lg) 0 0;
-  box-shadow: var(--shadow-float);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: var(--shadow-lift);
   width: 100%;
   max-width: 34rem;
   max-height: 100dvh;
-  padding: var(--s4);
-  padding-bottom: calc(var(--s4) + env(safe-area-inset-bottom));
+  margin-top: auto;
+  margin-bottom: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--s4);
 }
 
 @media (min-width: 40rem) {
   .dialog {
-    border-radius: var(--r-lg);
-    max-height: calc(100dvh - 2rem);
+    border-radius: var(--radius-card);
+    max-height: calc(100dvh - var(--s5) * 2);
+    margin-block: auto;
   }
-}
-
-.dialog-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s4);
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  padding: var(--s1);
-  margin: calc(var(--s1) * -1);
 }
 
 .dialog-head {
@@ -1067,13 +1295,35 @@ select:disabled,
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--s3);
+  padding: var(--s4);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+/* The scroll box keeps 16px of padding so the focus ring of a control at
+   its edge is never clipped. When the body itself takes keyboard focus the
+   ring is drawn inside it. */
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  flex: 1 1 auto;
+  min-height: 3rem;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: var(--s4);
+}
+
+.dialog-body:focus-visible {
+  outline-offset: calc(var(--focus-ring-offset) * -2);
+  box-shadow: none;
 }
 
 .dialog-title {
-  font-family: var(--title-font);
-  font-size: 1.375rem;
-  font-weight: 600;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.2;
 }
 
 .dialog-actions {
@@ -1082,6 +1332,9 @@ select:disabled,
   flex-wrap: wrap;
   gap: var(--s2);
   justify-content: flex-end;
+  padding: var(--s3) var(--s4);
+  padding-bottom: calc(var(--s3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-rule);
 }
 
 .dialog-actions .btn {
@@ -1094,19 +1347,34 @@ select:disabled,
   }
 }
 
-/* Touch keypad avoids depending on a device keyboard for cash entry. */
+/* Touch keypad avoids depending on a device keyboard for cash entry. The keys
+   are frozen .btn controls (moulded edge, hover, press and focus come from
+   the buttons block); only layout, size and numerals are set here. */
 .cash-keypad {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--s2);
+  margin-top: var(--s1);
 }
 
 .cash-keypad .btn {
-  font-size: 1.25rem;
+  min-height: var(--tap);
+  padding-inline: var(--s2);
+  font-size: var(--text-section);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hapus and the backspace key are actions, not digits. */
+.cash-keypad .cash-key-action {
+  font-size: var(--text-md);
 }
 
 /* ---------- method choice ---------- */
 
+/* Native radios (and the recovery checkbox) inside a 56px+ label target.
+   Checked = mint fill with ink text, a doubled ink boundary (inset line, so
+   the box never grows) and the native control itself. Accent text is never
+   set on mint. */
 .method-list {
   display: grid;
   gap: var(--s2);
@@ -1118,20 +1386,23 @@ select:disabled,
   gap: var(--s3);
   align-items: flex-start;
   padding: var(--s3);
-  border: 1px solid var(--control-border);
-  border-radius: var(--r-md);
-  background: var(--surface);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
+  color: var(--color-ink);
 }
 
-.method-option:hover {
-  background: var(--selected);
+@media (hover: hover) {
+  .method-option:hover {
+    background: var(--color-paper-2);
+    border-color: var(--color-control-border-hover);
+  }
 }
 
 .method-option:has(input:checked) {
-  background: var(--selected);
-  border-color: var(--accent);
-  border-width: 2px;
-  padding: calc(var(--s3) - 1px);
+  background: var(--color-accent-soft);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
 }
 
 @media (min-width: 30rem) {
@@ -1142,10 +1413,10 @@ select:disabled,
 
 .method-option input {
   flex: none;
-  margin-top: 0.3rem;
-  width: 1.125rem;
-  height: 1.125rem;
-  accent-color: var(--accent);
+  margin-top: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-accent-deep);
 }
 
 .method-option-body {
@@ -1156,20 +1427,118 @@ select:disabled,
 }
 
 .method-option-name {
-  font-weight: 700;
+  font-weight: 500;
+}
+
+/* ---------- payment dialog and recovery (scoped) ---------- */
+
+/* The wrapper adds no box: its children stay in the dialog body's rhythm. */
+.dose-payment {
+  display: contents;
+}
+
+/* Reading order: total and item count first, in the pale mint tray. */
+.dose-payment .payment-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s4);
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-input);
+}
+
+.dose-payment .payment-methods {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.dose-payment .payment-methods legend {
+  padding: 0;
+  margin-bottom: var(--s2);
+}
+
+/* Cash input, quick amount, keypad and change read as one group. */
+.dose-payment .payment-cash {
+  gap: var(--s2);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--color-rule);
+}
+
+.dose-payment .payment-cash .btn-row .btn {
+  flex: 1 1 auto;
+}
+
+.dose-payment .payment-change {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+/* Uncertain outcome: neither failure nor success. The Notice keeps its error
+   tone (so role="alert" and the live region are unchanged); this scoped rule
+   gives only that notice, including the manual-review variant, the existing
+   warning tokens (dashed, neutral). The same-request retry is the largest
+   control and the abandonment path stays folded behind its acknowledgement. */
+.dose-recovery > .notice-error {
+  background: var(--color-warning-bg);
+  border: var(--warning-border-width) var(--warning-border-style) var(--color-warning-border);
+}
+
+.dose-recovery .notice .btn-row .btn {
+  flex: 1 1 14rem;
+}
+
+.dose-recovery .notice .btn-primary {
+  min-height: var(--tap-primary);
+}
+
+.dose-recovery details {
+  padding-inline: var(--s4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-input);
+}
+
+.dose-recovery summary {
+  min-height: var(--tap);
+  padding-block: var(--s4);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dose-recovery details[open] {
+  padding-bottom: var(--s4);
+}
+
+.dose-recovery details[open] > summary {
+  padding-bottom: var(--s2);
 }
 
 /* ---------- QRIS ---------- */
 
+/* Title and live payment status share one line; the badge wraps under the
+   title when the column is narrow. */
+.qris-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s3);
+}
+
+/* The frame stays plain white behind the pure black/white code (the QR
+   pixels come from the library config, never from CSS). */
 .qr-frame {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--s3);
   padding: var(--s4);
-  background: #ffffff;
-  border: 1px solid var(--divider);
-  border-radius: var(--r-lg);
+  background: var(--color-qr-frame);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
 }
 
 .qr-frame img {
@@ -1177,26 +1546,33 @@ select:disabled,
   image-rendering: pixelated;
 }
 
+/* Test-only payloads: neutral ink, heavy dashed boundary and explicit
+   wording, so the code can never pass for a payable one. */
 .qr-test-banner {
   width: 100%;
-  border: 2px solid var(--warning);
-  border-radius: var(--r-md);
+  border: var(--error-border-width) var(--warning-border-style) var(--color-warning-border);
+  border-radius: var(--radius-input);
   padding: var(--s2) var(--s3);
-  color: var(--warning);
-  font-weight: 700;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  font-weight: 500;
   text-align: center;
 }
 
+/* Raw payload fallback is reference data: the outlier mono face. */
 .qr-raw {
   width: 100%;
-  font-size: 0.75rem;
-  color: var(--text-2);
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
   word-break: break-all;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ---------- records / struk ---------- */
 
+/* Shared record rows (also used by the checkout pending note, the customer
+   picker and the queue sale-link dialog): tokens only, geometry unchanged.
+   The struk ledger look is scoped under .dose-receipts below. */
 .record-list {
   display: flex;
   flex-direction: column;
@@ -1209,27 +1585,32 @@ select:disabled,
   gap: var(--s1) var(--s3);
   align-items: center;
   padding: var(--s3);
-  background: var(--surface);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-input);
 }
 
-.record-row:hover {
-  border-color: var(--control-border);
+@media (hover: hover) {
+  .record-row:hover {
+    border-color: var(--color-control-border);
+  }
 }
 
 .record-link {
-  font-weight: 700;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--color-ink);
   text-decoration: none;
   min-height: var(--tap);
   display: inline-flex;
   align-items: center;
+  font-variant-numeric: tabular-nums;
 }
 
-.record-link:hover {
-  color: var(--accent);
-  text-decoration: underline;
+@media (hover: hover) {
+  .record-link:hover {
+    color: var(--color-accent-deep);
+    text-decoration: underline;
+  }
 }
 
 .record-meta {
@@ -1244,20 +1625,36 @@ select:disabled,
   min-width: 0;
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 500;
   text-align: right;
 }
 
+/* Compact filter band above the struk ledger: one row of fields on a quiet
+   paper strip, wrapping on narrow screens. Fields keep their 56px targets. */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s3);
+  gap: var(--s2) var(--s3);
   align-items: flex-end;
   margin-bottom: var(--s4);
+  padding: var(--s3);
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
 }
 
 .filter-bar .field {
-  flex: 0 1 12rem;
+  flex: 1 1 11rem;
+}
+
+.filter-bar > .btn {
+  flex: none;
+}
+
+@media (min-width: 40rem) {
+  .filter-bar .field {
+    max-width: 16rem;
+  }
 }
 
 /* ---------- category chips ---------- */
@@ -1280,51 +1677,73 @@ select:disabled,
   margin-bottom: var(--s3);
 }
 
+/* Flat key: no moulded edge (that is for buttons). The boundary width never
+   changes between states. */
 .chip {
   flex: 0 0 auto;
   min-height: var(--tap);
   padding: var(--s2) var(--s4);
-  border: 1px solid var(--control-border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 600;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 500;
   white-space: nowrap;
   scroll-snap-align: start;
-  transition: border-color 120ms ease;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
 }
 
-.chip:hover:not(:disabled) {
-  background: var(--selected);
-  border-color: var(--accent);
+@media (hover: hover) {
+  .chip:hover:not(:disabled) {
+    background: var(--color-paper-2);
+    border-color: var(--color-control-border-hover);
+  }
 }
 
-/* Selection is carried by fill and by aria-pressed, never by colour alone. */
+.chip:active:not(:disabled) {
+  background: var(--color-paper-3);
+}
+
+/* Selection is carried by aria-pressed plus three cues that do not rely on
+   hue: a mint fill, an ink boundary and a doubled (inset) line, so the
+   selected chip is visibly heavier than its neighbours without moving them. */
 .chip[aria-pressed='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  background: var(--color-accent-soft);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+  color: var(--color-ink);
 }
 
-/* Selected hover/press must keep a dark surface behind its white label. */
 .chip[aria-pressed='true']:hover:not(:disabled),
 .chip[aria-pressed='true']:active:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--on-accent);
+  background: var(--color-accent-soft);
+  border-color: var(--color-ink);
 }
 
+.chip[aria-pressed='true']:focus-visible {
+  box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-gap), inset 0 0 0 1px var(--color-ink);
+}
+
+/* Unavailable: the same neutral plate as a disabled button (paper-3 fill,
+   ink-2 label, not-allowed cursor), so it reads apart from a live surface
+   chip and from the mint, ink-ruled selected chip without relying on the
+   dimming alone. */
 .chip:disabled {
+  background: var(--color-paper-3);
+  color: var(--color-ink-2);
   opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .chip-more {
   border-style: dashed;
-  font-weight: 500;
 }
 
 /* ---------- katalog ---------- */
 
+/* Kategori tab: an asymmetric workspace. The category register keeps the
+   narrower column (never more than 30rem or 40% of the width) and product
+   assignments take the rest. Below 64rem the two stack, categories first. */
 .katalog {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1334,14 +1753,14 @@ select:disabled,
 
 @media (min-width: 64rem) {
   .katalog {
-    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, min(30rem, 40%)) minmax(0, 1fr);
   }
 }
 
 .katalog-pane {
   display: flex;
   flex-direction: column;
-  gap: var(--s3);
+  gap: var(--s4);
   min-width: 0;
 }
 
@@ -1350,21 +1769,43 @@ select:disabled,
   max-width: 100%;
 }
 
+/* Inline creation sits on the open page, closed off from the filters and the
+   register below by a rule rather than a card. */
 .cat-create {
   display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-  padding: var(--s3);
-  background: var(--surface);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-md);
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s2) var(--s3);
+  padding-bottom: var(--s4);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
+.cat-create .field {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.cat-create > .btn {
+  flex: 0 0 auto;
+}
+
+.cat-create > .write-error {
+  flex: 1 0 100%;
+}
+
+.cat-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+/* Both lists are open registers: one ink line opens the register, a passive
+   rule closes every row (the last included), no row is a card. */
 .cat-list,
 .assign-list {
   display: flex;
   flex-direction: column;
-  gap: var(--s2);
+  border-top: var(--rule-hair) solid var(--color-ink);
 }
 
 .cat-row {
@@ -1372,16 +1813,24 @@ select:disabled,
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s2) var(--s3);
-  padding: var(--s3);
-  background: var(--surface);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-md);
+  padding-block: var(--s3);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.cat-row-info {
+  flex: 1 1 10rem;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s2);
 }
 
 .cat-row-name {
-  flex: 1 1 8rem;
+  flex: 1 0 100%;
   min-width: 0;
-  font-weight: 700;
+  font-weight: 500;
+  color: var(--color-ink);
   overflow-wrap: anywhere;
 }
 
@@ -1425,17 +1874,21 @@ select:disabled,
   min-width: 0;
 }
 
+/* One product per row: who it is on the left, the category choice and its
+   save/clear controls on the right. The two halves wrap onto two lines when
+   the column is too narrow to hold both (about 44rem). */
 .assign-row {
   display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-  padding: var(--s3);
-  background: var(--surface);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-md);
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s3) var(--s5);
+  padding-block: var(--s4);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .assign-head {
+  flex: 1 1 16rem;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1443,8 +1896,9 @@ select:disabled,
 }
 
 .assign-name {
-  font-weight: 700;
   min-width: 0;
+  font-weight: 500;
+  color: var(--color-ink);
   overflow-wrap: anywhere;
 }
 
@@ -1453,7 +1907,22 @@ select:disabled,
   white-space: nowrap;
 }
 
+.assign-ref,
+.assign-current {
+  flex: 1 0 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The saved category stays readable while the select holds a draft. */
+.assign-current {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
 .assign-controls {
+  flex: 2 1 26rem;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -1461,18 +1930,74 @@ select:disabled,
 }
 
 .assign-controls .field {
-  flex: 1 1 14rem;
+  flex: 1 1 12rem;
   min-width: 0;
+}
+
+.assign-row > .write-error {
+  flex: 1 0 100%;
+}
+
+/* ---------- katalog: Kategori workspace (scoped) ---------- */
+
+/* Variations of shared rules for the Kategori tab only, scoped under
+   .dose-catalog-admin (the tab panel). */
+
+/* The assignment column is set apart by a rule, never a second card: above
+   it when stacked, beside it from 64rem. */
+.dose-catalog-admin .katalog-pane-assign {
+  padding-top: var(--s5);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+@media (min-width: 64rem) {
+  .dose-catalog-admin {
+    column-gap: 0;
+  }
+
+  .dose-catalog-admin .katalog-pane-categories {
+    padding-inline-end: var(--s5);
+  }
+
+  .dose-catalog-admin .katalog-pane-assign {
+    padding-top: 0;
+    border-top: 0;
+    padding-inline-start: var(--s5);
+    border-inline-start: var(--rule-hair) solid var(--color-rule);
+  }
+}
+
+/* The create button lines up with the name field it submits. */
+.dose-catalog-admin .cat-create .btn-tall {
+  min-height: var(--tap);
+}
+
+/* The pane's gap spaces the chips from the search field. */
+.dose-catalog-admin .cat-tools .chip-row {
+  margin-bottom: calc(var(--s1) * -1);
+}
+
+.dose-catalog-admin .pager {
+  margin-top: 0;
 }
 
 /* ---------- receipt ---------- */
 
+/* The persisted receipt is a paper sheet: surface on the paper ground and
+   a defined rule edge, no shadow (print strips the edge too). */
 .receipt {
-  background: var(--surface);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
   padding: var(--s5);
   max-width: 30rem;
+}
+
+@media (max-width: 39.999rem) {
+  .receipt {
+    padding: var(--s4);
+  }
 }
 
 .receipt-head {
@@ -1481,12 +2006,27 @@ select:disabled,
   flex-direction: column;
   gap: var(--s1);
   margin-bottom: var(--s4);
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .receipt-shop {
-  font-family: var(--title-font);
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-display);
+}
+
+/* Transaction number and provider reference are reference data. */
+.receipt-ref {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.receipt-badges {
+  margin-bottom: var(--s3);
 }
 
 .receipt-table-scroll {
@@ -1502,15 +2042,26 @@ select:disabled,
 .receipt-table th,
 .receipt-table td {
   text-align: left;
-  padding: var(--s1) 0;
+  padding: var(--s2) 0;
   vertical-align: top;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
+}
+
+.receipt-table th + th,
+.receipt-table td + td {
+  padding-inline-start: var(--s3);
 }
 
 .receipt-table th {
-  border-bottom: 1px solid var(--divider);
-  font-size: 0.8125rem;
-  color: var(--text-2);
+  padding-top: 0;
+  border-bottom: 1px solid var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.receipt-table tbody td {
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .receipt-table .num {
@@ -1519,11 +2070,18 @@ select:disabled,
   white-space: nowrap;
 }
 
+.receipt-sums {
+  margin-top: var(--s3);
+}
+
+/* Every row is label left, value right on one line; a long value wraps
+   inside its own right-aligned cell, so no row ever drops its value under
+   the label while its neighbour stays inline. */
 .receipt-sum {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-between;
-  gap: var(--s3);
+  gap: var(--s2);
   padding: var(--s1) 0;
   font-variant-numeric: tabular-nums;
 }
@@ -1534,33 +2092,1197 @@ select:disabled,
   overflow-wrap: anywhere;
 }
 
+/* The label keeps its width; the value gives way. */
+.receipt-sum > :first-child {
+  flex: none;
+}
+
+.receipt-sum > :last-child {
+  margin-inline-start: auto;
+  text-align: right;
+}
+
+.receipt-sum dt {
+  color: var(--color-ink-2);
+}
+
 .receipt-sum dd {
   margin: 0;
 }
 
+/* The persisted total is the dominant figure: display face, total step,
+   under an ink rule. Proportional figures: the display face's tabular set
+   widens the thousands separator. */
 .receipt-sum-strong {
-  font-weight: 700;
-  font-size: 1.125rem;
-  border-top: 1px solid var(--divider);
+  align-items: baseline;
+  border-top: 1px solid var(--color-ink);
   margin-top: var(--s2);
-  padding-top: var(--s2);
+  padding-top: var(--s3);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-display);
+  font-variant-numeric: proportional-nums;
+}
+
+.receipt-sum-strong > :last-child {
+  font-size: var(--text-total);
+}
+
+/* ---------- receipts screens (scoped) ---------- */
+
+/* Struk list. Watched pending payments keep their dashed warning tray (no
+   hue, not an alert); inside it the rows are plain lines, not cards. */
+.dose-receipts .receipt-watch {
+  margin-bottom: var(--s4);
+}
+
+.dose-receipts .receipt-watch .record-list,
+.dose-receipts .receipt-ledger .record-list {
+  gap: 0;
+}
+
+.dose-receipts .receipt-watch .record-row {
+  padding: var(--s1) 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  border-radius: 0;
+}
+
+/* Results: one paper ledger, rows split by hair rules. */
+.dose-receipts .receipt-ledger {
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: 0 var(--s4);
+}
+
+.dose-receipts .receipt-ledger-head {
+  display: none;
+}
+
+.dose-receipts .receipt-ledger .record-row {
+  padding: var(--s2) 0 var(--s3);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.dose-receipts .receipt-ledger .record-row + .record-row {
+  border-top: 1px solid var(--color-rule);
+}
+
+/* A sale without a payment leaves its payment cell empty; on the narrow
+   stacked row that cell takes no space. */
+.dose-receipts .receipt-ledger .record-cell:empty {
+  display: none;
+}
+
+/* Only the link is interactive, so rows do not light up on hover. */
+@media (hover: hover) {
+  .dose-receipts .receipt-watch .record-row:hover,
+  .dose-receipts .receipt-ledger .record-row:hover {
+    border-color: var(--color-rule);
+  }
+}
+
+@media (min-width: 40rem) {
+  .dose-receipts .receipt-watch .record-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, auto);
+  }
+
+  .dose-receipts .receipt-watch .record-meta {
+    grid-column: auto;
+  }
+}
+
+/* Wide: predictable columns for time, total, transaction status, payment
+   status and item count, under one visual header line. */
+@media (min-width: 64rem) {
+  .dose-receipts .receipt-ledger-head,
+  .dose-receipts .receipt-ledger .record-row {
+    display: grid;
+    grid-template-columns:
+      minmax(10rem, 1.2fr) minmax(7rem, 0.8fr) minmax(14.5rem, 1.2fr) minmax(12rem, 1fr)
+      minmax(6rem, 0.6fr);
+    gap: var(--s3);
+    align-items: center;
+  }
+
+  .dose-receipts .receipt-ledger-head {
+    padding: var(--s3) 0 var(--s2);
+    border-bottom: 1px solid var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink-2);
+  }
+
+  .dose-receipts .receipt-ledger .record-row {
+    padding: var(--s1) 0;
+  }
+
+  /* The right-aligned Total (header label and row amount alike) keeps a
+     wider gutter before the left-aligned status badges, so the figure and
+     the first badge do not read as one unit. */
+  .dose-receipts .receipt-ledger-num,
+  .dose-receipts .receipt-ledger .record-amount {
+    text-align: right;
+    padding-inline-end: var(--s4);
+  }
+
+  .dose-receipts .receipt-ledger .record-meta {
+    display: contents;
+  }
+
+  .dose-receipts .receipt-ledger .record-cell:empty {
+    display: block;
+  }
+
+  /* The status columns are sized for the longest labels, so each badge
+     stays on one line. */
+  .dose-receipts .receipt-ledger .badge {
+    white-space: nowrap;
+  }
+}
+
+/* Struk detail. The status region (QR, pending/stale/confirmed/voided
+   notices) sits above the persisted receipt on narrow screens and beside it
+   on wide ones; with no status branch it collapses away. */
+.dose-receipt-detail .receipt-detail-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.dose-receipt-detail .receipt-detail-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  min-width: 0;
+}
+
+.dose-receipt-detail .receipt-detail-status:empty {
+  display: none;
+}
+
+.dose-receipt-detail .receipt-detail-paper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  width: 100%;
+  min-width: 0;
+  max-width: 30rem;
+}
+
+/* Print and return travel together under the receipt: the print action
+   spans the sheet, the two return links share the row below it. */
+.dose-receipt-detail .receipt-actions .btn {
+  flex: 1 1 auto;
+}
+
+.dose-receipt-detail .receipt-actions .btn-primary {
+  flex-basis: 100%;
+  min-height: var(--tap-primary);
+}
+
+/* Voiding is set apart from the routine actions by a rule and space; the
+   outlined destructive button carries its own label. */
+.dose-receipt-detail .receipt-void {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--s3);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--color-rule);
+}
+
+/* Voided: the sheet loses its lift and takes the heavy error boundary,
+   matching its explicit "dibatalkan setelah pembayaran" notice. Confirmed
+   sheets keep the plain rule beside the mint confirmation. */
+.dose-receipt-detail [data-sale-status='voided'] .receipt {
+  border: var(--error-border-width) var(--error-border-style) var(--color-error-border);
+  background: var(--color-error-bg);
+  box-shadow: none;
+}
+
+@media (min-width: 64rem) {
+  .dose-receipt-detail .receipt-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    align-items: start;
+    gap: var(--s5);
+  }
+}
+
+
+/* ---------- antrean (dose-queue) ---------- */
+
+/* Screen scope for /antrean. The queue register row itself lives in
+   styles/queue.css; these rules cover the operating toolbar, the page-count
+   strip and the dialog scope. Every selector starts at .dose-queue, and no
+   rule targets the bare root, so the same class can also mark the dialog
+   wrappers without moving the screen layout. */
+
+/* Date, Hari ini / Muat ulang, Tambah antrean, the status filters and the
+   refresh note form one operating block; the existing toolbar and chip-row
+   margins set its inner rhythm, this only separates it from the register. */
+.dose-queue .dose-queue-controls {
+  margin-bottom: var(--s5);
+}
+
+/* "Ringkasan halaman ini": a compact strip of label and figure pairs for the
+   rows on this page, in place of equal stat cards. It sits directly above
+   the register's ink rule. */
+.dose-queue .dose-queue-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2) var(--s5);
+  margin-bottom: var(--s3);
+}
+
+.dose-queue .dose-queue-summary-title {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.dose-queue .dose-queue-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2) var(--s5);
+  margin: 0;
+}
+
+.dose-queue .dose-queue-count {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+}
+
+.dose-queue .dose-queue-count dt {
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+
+.dose-queue .dose-queue-count dd {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  line-height: var(--lh-display);
+  font-variant-numeric: proportional-nums;
+}
+
+/* ---------- antrean dialogs ---------- */
+
+/* Dialogs render through a portal, outside the screen root, so the add,
+   link and cancel dialog bodies carry their own .dose-queue wrapper. It
+   vanishes from layout so the dialog body's own column rhythm holds. */
+.dose-queue.dose-queue-form {
+  display: contents;
+}
+
+/* The "Layanan" group is a fieldset styled as a shared .field: drop the
+   browser's groove border and inset so it lines up with the other fields.
+   The legend is outside the flex flow, so it takes the field gap itself. */
+.dose-queue .queue-service-field {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dose-queue .queue-service-field > legend {
+  margin-bottom: var(--s1);
+  padding: 0;
+}
+
+/* Sale time in the link dialog is time metadata: DM Mono, tabular. */
+.dose-queue .queue-sale-time {
+  font-family: var(--font-outlier);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- katalog: produk (dose-products) ---------- */
+
+/* Katalog: Produk. The section root and each create/edit form carry
+   .dose-products (the dialogs render through a portal, outside the section).
+   Shared toolbar, table, field and badge rules are consumed as they are; these
+   rules only widen the search, set the row hierarchy and head the dialog
+   field groups. */
+
+/* Toolbar: the filters take the free width so the search can grow; the add
+   action keeps its place at the end and wraps under the filters when narrow. */
+.dose-products .toolbar-filters {
+  flex: 1 1 32rem;
+}
+
+.dose-products .toolbar-filters .dose-products-search {
+  flex: 1 1 18rem;
+}
+
+/* Register rows: name and price read first; SKU is reference metadata. A
+   long SKU breaks at its hyphens, so the register (actions included) fits
+   the 1024px content width; .table-wrap scrolls below that. */
+.dose-products .data-table th,
+.dose-products .data-table td {
+  padding-inline: var(--s2);
+}
+
+.dose-products .dose-products-sku {
+  color: var(--color-ink-2);
+}
+
+.dose-products .dose-products-name {
+  min-width: 10rem;
+}
+
+.dose-products .dose-products-name-text {
+  font-weight: 500;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.dose-products .dose-products-price {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+/* Tracked stock: the state word on the first line, the counts under it. */
+.dose-products .dose-products-stock {
+  min-width: 7rem;
+}
+
+.dose-products .dose-products-stock .meta {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Create/edit dialogs: identity, selling details and stock/status groups. */
+.dose-products.dose-products-form {
+  row-gap: var(--s5);
+}
+
+.dose-products .dose-products-group {
+  min-width: 0;
+  margin: 0;
+  padding: var(--s3) 0 0;
+  border: 0;
+}
+
+.dose-products .dose-products-group-title {
+  width: 100%;
+  padding: 0 0 var(--s2);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-md);
+  line-height: var(--lh-display);
+  color: var(--color-ink);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+/* ---------- katalog: layanan (dose-services) ---------- */
+
+/* Katalog: Layanan salon. The section root and each create/edit form carry
+   .dose-services (the dialogs render through a portal, outside the section).
+   Shared toolbar, table, field, badge, notice and dialog rules are consumed as
+   they are; these rules only widen the search, set the register hierarchy
+   (name and price first, description and duration secondary) and head the
+   dialog field groups. */
+
+/* Toolbar: the filters take the free width so the search can grow; the add
+   action keeps its place at the end and wraps under the filters when narrow. */
+.dose-services .toolbar-filters {
+  flex: 1 1 32rem;
+}
+
+.dose-services .toolbar-filters .dose-services-search {
+  flex: 1 1 18rem;
+}
+
+/* Register rows: the service name and its price read first. */
+.dose-services .dose-services-name {
+  min-width: 12rem;
+}
+
+.dose-services .dose-services-name-text {
+  font-weight: 500;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+/* A refused or uncertain restore sits under the name it belongs to. */
+.dose-services .dose-services-name .write-error {
+  margin-top: var(--s2);
+  white-space: normal;
+}
+
+.dose-services .dose-services-price {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+/* Description is supporting text: smaller, secondary ink, a readable measure.
+   The empty state keeps the shared .muted colour from its cell. */
+.dose-services .dose-services-description {
+  display: block;
+  min-width: 12rem;
+  max-width: 28rem;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.dose-services td:not(.muted) > .dose-services-description {
+  color: var(--color-ink-2);
+}
+
+/* Create/edit dialogs: identity, duration/price and description/status groups. */
+.dose-services.dose-services-form {
+  row-gap: var(--s5);
+}
+
+.dose-services .dose-services-group {
+  min-width: 0;
+  margin: 0;
+  padding: var(--s3) 0 0;
+  border: 0;
+}
+
+.dose-services .dose-services-group-title {
+  width: 100%;
+  padding: 0 0 var(--s2);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-md);
+  line-height: var(--lh-display);
+  color: var(--color-ink);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+
+/* ---------- Stok (task 11) ----------
+   Root: .dose-stock on the screen's <main>, plus a .dose-stock.dose-stock-form
+   wrapper inside the movement dialog (the dialog is portalled to <body>).
+   Shared tabs, chips, fields, tables and buttons are consumed as they are;
+   these rules only order the controls, lead the levels table with the
+   available figure, keep the ledger readable, and frame the form preview. */
+
+/* Toolbar: the role note on the left, the record action on the right. */
+.dose-stock .dose-stock-toolbar {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dose-stock .dose-stock-toolbar > .meta {
+  flex: 1 1 20rem;
+  max-width: 60ch;
+}
+
+/* Low-stock toggle and its explanation share one line when there is room. */
+.dose-stock .dose-stock-filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+}
+
+/* The shared chip row carries a bottom margin for stacked use; inside this
+   line only its focus-ring gutter (-s1) is kept. */
+.dose-stock .dose-stock-filterbar .chip-row {
+  margin-bottom: calc(var(--s1) * -1);
+}
+
+.dose-stock .dose-stock-filterbar > .meta {
+  flex: 1 1 20rem;
+  max-width: 60ch;
+}
+
+/* Product filter of the ledger: wide enough for real product names. */
+.dose-stock .dose-stock-product-filter .field {
+  flex: 0 1 22rem;
+}
+
+/* Both tables keep every column on a phone: the table holds its width and
+   the shared .table-wrap scrolls it sideways inside the page. */
+.dose-stock .dose-stock-levels {
+  min-width: 46rem;
+}
+
+.dose-stock .dose-stock-ledger {
+  min-width: 56rem;
+}
+
+.dose-stock .dose-stock-table tbody th {
+  min-width: 10rem;
+}
+
+/* Available quantity leads: a pale mint column band, display-face figure.
+   Physical, reserved and threshold figures stay in the body face beside it. */
+.dose-stock .dose-stock-available {
+  padding-inline: var(--s4);
+  background: var(--color-paper-2);
+}
+
+.dose-stock thead th.dose-stock-available {
+  color: var(--color-ink);
+}
+
+.dose-stock td.dose-stock-available {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-section);
+  line-height: var(--lh-display);
+  font-variant-numeric: proportional-nums;
+  color: var(--color-ink);
+}
+
+/* Ledger: time and type never break; reasons wrap at a readable measure. */
+.dose-stock .dose-stock-ledger .dose-stock-time,
+.dose-stock .dose-stock-ledger .dose-stock-type {
+  white-space: nowrap;
+}
+
+.dose-stock .dose-stock-ledger .dose-stock-time {
+  color: var(--color-ink-2);
+}
+
+.dose-stock .dose-stock-ledger .dose-stock-delta {
+  font-weight: 500;
+}
+
+.dose-stock .dose-stock-ledger .dose-stock-reason {
+  min-width: 14rem;
+  max-width: 32rem;
+  overflow-wrap: anywhere;
+}
+
+/* Transaction links: a full-height tap target, underlined, deep green. */
+.dose-stock .dose-stock-ledger a[href] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--color-accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Movement dialog. The wrapper leaves the dialog body's own rhythm intact. */
+.dose-stock.dose-stock-form {
+  display: contents;
+}
+
+.dose-stock.dose-stock-form .dose-stock-preview {
+  padding: var(--s3) var(--s4);
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-input);
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- laporan (dose-reports) ---------- */
+
+/* Laporan. The working header carries the date fields, quick ranges and the
+   CSV export on one toolbar row, with the grouping tabs as its lower edge.
+   Below it, one open summary strip: confirmed revenue leads at the total
+   size, transaction count and average sit beside it as secondary figures.
+   Shares and bars are the shared .bar-* (flat, never animated). */
+
+.dose-reports .dose-reports-range {
+  margin-bottom: var(--s4);
+}
+
+/* Fields, quick ranges and export share one row; export goes to the far
+   end. The section gap already separates the row from the range line. */
+.dose-reports .dose-reports-range .toolbar {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+/* The quick ranges may shrink and scroll sideways instead of overflowing
+   on a narrow screen. Bottom margin matches the scroll padding so the
+   chips line up with the date fields. */
+.dose-reports .dose-reports-range .chip-row {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-bottom: calc(var(--s1) * -1);
+}
+
+.dose-reports .dose-reports-export {
+  margin-inline-start: auto;
+}
+
+/* Summary strip: one ink rule over the whole strip, no cards. */
+.dose-reports .dose-reports-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4) var(--s5);
+  align-items: end;
+  margin: 0;
+  padding-top: var(--s3);
+  border-top: 1px solid var(--color-ink);
+}
+
+.dose-reports .dose-reports-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.dose-reports .dose-reports-summary dd {
+  margin: 0;
+}
+
+.dose-reports .dose-reports-lead {
+  grid-column: 1 / -1;
+}
+
+.dose-reports .dose-reports-total {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-total);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-display);
+  font-variant-numeric: proportional-nums;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 48rem) {
+  .dose-reports .dose-reports-summary {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+
+  .dose-reports .dose-reports-lead {
+    grid-column: auto;
+  }
+
+  /* Secondary figures sit behind a passive rule, not in boxes. */
+  .dose-reports .dose-reports-figure:not(.dose-reports-lead) {
+    padding-inline-start: var(--s4);
+    border-inline-start: 1px solid var(--color-rule);
+  }
+}
+
+/* Disclaimer and timezone: supporting text at a readable measure. */
+.dose-reports .dose-reports-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  max-inline-size: 48rem;
+}
+
+/* Share column: right-aligned percentage over a bar wide enough to read. */
+.dose-reports .dose-reports-share {
+  width: 10rem;
+}
+
+.dose-reports .dose-reports-share .bar-track {
+  margin-top: var(--s1);
+}
+
+/* Stock report follows the sales report behind a passive rule; its title
+   and low-stock toggle share one row. */
+.dose-reports .dose-reports-stock {
+  padding-top: var(--s5);
+  border-top: 1px solid var(--color-rule);
+}
+
+.dose-reports .dose-reports-stock-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+}
+
+.dose-reports .dose-reports-stock-head .chip-row {
+  margin-bottom: calc(var(--s1) * -1);
+}
+
+/* ---------- pelanggan (dose-customers) ---------- */
+
+/* Pelanggan: an open customer register. Name and phone lead each row; status,
+   update time and the permitted actions sit compact at the row end. Search,
+   status selection and the add action share one toolbar. The generic
+   PersonAdmin carries only person-admin-* presentation hooks; every rule here
+   is scoped by the customer screen's .dose-customers root. Dialog content is
+   portalled outside this root and uses the shared primitives only. */
+
+/* ---------- page head ---------- */
+
+.dose-customers .dose-customers-head {
+  margin-bottom: var(--s5);
+}
+
+.dose-customers .dose-customers-head .page-head {
+  margin-bottom: var(--s2);
+}
+
+.dose-customers .dose-customers-note {
+  max-width: 48rem;
+}
+
+/* ---------- toolbar: search, status, add ---------- */
+
+.dose-customers .person-admin-toolbar .toolbar-filters {
+  flex: 1 1 32rem;
+  min-width: 0;
+}
+
+.dose-customers .person-admin-toolbar .person-admin-search {
+  flex: 1 1 16rem;
+  max-width: 28rem;
+}
+
+/* The chip row keeps its scroll box; the bottom margin only cancels the
+   focus-ring padding so the chips line up with the search field. */
+.dose-customers .person-admin-toolbar .chip-row {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-bottom: calc(var(--s1) * -1);
+}
+
+.dose-customers .person-admin-toolbar > .btn {
+  flex: none;
+}
+
+/* ---------- register ---------- */
+
+.dose-customers .person-admin-table .person-admin-name {
+  width: 40%;
+  min-width: 10rem;
+  overflow-wrap: anywhere;
+}
+
+/* The phone cell is the only .mono cell in the register: read at body size
+   so it scans with the name, never wrapped mid-number. */
+.dose-customers .person-admin-table td.mono {
+  font-size: var(--text-md);
+  white-space: nowrap;
+}
+
+.dose-customers .person-admin-table .person-admin-status,
+.dose-customers .person-admin-table .person-admin-updated,
+.dose-customers .person-admin-table .actions {
+  width: 1%;
+  white-space: nowrap;
+}
+
+/* Update time is time metadata: DM Mono, supporting size, muted. */
+.dose-customers .person-admin-table td.person-admin-updated {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A failed restore reports below the register. */
+.dose-customers > .write-error {
+  margin-top: var(--s3);
+}
+
+/* ---------- notifikasi (dose-notifications) ---------- */
+
+/* Notifikasi. A delivery register on the shared open .data-table: the
+   status filter and reload stay in the toolbar above it, the pager and the
+   provider note below it. Reference and time metadata (time, receipt id,
+   masked destination) read in DM Mono via the shared .mono; delivery state
+   is told by the badge wording plus its boundary. Only "Terkirim" carries
+   the success treatment. */
+
+/* A retry accepted by the server is only queued, not delivered. The notice
+   keeps its tone prop (no semantic change) but takes the dashed neutral
+   boundary of the "Dalam antrean kirim" badge, so it never reads like the
+   mint confirmation of an actual delivery. */
+.dose-notifications .dose-notifications-queued {
+  margin-bottom: var(--s4);
+}
+
+.dose-notifications .dose-notifications-queued .notice-success {
+  background: var(--color-warning-bg);
+  border: var(--warning-border-width) var(--warning-border-style) var(--color-warning-border);
+}
+
+/* Time and receipt reference stay on one line so rows scan down a column. */
+.dose-notifications .dose-notifications-time {
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+.dose-notifications .dose-notifications-receipt {
+  white-space: nowrap;
+}
+
+.dose-notifications .dose-notifications-destination {
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.dose-notifications .dose-notifications-status {
+  white-space: nowrap;
+}
+
+.dose-notifications .dose-notifications-attempts {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+/* Last error: wraps rather than stretching the register, but never
+   collapses below a readable width; a retry refusal sits under it with
+   its own boundary. */
+.dose-notifications .dose-notifications-error {
+  min-width: 14rem;
+  overflow-wrap: anywhere;
+}
+
+.dose-notifications .dose-notifications-error .write-error {
+  margin-top: var(--s2);
+}
+
+.dose-notifications .dose-notifications-footnote {
+  max-width: 48rem;
+  margin-top: var(--s3);
+}
+
+/* ---------- rekonsiliasi (dose-reconciliation) ---------- */
+
+/* Rekonsiliasi. A read-only audit register on the shared open .data-table:
+   search, outcome filter, clear and reload stay in the toolbar above it,
+   the pager below it. DM Mono (shared .mono) is used only for references
+   and times; amounts stay in the body face, right-aligned and tabular. The
+   event time reads in ink, the recorded time recedes in muted, so the two
+   clocks are never confused. */
+
+.dose-reconciliation .dose-reconciliation-intro {
+  margin-bottom: var(--s4);
+}
+
+.dose-reconciliation .dose-reconciliation-intro .meta {
+  max-width: 64ch;
+}
+
+/* The search field takes the free toolbar width; the outcome select keeps
+   the shared basis. Controls align on their tops, not their bottoms, so the
+   search hint hangs below the row instead of pushing the select and buttons
+   down; the buttons skip the label line to sit level with the fields. */
+.dose-reconciliation .toolbar,
+.dose-reconciliation .toolbar-filters {
+  align-items: flex-start;
+}
+
+.dose-reconciliation .toolbar-filters {
+  flex: 1 1 32rem;
+}
+
+.dose-reconciliation .toolbar > .btn,
+.dose-reconciliation .toolbar-filters > .btn {
+  margin-top: calc(var(--text-sm) * var(--lh-body) + var(--s1));
+}
+
+.dose-reconciliation .toolbar-filters .dose-reconciliation-search {
+  flex: 1 1 20rem;
+}
+
+/* Cells are a step tighter than the shared register so every column,
+   amount included, fits the 1024px content width; .table-wrap scrolls
+   below that. */
+.dose-reconciliation .data-table th,
+.dose-reconciliation .data-table td {
+  padding-inline: var(--s2);
+}
+
+/* Two clocks: when the provider says it happened vs when the server wrote
+   it down. Each may wrap between date and time. */
+.dose-reconciliation .dose-reconciliation-occurred {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+/* References: long provider ids may wrap anywhere rather than push the
+   register wider, but a column never collapses below a readable width. */
+.dose-reconciliation .dose-reconciliation-ref {
+  min-width: 7rem;
+  overflow-wrap: anywhere;
+}
+
+.dose-reconciliation .dose-reconciliation-event {
+  color: var(--color-ink);
+}
+
+.dose-reconciliation .dose-reconciliation-provider {
+  color: var(--color-ink-2);
+}
+
+.dose-reconciliation .dose-reconciliation-provider-status {
+  white-space: nowrap;
+}
+
+/* Amount over currency (.meta), both on the shared right-aligned .num edge. */
+.dose-reconciliation .dose-reconciliation-amount .money {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+/* ---------- pengguna (dose-users) ---------- */
+
+/* Pengguna: the global account register. The screen root and the user form
+   carry .dose-users (the form dialog renders through a portal, outside the
+   screen root). Shared notice, toolbar, table, field and badge rules are
+   consumed as they are; these rules set the scope notice apart, widen the
+   search, give each register row a clear reading order and head the three
+   form groups. */
+
+/* ---------- scope notice and feedback ---------- */
+
+/* The account scope notice is the first thing under the title: a stronger
+   neutral boundary and a section-sized title, so it does not read as a
+   warning (dashed) or an error (heavy solid) and is never missed. */
+.dose-users .dose-users-scope {
+  margin-bottom: var(--s4);
+}
+
+.dose-users .dose-users-scope .notice {
+  border-color: var(--color-control-border);
+  padding: var(--s4);
+}
+
+.dose-users .dose-users-scope .notice-title {
+  font-size: var(--text-section);
+  line-height: var(--lh-display);
+}
+
+.dose-users .dose-users-scope .meta {
+  max-width: 48rem;
+}
+
+/* Session-revocation and catalogue notices keep their shared warning look. */
+.dose-users .dose-users-feedback {
+  margin-bottom: var(--s4);
+}
+
+/* ---------- toolbar: search, clear, add ---------- */
+
+.dose-users .toolbar-filters {
+  flex: 1 1 32rem;
+  min-width: 0;
+}
+
+.dose-users .toolbar-filters .dose-users-search {
+  flex: 1 1 18rem;
+  max-width: 28rem;
+}
+
+/* ---------- register rows ---------- */
+
+/* Name leads the row; email is the second identity line in its own column;
+   role, assigned lines and status stay compact. Cells are a step tighter and
+   name and email wrap earlier, so the register (actions included) fits the
+   1024px content width; .table-wrap scrolls below that. */
+.dose-users .data-table th,
+.dose-users .data-table td {
+  padding-inline: var(--s2);
+}
+
+.dose-users .dose-users-name {
+  min-width: 10rem;
+}
+
+.dose-users .dose-users-name-text {
+  font-weight: 500;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.dose-users .dose-users-email {
+  min-width: 12rem;
+  color: var(--color-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.dose-users .dose-users-role {
+  white-space: nowrap;
+}
+
+/* Assigned lines keep the shared .muted hook but read at ink-2, so the
+   assignment is as easy to scan as the role beside it. */
+.dose-users .data-table .dose-users-lines {
+  min-width: 10rem;
+  color: var(--color-ink-2);
+}
+
+/* Status: the badge first; a reactivation write error sits under it. */
+.dose-users .dose-users-status {
+  min-width: 8rem;
+}
+
+.dose-users .dose-users-status > * + * {
+  margin-top: var(--s2);
+}
+
+/* ---------- form dialog: identity, credentials, access ---------- */
+
+.dose-users.dose-users-form {
+  row-gap: var(--s5);
+}
+
+.dose-users .dose-users-group {
+  min-width: 0;
+  margin: 0;
+  padding: var(--s3) 0 0;
+  border: 0;
+}
+
+.dose-users .dose-users-group-title {
+  width: 100%;
+  padding: 0 0 var(--s2);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-md);
+  line-height: var(--lh-display);
+  color: var(--color-ink);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+/* ---------- sistem (dose-system) ---------- */
+
+/* Sistem. Two sections: integration configuration, then server health.
+   Each integration and each probe is one labelled status row: the label
+   and its explanation on the left, the server's answer on the right
+   (stacked on narrow screens). Rows are open, separated by passive rules
+   under one ink rule; no cards, no fills, no dots, no uptime figures. */
+
+.dose-system .dose-system-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--rule-hair) solid var(--color-ink);
+}
+
+.dose-system .dose-system-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2) var(--s5);
+  min-width: 0;
+  padding-block: var(--s4);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+@media (min-width: 48rem) {
+  .dose-system .dose-system-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.dose-system .dose-system-row-head,
+.dose-system .dose-system-row-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.dose-system .dose-system-row-head .meta,
+.dose-system .dose-system-row-body .meta,
+.dose-system .dose-system-scope {
+  max-width: 40rem;
+}
+
+.dose-system .dose-system-label {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-md);
+  line-height: 1.3;
+}
+
+/* The server's answer in plain words: provider name or probe status. */
+.dose-system .dose-system-value {
+  font-size: var(--text-section);
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Probe answers: the plain status word and its badge read as one status
+   line; a down message wraps onto its own full-width line below. */
+.dose-system .dose-system-health .dose-system-row-body {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Configuration alone is not a confirmation: inside the configuration
+   section the "Terkonfigurasi" badge keeps its wording and its success tone
+   prop, but drops the green treatment and reads as a neutral outlined
+   badge. Probe answers in the health section keep the shared look. */
+.dose-system .dose-system-config .badge-success {
+  color: var(--color-ink-2);
+  background: var(--color-surface);
+  border-color: var(--color-control-border);
+}
+
+/* A probe that is down (including a readiness 503) shows the server's
+   message inside the heavy error boundary, so it never reads like the
+   neutral explanation beside it. */
+.dose-system .dose-system-message {
+  padding: var(--s2) var(--s3);
+  border: var(--error-border-width) var(--error-border-style) var(--color-error-border);
+  border-radius: var(--radius-input);
+  background: var(--color-error-wash);
+  color: var(--color-error);
+  overflow-wrap: anywhere;
+}
+
+.dose-system .dose-system-health .dose-system-message {
+  flex-basis: 100%;
 }
 
 /* ---------- print ---------- */
 
 @media print {
+  /* Every Dose colour the primitives read resolves to print ink or print
+     paper, so badges, tables and the receipt print black on white; the
+     legacy aliases follow through var(). */
   :root {
-    --bg: #ffffff;
-    --surface: #ffffff;
-    --text: #000000;
-    --text-2: #000000;
-    --divider: #000000;
-    --accent: #000000;
+    --color-paper: var(--color-print-paper);
+    --color-paper-2: var(--color-print-paper);
+    --color-paper-3: var(--color-print-paper);
+    --color-surface: var(--color-print-paper);
+    --color-ink: var(--color-print-ink);
+    --color-ink-2: var(--color-print-ink);
+    --color-muted: var(--color-print-ink);
+    --color-rule: var(--color-print-ink);
+    --color-accent: var(--color-print-ink);
+    --color-accent-deep: var(--color-print-ink);
+    --color-accent-press: var(--color-print-ink);
+    --color-accent-soft: var(--color-print-paper);
+    --color-accent-ink: var(--color-print-paper);
+    --color-success: var(--color-print-ink);
+    --color-success-bg: var(--color-print-paper);
+    --color-success-border: var(--color-print-ink);
+    --color-warning: var(--color-print-ink);
+    --color-warning-bg: var(--color-print-paper);
+    --color-warning-border: var(--color-print-ink);
+    --color-error: var(--color-print-ink);
+    --color-error-bg: var(--color-print-paper);
+    --color-error-wash: var(--color-print-paper);
+    --color-error-border: var(--color-print-ink);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
   }
 
   body {
-    background: #ffffff;
-    color: #000000;
+    background: var(--color-print-paper);
+    color: var(--color-print-ink);
   }
 
   .app-header,
@@ -1575,13 +3297,23 @@ select:disabled,
     padding: 0;
   }
 
-  .receipt {
+  .dose-receipt-detail .receipt-detail-layout {
+    display: block;
+  }
+
+  .dose-receipt-detail .receipt-detail-paper {
+    max-width: none;
+  }
+
+  .receipt,
+  .dose-receipt-detail [data-sale-status] .receipt {
     border: 0;
     border-radius: 0;
     padding: 0;
     max-width: none;
     width: 100%;
-    color: #000000;
+    background: var(--color-print-paper);
+    color: var(--color-print-ink);
   }
 
   .receipt-table-scroll {
@@ -1589,13 +3321,14 @@ select:disabled,
   }
 
   .receipt-table th {
-    color: #000000;
-    border-bottom: 1px solid #000000;
+    color: var(--color-print-ink);
+    border-bottom: 1px solid var(--color-print-ink);
   }
 
   .badge {
-    border-color: #000000;
-    color: #000000;
+    background: var(--color-print-paper);
+    border-color: var(--color-print-ink);
+    color: var(--color-print-ink);
   }
 
   a[href]::after {
@@ -1606,13 +3339,19 @@ select:disabled,
 
 /* ---------- management screens ---------- */
 
+/* Tabs: native role/aria-selected. Selected = ink label plus a 3px accent
+   underline (a shape cue); unselected keeps a transparent underline so
+   nothing moves. */
 .tabs {
   display: flex;
   flex-wrap: nowrap;
   gap: var(--s1);
   overflow-x: auto;
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 1px solid var(--color-rule);
   margin-bottom: var(--s4);
+  /* Room for the focus ring of the first and last tab inside the scroll box. */
+  padding-inline: var(--s1);
+  padding-top: var(--s1);
 }
 
 .tab {
@@ -1622,19 +3361,26 @@ select:disabled,
   border: 0;
   border-bottom: 3px solid transparent;
   background: transparent;
-  color: var(--text-2);
+  color: var(--color-ink-2);
   font: inherit;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
 }
 
-.tab[aria-selected='true'] {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+@media (hover: hover) {
+  .tab:hover:not([aria-selected='true']) {
+    background: var(--color-hover);
+    color: var(--color-ink);
+  }
 }
 
-.tab:hover {
-  color: var(--text);
+.tab:active {
+  background: var(--color-press);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
 }
 
 .toolbar {
@@ -1677,11 +3423,37 @@ select:disabled,
   min-height: 6rem;
   width: 100%;
   padding: var(--s2) var(--s3);
-  background: var(--surface);
-  border: 1px solid var(--control-border);
-  border-radius: var(--r-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-input);
   font: inherit;
   resize: vertical;
+}
+
+.textarea::placeholder {
+  color: var(--color-muted);
+}
+
+@media (hover: hover) {
+  .textarea:hover:not(:disabled):not([readonly]) {
+    background: var(--color-paper-2);
+    border-color: var(--color-control-border-hover);
+  }
+}
+
+.textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.textarea[aria-invalid='true'] {
+  border-color: var(--color-error-border);
+  box-shadow: inset 0 0 0 1px var(--color-error-border);
+}
+
+.textarea[aria-invalid='true']:focus-visible {
+  box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-gap), inset 0 0 0 1px var(--color-error-border);
 }
 
 .check-row {
@@ -1689,7 +3461,7 @@ select:disabled,
   align-items: center;
   gap: var(--s2);
   min-height: var(--tap);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -1697,7 +3469,7 @@ select:disabled,
 .check-row input[type='radio'] {
   width: 1.375rem;
   height: 1.375rem;
-  accent-color: var(--accent);
+  accent-color: var(--color-accent);
   flex: none;
 }
 
@@ -1708,43 +3480,66 @@ select:disabled,
   max-height: 16rem;
   overflow-y: auto;
   padding: var(--s1) var(--s2);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-md);
-  background: var(--surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
 }
 
+/* An open register: no card, no outer border. The wrapper only contains
+   horizontal overflow; its small padding (cancelled by the negative margin)
+   keeps the focus ring of a field in an edge cell from being clipped.
+   Keyboard focus centres a control that is out of view and leaves one that
+   is already partly shown where it is, so Tab from the row's first action
+   could stop with the last one (and its ring) cut at the edge. The
+   end-weighted scroll padding moves that centre toward the start, so the
+   scroll reaches the row's end and the last action shows whole. */
 .table-wrap {
-  width: 100%;
+  position: relative;
+  width: auto;
   overflow-x: auto;
-  background: var(--surface);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-lg);
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--s1) var(--s5);
+  padding: var(--s1);
+  margin: calc(var(--s1) * -1);
 }
 
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .data-table th,
 .data-table td {
-  padding: var(--s2) var(--s3);
+  padding: var(--s3);
   text-align: left;
   vertical-align: middle;
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 1px solid var(--color-rule);
 }
 
-.data-table th {
-  font-size: 0.875rem;
-  color: var(--text-2);
-  font-weight: 700;
+.data-table th:first-child,
+.data-table td:first-child {
+  padding-inline-start: 0;
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+  padding-inline-end: 0;
+}
+
+/* Heads: body face, sentence case, untracked, never wrapped; an ink rule
+   under them is the one structural line. Row headers read as body text. */
+.data-table thead th {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  font-weight: 500;
   white-space: nowrap;
-  background: var(--bg);
+  border-bottom: 1px solid var(--color-ink);
 }
 
-.data-table tbody tr:last-child td {
-  border-bottom: 0;
+.data-table tbody th {
+  color: var(--color-ink);
+  font-weight: 500;
 }
 
 .data-table .num {
@@ -1763,52 +3558,64 @@ select:disabled,
 }
 
 .data-table .muted {
-  color: var(--text-2);
+  color: var(--color-muted);
 }
 
+/* DM Mono is for reference and time metadata only (ids, SKUs, masked
+   destinations), never amounts or heads. */
 .data-table code,
 .mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8125rem;
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
+/* Flat summary utilities: a rule above each figure, no card or fill, so a
+   summary can sit on a panel without nesting a card in a card. */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: var(--s3);
+  gap: var(--s3) var(--s5);
   margin-bottom: var(--s4);
 }
 
 .stat-card {
-  background: var(--surface);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-lg);
-  padding: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+  padding-top: var(--s3);
+  border-top: 1px solid var(--color-ink);
 }
 
 .stat-label {
-  color: var(--text-2);
-  font-size: 0.875rem;
-  font-weight: 600;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
 .stat-value {
-  font-size: 1.5rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  line-height: 1.2;
+  /* Display-face figures are proportional: its tabular set widens the
+     thousands separator. */
+  font-variant-numeric: proportional-nums;
+  overflow-wrap: anywhere;
 }
 
+/* The fill width is set by the caller and never animates. */
 .bar-track {
   height: 0.5rem;
   min-width: 4rem;
-  background: var(--selected);
-  border-radius: 999px;
+  background: var(--color-paper-3);
   overflow: hidden;
 }
 
 .bar-fill {
   height: 100%;
-  background: var(--accent);
+  background: var(--color-accent);
 }
 
 .section {

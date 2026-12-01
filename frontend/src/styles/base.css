@@ -1,0 +1,126 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (by request) · redesign: restyle
+ * nav: top bar (existing app header) · signature: pale mint order tray, paper ledger, prominent total, green payment action · states: loading, empty, error, permission-denied, pending, confirmed · dose: warm-paper ground, ENERGY 2 / RHYTHM 1 / MOTION 1
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass (measured, docs/hallmark-plan/runs/01.md) · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S4 R4 V3 · weakest: V, the kept app shell limits structural variety by contract; base rules only (reset, focus ring, reduced motion, page overflow), and the signature is drawn by the component rules in globals.css */
+/* Hallmark · waive 26b · tokens.css, base.css and queue.css carry no markup and no aria-disabled; the pressed states live in globals.css (.btn:active, .chip:active, .catalog-item:active) · these sheets hold tokens, the reset and the queue register rows, with no pressable control of their own to style */
+
+/* Reset, focus, reduced motion and page overflow. Colours, fonts and radii
+   come from tokens.css; no component rules live here. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-synthesis: none; /* only the loaded weights (400, 500, 700) are used; no faux bold */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: var(--text-md);
+  line-height: var(--lh-body);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+a[href],
+select,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: var(--color-tap-highlight);
+}
+
+input,
+select {
+  scroll-margin-block: 5rem;
+}
+
+/* Enabled interactive affordances get the pointer, native or custom. */
+a[href],
+button:not(:disabled),
+select:not(:disabled),
+summary,
+label:has(input[type='checkbox']:not(:disabled)),
+label:has(input[type='radio']:not(:disabled)),
+input[type='checkbox']:not(:disabled),
+input[type='radio']:not(:disabled),
+input[type='file']:not(:disabled),
+input[type='color']:not(:disabled),
+input[type='range']:not(:disabled),
+[role='button']:not([aria-disabled='true']) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+/* Focus is instant: no transition on the ring. The surface-coloured gap keeps
+   the ring distinguishable from green controls. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: 0 0 0 var(--focus-ring-offset) var(--color-focus-gap);
+  border-radius: var(--r-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -88,24 +88,28 @@ function IntegrationCard({
   explanation: string;
 }) {
   return (
-    <section className="stat-card" aria-label={title}>
-      <h3 className="stat-label">{title}</h3>
-      <p className="stat-value">{status.provider}</p>
-      <div className="btn-row">
-        <StatusBadge
-          label={status.configured ? 'Terkonfigurasi' : 'Belum dikonfigurasi'}
-          tone={status.configured ? 'success' : 'warning'}
-        />
-        {status.productionSupported ? null : (
-          <StatusBadge label="Bukan untuk produksi" tone="error" />
-        )}
+    <section className="dose-system-row" aria-label={title}>
+      <div className="dose-system-row-head">
+        <h3 className="dose-system-label">{title}</h3>
+        <p className="meta">{explanation}</p>
       </div>
-      <p className="meta">{explanation}</p>
-      <p className="meta">
-        {status.configured
-          ? 'Server melaporkan konfigurasi ini terisi. Ini bukan jaminan bahwa penyedia dapat dihubungi.'
-          : 'Server melaporkan konfigurasi ini kosong, sehingga tidak ada pengiriman nyata yang terjadi.'}
-      </p>
+      <div className="dose-system-row-body">
+        <p className="dose-system-value">{status.provider}</p>
+        <div className="btn-row">
+          <StatusBadge
+            label={status.configured ? 'Terkonfigurasi' : 'Belum dikonfigurasi'}
+            tone={status.configured ? 'success' : 'warning'}
+          />
+          {status.productionSupported ? null : (
+            <StatusBadge label="Bukan untuk produksi" tone="error" />
+          )}
+        </div>
+        <p className="meta">
+          {status.configured
+            ? 'Server melaporkan konfigurasi ini terisi. Ini bukan jaminan bahwa penyedia dapat dihubungi.'
+            : 'Server melaporkan konfigurasi ini kosong, sehingga tidak ada pengiriman nyata yang terjadi.'}
+        </p>
+      </div>
     </section>
   );
 }
@@ -124,23 +128,27 @@ function ProbeRow({
   note: string;
 }) {
   return (
-    <div className="stat-card">
-      <h3 className="stat-label">{label}</h3>
-      {state.kind === 'loading' ? (
-        <LoadingBlock label="Memeriksa…" />
-      ) : state.kind === 'ok' ? (
-        <>
-          <p className="stat-value">{okLabel}</p>
-          <StatusBadge label={okLabel} tone="success" />
-        </>
-      ) : (
-        <>
-          <p className="stat-value">{downLabel}</p>
-          <StatusBadge label={downLabel} tone="error" />
-          <p className="meta">{state.message}</p>
-        </>
-      )}
-      <p className="meta">{note}</p>
+    <div className="dose-system-row">
+      <div className="dose-system-row-head">
+        <h3 className="dose-system-label">{label}</h3>
+        <p className="meta">{note}</p>
+      </div>
+      <div className="dose-system-row-body">
+        {state.kind === 'loading' ? (
+          <LoadingBlock label="Memeriksa…" />
+        ) : state.kind === 'ok' ? (
+          <>
+            <p className="dose-system-value">{okLabel}</p>
+            <StatusBadge label={okLabel} tone="success" />
+          </>
+        ) : (
+          <>
+            <p className="dose-system-value">{downLabel}</p>
+            <StatusBadge label={downLabel} tone="error" />
+            <p className="meta dose-system-message">{state.message}</p>
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -165,7 +173,7 @@ export function SystemScreen() {
 
   if (!owner) {
     return (
-      <main className="pos-main" id="konten">
+      <main className="pos-main dose-system" id="konten">
         <div className="page-head">
           <h1 className="page-title">Sistem</h1>
           <p className="meta">{line.name}</p>
@@ -181,13 +189,13 @@ export function SystemScreen() {
   const value = integrations.value;
 
   return (
-    <main className="pos-main" id="konten">
+    <main className="pos-main dose-system" id="konten">
       <div className="page-head">
         <h1 className="page-title">Sistem</h1>
         <p className="meta">{line.name}</p>
       </div>
 
-      <section className="section" aria-labelledby="integrasi-judul">
+      <section className="section dose-system-config" aria-labelledby="integrasi-judul">
         <h2 className="section-title" id="integrasi-judul">
           Integrasi
         </h2>
@@ -217,7 +225,7 @@ export function SystemScreen() {
               </p>
             </Notice>
 
-            <div className="stat-grid">
+            <div className="dose-system-rows">
               <IntegrationCard
                 title="Pembayaran"
                 status={value.payment}
@@ -233,12 +241,12 @@ export function SystemScreen() {
         ) : null}
       </section>
 
-      <section className="section" aria-labelledby="kesehatan-judul">
+      <section className="section dose-system-health" aria-labelledby="kesehatan-judul">
         <h2 className="section-title" id="kesehatan-judul">
           Kesehatan server
         </h2>
 
-        <div className="stat-grid">
+        <div className="dose-system-rows">
           <ProbeRow
             label="Proses (liveness)"
             state={probes.live}
@@ -261,7 +269,7 @@ export function SystemScreen() {
           </button>
         </div>
 
-        <p className="meta">
+        <p className="meta dose-system-scope">
           Halaman ini membaca konfigurasi dan pemeriksaan mandiri server, bukan konektivitas nyata
           ke penyedia pembayaran atau WhatsApp.
         </p>

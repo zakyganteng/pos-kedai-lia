@@ -98,7 +98,7 @@ export function KatalogScreen() {
               cannot see; re-entering a tab simply re-reads the server. */}
           {tab === 'kategori' ? (
             <div
-              className="katalog"
+              className="katalog dose-catalog-admin"
               role="tabpanel"
               id="katalog-panel-kategori"
               aria-labelledby="katalog-tab-kategori"

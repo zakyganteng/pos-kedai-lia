@@ -211,7 +211,7 @@ export function QueueScreen() {
 
   if (!salon) {
     return (
-      <main className="pos-main" id="konten">
+      <main className="pos-main dose-queue" id="konten">
         <div className="page-head">
           <h1 className="page-title">Antrean</h1>
           <p className="meta">{line.name}</p>
@@ -236,85 +236,87 @@ export function QueueScreen() {
   }
 
   return (
-    <main className="pos-main" id="konten">
+    <main className="pos-main dose-queue" id="konten">
       <div className="page-head">
         <h1 className="page-title">Antrean</h1>
         <p className="meta">{line.name}</p>
       </div>
 
-      <div className="toolbar">
-        <div className="toolbar-filters">
-          <div className="field">
-            <label className="field-label" htmlFor="antrean-tanggal">
-              Tanggal
-            </label>
-            <input
-              id="antrean-tanggal"
-              className="input"
-              type="date"
-              value={date}
-              onChange={(event) => {
-                if (event.target.value !== '') setDate(event.target.value);
-              }}
-            />
+      <div className="dose-queue-controls">
+        <div className="toolbar">
+          <div className="toolbar-filters">
+            <div className="field">
+              <label className="field-label" htmlFor="antrean-tanggal">
+                Tanggal
+              </label>
+              <input
+                id="antrean-tanggal"
+                className="input"
+                type="date"
+                value={date}
+                onChange={(event) => {
+                  if (event.target.value !== '') setDate(event.target.value);
+                }}
+              />
+            </div>
+            <div className="btn-row">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={isToday}
+                onClick={() => {
+                  const now = todayBusinessDate();
+                  setToday(now);
+                  setDate(now);
+                }}
+              >
+                Hari ini
+              </button>
+              <button type="button" className="btn btn-secondary" onClick={() => reload()}>
+                Muat ulang
+              </button>
+            </div>
           </div>
-          <div className="btn-row">
-            <button
-              type="button"
-              className="btn btn-secondary"
-              disabled={isToday}
-              onClick={() => {
-                const now = todayBusinessDate();
-                setToday(now);
-                setDate(now);
-              }}
-            >
-              Hari ini
-            </button>
-            <button type="button" className="btn btn-secondary" onClick={() => reload()}>
-              Muat ulang
-            </button>
-          </div>
+
+          <button type="button" className="btn btn-primary btn-tall" onClick={openAdd}>
+            Tambah antrean
+          </button>
         </div>
 
-        <button type="button" className="btn btn-primary btn-tall" onClick={openAdd}>
-          Tambah antrean
-        </button>
-      </div>
+        <div className="chip-row" role="group" aria-label="Saring antrean menurut status">
+          {STATUS_CHIPS.map((chip) => (
+            <button
+              key={chip.value === '' ? 'all' : chip.value}
+              type="button"
+              className="chip"
+              aria-pressed={status === chip.value}
+              onClick={() => setStatus(chip.value)}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
 
-      <div className="chip-row" role="group" aria-label="Saring antrean menurut status">
-        {STATUS_CHIPS.map((chip) => (
-          <button
-            key={chip.value === '' ? 'all' : chip.value}
-            type="button"
-            className="chip"
-            aria-pressed={status === chip.value}
-            onClick={() => setStatus(chip.value)}
-          >
-            {chip.label}
-          </button>
-        ))}
+        <p className="meta">
+          Menampilkan {businessDate(date)}.{' '}
+          {isToday
+            ? 'Daftar diperbarui otomatis setiap 30 detik selama halaman terbuka.'
+            : 'Tanggal lampau tidak diperbarui otomatis.'}
+        </p>
       </div>
-
-      <p className="meta">
-        Menampilkan {businessDate(date)}.{' '}
-        {isToday
-          ? 'Daftar diperbarui otomatis setiap 30 detik selama halaman terbuka.'
-          : 'Tanggal lampau tidak diperbarui otomatis.'}
-      </p>
 
       {list.items.length > 0 ? (
-        <>
-          <h2 className="section-title">Ringkasan halaman ini</h2>
-          <div className="stat-grid">
+        <div className="dose-queue-summary">
+          <h2 className="dose-queue-summary-title">Ringkasan halaman ini</h2>
+          <dl className="dose-queue-counts">
             {counts.map((entry) => (
-              <div className="stat-card" key={entry.value}>
-                <p className="stat-label">{entry.label}</p>
-                <p className="stat-value">{entry.total}</p>
+              <div className="dose-queue-count" key={entry.value}>
+                <dt>{entry.label}</dt>
+                <dd>{entry.total}</dd>
               </div>
             ))}
-          </div>
-        </>
+          </dl>
+        </div>
       ) : null}
 
       {list.loading ? (
@@ -447,21 +449,23 @@ export function QueueScreen() {
           </>
         }
       >
-        <p>
-          Antrean yang dibatalkan tidak dapat dibuka kembali dan nomornya tidak dipakai ulang.
-          Buat antrean baru bila pelanggan kembali.
-        </p>
-        {cancelFailure !== null && cancelling !== null && cancelKey !== null ? (
-          <WriteError
-            failure={cancelFailure}
-            unchangedNote={`Antrean #${cancelling.queueNumber} belum dibatalkan.`}
-            onRecheck={() => {
-              mutate.clear(cancelKey);
-              setCancelling(null);
-              reload();
-            }}
-          />
-        ) : null}
+        <div className="dose-queue dose-queue-form">
+          <p>
+            Antrean yang dibatalkan tidak dapat dibuka kembali dan nomornya tidak dipakai ulang.
+            Buat antrean baru bila pelanggan kembali.
+          </p>
+          {cancelFailure !== null && cancelling !== null && cancelKey !== null ? (
+            <WriteError
+              failure={cancelFailure}
+              unchangedNote={`Antrean #${cancelling.queueNumber} belum dibatalkan.`}
+              onRecheck={() => {
+                mutate.clear(cancelKey);
+                setCancelling(null);
+                reload();
+              }}
+            />
+          ) : null}
+        </div>
       </Dialog>
     </main>
   );

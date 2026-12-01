@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { rupiah } from '@/lib/format';
 import type { IntegrationStatus, SaleCreateInput } from '@/lib/types';
 import type { DraftApi } from '@/hooks/use-draft';
@@ -49,6 +49,23 @@ function buildBody(draft: DraftApi, method: PaymentMethod, cashReceived: number)
   return body;
 }
 
+// Display only: the cash state stays digits; the field shows them grouped in
+// threes with "." ("100000" -> "100.000").
+function groupCashDigits(digits: string): string {
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+// Caret index just after the count-th digit of the shown text.
+function caretAfterDigits(text: string, count: number): number {
+  if (count <= 0) return 0;
+  let seen = 0;
+  for (let index = 0; index < text.length; index++) {
+    if (/\d/.test(text[index])) seen++;
+    if (seen === count) return index + 1;
+  }
+  return text.length;
+}
+
 export function PaymentDialog({
   open,
   draft,
@@ -63,6 +80,19 @@ export function PaymentDialog({
   const [method, setMethod] = useState<PaymentMethod>('cash');
   const [cashText, setCashText] = useState('');
   const cashId = useId();
+  const cashInputRef = useRef<HTMLInputElement>(null);
+  // Digits before the caret at the last typed edit, so the caret can be put
+  // back after the same digit once the regrouped text is rendered.
+  const cashCaretDigits = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    const input = cashInputRef.current;
+    const digits = cashCaretDigits.current;
+    cashCaretDigits.current = null;
+    if (input === null || digits === null || document.activeElement !== input) return;
+    const caret = caretAfterDigits(input.value, digits);
+    input.setSelectionRange(caret, caret);
+  }, [cashText]);
 
   const integrations = useResource<IntegrationsResponse>(
     open && canReadIntegrations ? '/integrations' : null,
@@ -108,21 +138,24 @@ export function PaymentDialog({
             <button type="button" className="btn btn-secondary" onClick={onClose}>
               Kembali ke pesanan
             </button>
-            <button type="button" className="btn btn-primary" onClick={submit} disabled={!canSubmit}>
+            <button type="button" className="btn btn-primary btn-tall" onClick={submit} disabled={!canSubmit}>
               Selesaikan pembayaran
             </button>
           </>
         )
       }
     >
-      <div className="order-total-row">
-        <span className="order-total-label">Total</span>
-        <span className="order-total-value money">{rupiah(total)}</span>
+      <div className="dose-payment">
+      <div className="payment-summary">
+        <div className="order-total-row">
+          <span className="order-total-label">Total</span>
+          <span className="order-total-value money">{rupiah(total)}</span>
+        </div>
+        <p className="meta">
+          {draft.itemCount} item dalam {draft.draft.items.length} jenis. Jumlah akhir ditentukan oleh
+          server.
+        </p>
       </div>
-      <p className="meta">
-        {draft.itemCount} item dalam {draft.draft.items.length} jenis. Jumlah akhir ditentukan oleh
-        server.
-      </p>
 
       {frozen || sending ? (
         <CheckoutRecovery phase={phase} onRetrySame={onRetrySame} onAbandon={onAbandon} />
@@ -151,7 +184,7 @@ export function PaymentDialog({
 
       {frozen || sending ? null : (
         <>
-          <fieldset className="stack-sm" style={{ border: 0, padding: 0, margin: 0 }}>
+          <fieldset className="stack-sm payment-methods">
             <legend className="field-label">Metode pembayaran</legend>
             <div className="method-list">
               <label className="method-option">
@@ -206,21 +239,35 @@ export function PaymentDialog({
           ) : null}
 
           {method === 'cash' ? (
-            <div className="field">
+            <div className="field payment-cash">
               <label className="field-label" htmlFor={cashId}>
                 Uang diterima
               </label>
               <input
+                ref={cashInputRef}
                 id={cashId}
                 className="input input-money"
                 type="text"
                 inputMode="numeric"
                 autoComplete="off"
-                maxLength={13}
-                value={cashText}
+                maxLength={17}
+                value={groupCashDigits(cashText)}
                 aria-invalid={cashText !== '' && !cashValid}
                 aria-describedby={`${cashId}-hint`}
-                onChange={(event) => setCashText(event.target.value.replace(/[^\d]/g, '').slice(0, 13))}
+                onChange={(event) => {
+                  const field = event.target;
+                  const caretDigits = field.value.slice(0, field.selectionStart ?? field.value.length).replace(/[^\d]/g, '').length;
+                  setCashText(event.target.value.replace(/[^\d]/g, '').slice(0, 13));
+                  if (field.value.replace(/[^\d]/g, '').slice(0, 13) === cashText) {
+                    // Only a separator (or a non-digit) changed, so no render
+                    // follows: show the grouped text again, caret kept in place.
+                    field.value = groupCashDigits(cashText);
+                    const caret = caretAfterDigits(field.value, caretDigits);
+                    field.setSelectionRange(caret, caret);
+                  } else {
+                    cashCaretDigits.current = caretDigits;
+                  }
+                }}
               />
               <span className="field-hint" id={`${cashId}-hint`}>
                 Masukkan jumlah rupiah bulat, minimal {rupiah(total)}.
@@ -247,14 +294,14 @@ export function PaymentDialog({
                     {digit}
                   </button>
                 ))}
-                <button type="button" className="btn btn-secondary" aria-label="Hapus nominal" onClick={() => setCashText('')}>Hapus</button>
+                <button type="button" className="btn btn-secondary cash-key-action" aria-label="Hapus nominal" onClick={() => setCashText('')}>Hapus</button>
                 <button type="button" className="btn btn-secondary" aria-label="Masukkan digit 0"
                   onClick={() => setCashText(current => (current === '0' ? '0' : `${current}0`).slice(0, 13))}>0</button>
-                <button type="button" className="btn btn-secondary" aria-label="Hapus digit terakhir"
+                <button type="button" className="btn btn-secondary cash-key-action" aria-label="Hapus digit terakhir"
                   onClick={() => setCashText(current => current.slice(0, -1))}>⌫</button>
               </div>
               {cashValid ? (
-                <p className="meta" role="status">
+                <p className="meta payment-change" role="status">
                   Perkiraan kembalian {rupiah(changeEstimate)}. Kembalian resmi diambil dari struk
                   yang dikeluarkan server.
                 </p>
@@ -263,6 +310,7 @@ export function PaymentDialog({
           ) : null}
         </>
       )}
+      </div>
     </Dialog>
   );
 }

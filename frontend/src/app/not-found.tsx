@@ -5,7 +5,7 @@ export default function NotFound() {
     <section className="login-panel">
       <h1>Halaman tidak ditemukan</h1>
       <p>Alamat ini tidak tersedia di Lia POS.</p>
-      <Link href="/kasir">Kembali ke kasir</Link>
+      <Link className="btn btn-primary" href="/kasir">Kembali ke kasir</Link>
     </section>
   </main>;
 }

@@ -80,7 +80,7 @@ export function NotificationScreen() {
   };
 
   return (
-    <main className="pos-main" id="konten">
+    <main className="pos-main dose-notifications" id="konten">
       <div className="page-head">
         <h1 className="page-title">Notifikasi</h1>
         <p className="meta">{line.name}</p>
@@ -119,7 +119,7 @@ export function NotificationScreen() {
           </div>
 
           {queuedId !== null ? (
-            <div style={{ marginBottom: 'var(--s4)' }}>
+            <div className="dose-notifications-queued">
               <Notice tone="success" title="Pengiriman ulang dimasukkan ke antrean." live="polite">
                 <p className="meta">
                   Server menerima permintaan pengiriman ulang. Statusnya menjadi terkirim hanya
@@ -181,22 +181,28 @@ export function NotificationScreen() {
 
                     return (
                       <tr key={notification.id}>
-                        <td>{dateTime(notification.createdAt)}</td>
-                        <td>
+                        <td className="mono dose-notifications-time">
+                          {dateTime(notification.createdAt)}
+                        </td>
+                        <td className="dose-notifications-receipt">
                           <Link className="mono" href={`/struk/${notification.saleId}`}>
                             <span className="sr-only">Buka struk </span>
                             {shortId(notification.saleId)}
                           </Link>
                         </td>
-                        <td className="mono">{notification.destinationMasked ?? '—'}</td>
-                        <td>
+                        <td className="mono dose-notifications-destination">
+                          {notification.destinationMasked ?? '—'}
+                        </td>
+                        <td className="dose-notifications-status">
                           <StatusBadge
                             label={notificationStatusLabel(notification.status)}
                             tone={statusTone(notification.status)}
                           />
                         </td>
-                        <td className="num">{notification.attemptCount}</td>
-                        <td className="muted">
+                        <td className="num dose-notifications-attempts">
+                          {notification.attemptCount}
+                        </td>
+                        <td className="muted dose-notifications-error">
                           {notification.lastError ?? '—'}
                           {failure !== null ? (
                             <>
@@ -274,7 +280,7 @@ export function NotificationScreen() {
             onPage={setPage}
           />
 
-          <p className="meta" style={{ marginTop: 'var(--s3)' }}>
+          <p className="meta dose-notifications-footnote">
             Pengiriman ulang memakai tujuan dan isi pesan yang sudah tersimpan di server. Bila
             penyedia WhatsApp belum dikonfigurasi, permintaan ditolak dan tidak ada pesan palsu
             yang dicatat sebagai terkirim.
